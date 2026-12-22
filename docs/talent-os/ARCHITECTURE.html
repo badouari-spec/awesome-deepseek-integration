@@ -1,0 +1,1311 @@
+<!----><title>TALENT OS — Cahier d'Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="TALENT OS cahier d'architecture complet. Plateforme de Talent Intelligence pour l'Afrique et le monde. Couvre vision produit, benchmark HR, 100+ fonctionnalités, architecture technique, modèle de données, algorithme de matching, Skills Graph, Talent Graph, agents IA, roadmap 2026-2055, MVP, schéma PostgreSQL et structure Git. Projet Agence Emploi Jeunes Abidjan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* === TALENT OS DESIGN TOKENS === */
+/* Layout: sticky sidebar TOC + scrollable main, dark-first */
+:root {
+  --bg: #07090F;
+  --surface: #0D1117;
+  --surface2: #161B22;
+  --border: #1E2A3A;
+  --accent: #2F81F7;
+  --accent2: #F0B429;
+  --accent3: #3DC8A8;
+  --danger: #F85149;
+  --success: #3DC859;
+  --fg: #E6EDF3;
+  --muted: #8B949E;
+  --dim: #484F58;
+  --code-bg: #161B22;
+  --tag-bg: #1E2A3A;
+  --r: 6px;
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F6F8FA; --surface: #FFFFFF; --surface2: #F0F3F6;
+    --border: #D0D7DE; --fg: #1F2328; --muted: #57606A;
+    --dim: #A0AAB4; --code-bg: #F6F8FA; --tag-bg: #EEF2F5;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F6F8FA; --surface: #FFFFFF; --surface2: #F0F3F6;
+  --border: #D0D7DE; --fg: #1F2328; --muted: #57606A;
+  --dim: #A0AAB4; --code-bg: #F6F8FA; --tag-bg: #EEF2F5;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--font-body);font-size:15px;line-height:1.65;
+  padding-left:max(0px,env(safe-area-inset-left,0px));
+  padding-right:max(0px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+/* SIDEBAR */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--surface);border-right:1px solid var(--border);
+  padding:1.5rem 1rem;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+@media(max-width:900px){.sidebar{display:none}}
+.sidebar-logo{font-family:var(--font-head);font-size:1.1rem;font-weight:700;
+  color:var(--fg);letter-spacing:-.5px;margin-bottom:.25rem}
+.sidebar-sub{font-size:.72rem;color:var(--muted);margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:.08em}
+.toc-section{margin-bottom:.15rem}
+.toc-link{
+  display:block;padding:.28rem .6rem;border-radius:4px;
+  font-size:.8rem;color:var(--muted);cursor:pointer;
+  transition:background .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toc-link:hover,.toc-link.active{background:var(--tag-bg);color:var(--fg)}
+.toc-num{color:var(--dim);margin-right:.4rem;font-variant-numeric:tabular-nums;font-size:.7rem}
+/* MAIN */
+.main{padding:2.5rem max(1.5rem,env(safe-area-inset-right,0px)) 4rem max(2rem,env(safe-area-inset-left,0px));max-width:900px}
+/* HERO */
+.hero{padding:3rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:3rem}
+.hero-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:.75rem;font-weight:600}
+.hero-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;text-wrap:balance;margin-bottom:1rem}
+.hero-title span{color:var(--accent)}
+.hero-desc{font-size:1.05rem;color:var(--muted);max-width:640px;line-height:1.7;margin-bottom:1.5rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{display:inline-flex;align-items:center;gap:.35rem;background:var(--tag-bg);border:1px solid var(--border);padding:.25rem .65rem;border-radius:999px;font-size:.72rem;color:var(--muted);font-weight:500}
+.tag.blue{border-color:var(--accent);color:var(--accent);background:rgba(47,129,247,.08)}
+.tag.gold{border-color:var(--accent2);color:var(--accent2);background:rgba(240,180,41,.08)}
+.tag.green{border-color:var(--accent3);color:var(--accent3);background:rgba(61,200,168,.08)}
+/* SECTIONS */
+.section{margin-bottom:4rem;scroll-margin-top:1.5rem}
+.section-header{margin-bottom:1.75rem}
+.section-num{font-size:.72rem;font-family:var(--font-code);color:var(--accent);font-weight:500;letter-spacing:.05em;margin-bottom:.4rem;display:block}
+h2{font-family:var(--font-head);font-size:1.65rem;font-weight:700;line-height:1.2;text-wrap:balance}
+h3{font-family:var(--font-head);font-size:1.1rem;font-weight:600;margin:1.5rem 0 .6rem;color:var(--fg)}
+h4{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:1.25rem 0 .5rem}
+p{margin-bottom:.9rem;color:var(--fg)}
+p:last-child{margin-bottom:0}
+ul,ol{padding-left:1.4rem;margin-bottom:.9rem}
+li{margin-bottom:.3rem;color:var(--fg)}
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:3rem 0}
+/* CARDS GRID */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.1rem}
+.card-icon{font-size:1.4rem;margin-bottom:.5rem}
+.card-title{font-family:var(--font-head);font-size:.9rem;font-weight:600;margin-bottom:.3rem}
+.card-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:1rem 0;border-radius:var(--r);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:500px}
+th{background:var(--surface2);color:var(--muted);font-weight:600;text-align:left;padding:.6rem .9rem;border-bottom:1px solid var(--border);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:.55rem .9rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--fg)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.check{color:var(--success)}
+.cross{color:var(--dim)}
+.partial{color:var(--accent2)}
+/* CODE BLOCKS */
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem;overflow-x:auto;margin:1rem 0}
+code{font-family:var(--font-code);font-size:.82rem;line-height:1.6;color:#E6EDF3}
+.inline-code{font-family:var(--font-code);font-size:.82em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:3px;color:#79C0FF}
+/* BADGE */
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.badge-p1{background:rgba(248,81,73,.15);color:var(--danger)}
+.badge-p2{background:rgba(240,180,41,.15);color:var(--accent2)}
+.badge-p3{background:rgba(61,200,168,.15);color:var(--accent3)}
+.badge-mvp{background:rgba(47,129,247,.15);color:var(--accent)}
+/* FEATURE LIST */
+.feat-list{list-style:none;padding:0;margin:0}
+.feat-item{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.feat-item:last-child{border-bottom:none}
+.feat-num{font-family:var(--font-code);font-size:.72rem;color:var(--dim);min-width:28px;padding-top:.05rem;font-variant-numeric:tabular-nums}
+.feat-name{font-weight:500;font-size:.88rem;flex:1}
+.feat-desc{font-size:.8rem;color:var(--muted)}
+/* ARCH DIAGRAM */
+.arch-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;text-align:center;font-size:.82rem;font-weight:500;min-height:52px;display:flex;align-items:center;justify-content:center}
+.arch-row{display:flex;gap:.75rem;margin:.5rem 0;flex-wrap:wrap}
+.arch-row .arch-box{flex:1;min-width:120px}
+.arch-layer{margin:.75rem 0}
+.layer-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem;font-weight:600}
+.arch-box.accent{border-color:var(--accent);background:rgba(47,129,247,.06)}
+.arch-box.gold{border-color:var(--accent2);background:rgba(240,180,41,.06)}
+.arch-box.green{border-color:var(--accent3);background:rgba(61,200,168,.06)}
+.arch-box.red{border-color:var(--danger);background:rgba(248,81,73,.06)}
+/* TIMELINE */
+.timeline{position:relative;padding-left:1.75rem;margin:1rem 0}
+.timeline::before{content:'';position:absolute;left:.45rem;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:1.75rem}
+.tl-dot{position:absolute;left:-1.75rem;top:.2rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);z-index:1}
+.tl-year{font-family:var(--font-head);font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-title{font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.tl-desc{font-size:.83rem;color:var(--muted);line-height:1.55}
+/* SCORE GRID */
+.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0}
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem}
+.score-name{font-size:.8rem;font-weight:600;margin-bottom:.35rem}
+.score-bar-wrap{background:var(--surface2);border-radius:999px;height:6px;overflow:hidden}
+.score-bar{height:100%;border-radius:999px;background:var(--accent)}
+.score-pct{font-family:var(--font-code);font-size:.72rem;color:var(--muted);margin-top:.3rem}
+/* PRINT/MOBILE NOTE */
+@media(max-width:600px){.main{padding:1.5rem 1rem 3rem}}
+/* PILL ROW */
+.pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.pill{background:var(--tag-bg);border:1px solid var(--border);padding:.2rem .65rem;border-radius:999px;font-size:.77rem;color:var(--muted)}
+/* STEP LIST */
+.steps{counter-reset:steps;list-style:none;padding:0;margin:.75rem 0}
+.step{counter-increment:steps;padding:.7rem 0 .7rem 2.4rem;position:relative;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step::before{content:counter(steps);position:absolute;left:0;top:.6rem;width:1.6rem;height:1.6rem;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;line-height:1.6rem;text-align:center}
+.step-title{font-weight:600;font-size:.88rem;margin-bottom:.2rem}
+.step-desc{font-size:.8rem;color:var(--muted)}
+</style>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">⬡ TALENT OS</div>
+  <div class="sidebar-sub">Cahier d'Architecture v1.0</div>
+  <div id="toc"></div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Agence Emploi Jeunes · Abidjan, Côte d'Ivoire</div>
+  <h1 class="hero-title">TALENT OS<br><span>The Intelligence Layer</span><br>for the Global Labour Market</h1>
+  <p class="hero-desc">Cahier d'architecture complet pour transformer le CV Matcher actuel en une plateforme de Talent Intelligence de classe mondiale — conçue pour l'Afrique, opérable partout.</p>
+  <div class="hero-tags">
+    <span class="tag blue">Version 1.0 — Décembre 2026</span>
+    <span class="tag gold">20 sections · Architecture complète</span>
+    <span class="tag green">MVP → 2055</span>
+    <span class="tag">FastAPI · PostgreSQL · React · AI</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     01 — VISION PRODUIT
+═══════════════════════════════════════════ -->
+<section class="section" id="s01">
+  <div class="section-header">
+    <span class="section-num">01 / 20</span>
+    <h2>Vision Produit Complète</h2>
+  </div>
+
+  <h3>Mission</h3>
+  <p><strong>TALENT OS</strong> est la couche d'intelligence artificielle du marché du travail mondial. Notre mission : connecter chaque talent à l'opportunité qui lui correspond — partout, dans toutes les langues, à tous les niveaux de compétences.</p>
+
+  <h3>Les 3 piliers fondateurs</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Intelligence des Compétences</div>
+      <div class="card-desc">Chaque profil, chaque offre, chaque formation sont mappés sur un graphe universel de compétences (Skills Graph) inspiré de ESCO/O*NET.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Matching de Précision</div>
+      <div class="card-desc">Algorithme multi-dimensionnel à 6 axes (technique, expérience, formation, culture, potentiel, communication) + sémantique vectorielle.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">Africa-First, World-Ready</div>
+      <div class="card-desc">Conçu pour les réalités africaines (connectivité variable, diplômes non-formels, secteurs informels) mais exportable globalement.</div>
+    </div>
+  </div>
+
+  <h3>Problèmes résolus</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Problème marché</th><th>Solution TALENT OS</th></tr>
+      <tr><td>80% des recruteurs trient les CV manuellement</td><td>Scoring IA automatique + pipeline kanban</td></tr>
+      <tr><td>Mismatch compétences ↔ offres</td><td>Skills Graph sémantique bi-directionnel</td></tr>
+      <tr><td>Données RH fragmentées entre outils</td><td>API unifiée + connecteurs (WhatsApp, email, SMS)</td></tr>
+      <tr><td>Marché du travail africain sous-digitalisé</td><td>Interface offline-first, WhatsApp Bot, QR Code</td></tr>
+      <tr><td>Biais dans le recrutement</td><td>Scoring anonymisé + audit IA + conformité EU AI Act</td></tr>
+    </table>
+  </div>
+
+  <h3>Positionnement stratégique</h3>
+  <p>TALENT OS se positionne entre <strong>l'ATS (Applicant Tracking System)</strong> et la <strong>plateforme d'intelligence talent</strong>. Ce n'est pas un job board, ce n'est pas un SIRH — c'est le <em>cerveau analytique</em> qui relie les deux.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     02 — BENCHMARK
+═══════════════════════════════════════════ -->
+<section class="section" id="s02">
+  <div class="section-header">
+    <span class="section-num">02 / 20</span>
+    <h2>Benchmark — 40 Meilleurs Logiciels RH Mondiaux</h2>
+  </div>
+
+  <h3>Catégorie 1 — ATS de pointe</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Produit</th><th>Force clé</th><th>Marché cible</th><th>IA matching</th><th>Prix/mois</th></tr>
+      <tr><td><strong>Greenhouse</strong></td><td>Pipeline structuré, intégrations</td><td>Scale-up US</td><td class="partial">Partiel</td><td>$500+</td></tr>
+      <tr><td><strong>Lever</strong></td><td>UX recruiter, analytics</td><td>Tech US/EU</td><td class="partial">Partiel</td><td>$400+</td></tr>
+      <tr><td><strong>Workday Recruiting</strong></td><td>Intégration SIRH complète</td><td>Enterprise 500+</td><td class="check">Oui</td><td>Sur devis</td></tr>
+      <tr><td><strong>SAP SuccessFactors</strong></td><td>Suite RH totale</td><td>Grands groupes</td><td class="check">Oui</td><td>Sur devis</td></tr>
+      <tr><td><strong>Oracle HCM</strong></td><td>Conformité, multinationales</td><td>Fortune 500</td><td class="check">Oui</td><td>Sur devis</td></tr>
+      <tr><td><strong>iCIMS</strong></td><td>Volume hiring, campus</td><td>US mid-market</td><td class="partial">Partiel</td><td>$300+</td></tr>
+      <tr><td><strong>SmartRecruiters</strong></td><td>Collaborative hiring</td><td>Mondial</td><td class="partial">Partiel</td><td>$250+</td></tr>
+      <tr><td><strong>JazzHR</strong></td><td>PME, simplicité</td><td>US SMB</td><td class="cross">Non</td><td>$75+</td></tr>
+    </table>
+  </div>
+
+  <h3>Catégorie 2 — Talent Intelligence & IA</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Produit</th><th>Force clé</th><th>Différenciateur IA</th></tr>
+      <tr><td><strong>Eightfold.ai</strong></td><td>Skills-based hiring IA</td><td>Deep learning sur 1 Mrd+ profils</td></tr>
+      <tr><td><strong>HiredScore (Bullhorn)</strong></td><td>Scoring IA explainable</td><td>Algorithme auditables, GDPR-ready</td></tr>
+      <tr><td><strong>Phenom People</strong></td><td>Talent Experience Platform</td><td>CRM candidat + IA prédictive</td></tr>
+      <tr><td><strong>Beamery</strong></td><td>Talent Graph propriétaire</td><td>Mapping carrière + rétention</td></tr>
+      <tr><td><strong>SeekOut</strong></td><td>Sourcing IA diversité</td><td>Données GitHub, publications, brevets</td></tr>
+      <tr><td><strong>Findem</strong></td><td>Attribute-based search</td><td>Requêtes sur 100M+ attributs</td></tr>
+      <tr><td><strong>Textio</strong></td><td>Rédaction offres inclusives</td><td>NLP sur biais linguistiques</td></tr>
+    </table>
+  </div>
+
+  <h3>Catégorie 3 — Plateformes africaines & émergentes</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Produit</th><th>Pays</th><th>Force</th><th>Faiblesse</th></tr>
+      <tr><td><strong>Jobberman</strong></td><td>Nigeria/Ghana</td><td>Réseau local fort</td><td>Pas d'IA matching</td></tr>
+      <tr><td><strong>BrighterMonday</strong></td><td>Kenya/Ouganda</td><td>Volume candidats</td><td>UX daté</td></tr>
+      <tr><td><strong>Rekrut.id</strong></td><td>Indonésie</td><td>Marché émergent</td><td>Local uniquement</td></tr>
+      <tr><td><strong>Toptal</strong></td><td>Mondial</td><td>Talents tech premium</td><td>Prix élevé, niche</td></tr>
+      <tr><td><strong>AEJ CV Matcher</strong></td><td>Côte d'Ivoire</td><td>Local, offline, gratuit</td><td>→ <strong>TALENT OS</strong></td></tr>
+    </table>
+  </div>
+
+  <h3>Leçons du benchmark</h3>
+  <ul>
+    <li>Les plateformes enterprise (<em>Workday, SAP</em>) sont puissantes mais inaccessibles aux PME africaines — trop chers, trop complexes.</li>
+    <li>Les plateformes IA (<em>Eightfold, Beamery</em>) sont impressionnantes mais centrées US/EU, sans adaptation africaine.</li>
+    <li>Les plateformes africaines manquent d'IA et de données structurées.</li>
+    <li><strong>Opportunité</strong> : un produit type "Eightfold pour l'Afrique" à prix accessible avec support hors-ligne.</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     03 — MATRICE FONCTIONNALITÉS
+═══════════════════════════════════════════ -->
+<section class="section" id="s03">
+  <div class="section-header">
+    <span class="section-num">03 / 20</span>
+    <h2>Matrice Fonctionnalités / Concurrents</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Fonctionnalité</th>
+        <th>LinkedIn</th><th>Greenhouse</th><th>Eightfold</th><th>Jobberman</th>
+        <th style="color:var(--accent)">TALENT OS</th>
+      </tr>
+      <tr><td>Import CV multi-formats</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="partial">~</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Scoring IA 6 dimensions</td><td class="cross">✗</td><td class="cross">✗</td><td class="partial">~</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Skills Graph sémantique</td><td class="partial">~</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Pipeline Kanban</td><td class="partial">~</td><td class="check">✓</td><td class="partial">~</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Mode hors-ligne</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>WhatsApp Bot</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>LLM local (Ollama)</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Talent Graph</td><td class="partial">~</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Agents IA autonomes</td><td class="cross">✗</td><td class="cross">✗</td><td class="partial">~</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Career Score / Passeport</td><td class="partial">~</td><td class="cross">✗</td><td class="partial">~</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Conformité EU AI Act</td><td class="partial">~</td><td class="partial">~</td><td class="check">✓</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Marché africain natif</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="partial">~</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Open Source / Self-hosted</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="check" style="color:var(--accent)">✓</td></tr>
+      <tr><td>Prix accessible PME africaine</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="partial">~</td><td class="check" style="color:var(--accent)">✓</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     04 — 100+ FONCTIONNALITÉS
+═══════════════════════════════════════════ -->
+<section class="section" id="s04">
+  <div class="section-header">
+    <span class="section-num">04 / 20</span>
+    <h2>100+ Fonctionnalités Priorisées</h2>
+  </div>
+
+  <h3><span class="badge badge-mvp">MVP</span> Phase 0 — Fondation (3 mois)</h3>
+  <ul class="feat-list">
+    <li class="feat-item"><span class="feat-num">F01</span><div><div class="feat-name">Import CV universel</div><div class="feat-desc">PDF, DOCX, ODT, RTF, HTML, TXT, images (OCR)</div></div></li>
+    <li class="feat-item"><span class="feat-num">F02</span><div><div class="feat-name">Import fiche de poste</div><div class="feat-desc">Tous formats + saisie manuelle</div></div></li>
+    <li class="feat-item"><span class="feat-num">F03</span><div><div class="feat-name">Scoring IA 6 dimensions</div><div class="feat-desc">Technique, Expérience, Formation, Culture, Potentiel, Communication</div></div></li>
+    <li class="feat-item"><span class="feat-num">F04</span><div><div class="feat-name">Pipeline Kanban</div><div class="feat-desc">6 colonnes : Nouveau → Examen → Entretien → Offre → Recruté → Rejeté</div></div></li>
+    <li class="feat-item"><span class="feat-num">F05</span><div><div class="feat-name">Notes recruteur</div><div class="feat-desc">Par candidat, par poste, horodatées</div></div></li>
+    <li class="feat-item"><span class="feat-num">F06</span><div><div class="feat-name">Export PDF rapport</div><div class="feat-desc">Fiche candidat + score + recommandations</div></div></li>
+    <li class="feat-item"><span class="feat-num">F07</span><div><div class="feat-name">Dashboard statistiques</div><div class="feat-desc">Nb CVs, distribution scores, pipeline en temps réel</div></div></li>
+    <li class="feat-item"><span class="feat-num">F08</span><div><div class="feat-name">Multi-modèles LLM</div><div class="feat-desc">Ollama local, Groq, OpenAI, Anthropic — agnostique</div></div></li>
+    <li class="feat-item"><span class="feat-num">F09</span><div><div class="feat-name">Interface Web (FastAPI)</div><div class="feat-desc">SPA responsive, sans framework lourd</div></div></li>
+    <li class="feat-item"><span class="feat-num">F10</span><div><div class="feat-name">EXE Windows standalone</div><div class="feat-desc">PyInstaller, zéro installation, Ollama embarqué</div></div></li>
+  </ul>
+
+  <h3><span class="badge badge-p1">P1</span> Phase 1 — Talent Core (mois 4-9)</h3>
+  <ul class="feat-list">
+    <li class="feat-item"><span class="feat-num">F11</span><div><div class="feat-name">Skills Graph</div><div class="feat-desc">Taxonomie ESCO enrichie, relations sémantiques entre compétences</div></div></li>
+    <li class="feat-item"><span class="feat-num">F12</span><div><div class="feat-name">Talent Graph</div><div class="feat-desc">Réseau Personnes × Compétences × Postes × Entreprises</div></div></li>
+    <li class="feat-item"><span class="feat-num">F13</span><div><div class="feat-name">Matching vectoriel</div><div class="feat-desc">Embeddings + pgvector, recherche sémantique</div></div></li>
+    <li class="feat-item"><span class="feat-num">F14</span><div><div class="feat-name">Digital Career Passport</div><div class="feat-desc">Profil vivant du candidat, exportable, vérifiable</div></div></li>
+    <li class="feat-item"><span class="feat-num">F15</span><div><div class="feat-name">Career Score</div><div class="feat-desc">Score global d'employabilité sur 100, par secteur</div></div></li>
+    <li class="feat-item"><span class="feat-num">F16</span><div><div class="feat-name">CV Optimizer IA</div><div class="feat-desc">Suggestions personnalisées pour améliorer le CV</div></div></li>
+    <li class="feat-item"><span class="feat-num">F17</span><div><div class="feat-name">Multi-langue</div><div class="feat-desc">FR, EN, AR, Wolof, Lingala, Swahili (Phase 1)</div></div></li>
+    <li class="feat-item"><span class="feat-num">F18</span><div><div class="feat-name">Multi-tenancy</div><div class="feat-desc">Isolation par organisation/agence</div></div></li>
+    <li class="feat-item"><span class="feat-num">F19</span><div><div class="feat-name">API REST publique</div><div class="feat-desc">Endpoints documentés Swagger, auth API Key</div></div></li>
+    <li class="feat-item"><span class="feat-num">F20</span><div><div class="feat-name">Webhook / Notifications</div><div class="feat-desc">Alertes pipeline, nouveau match, entretien</div></div></li>
+  </ul>
+
+  <h3><span class="badge badge-p2">P2</span> Phase 2 — Intelligence (mois 10-18)</h3>
+  <ul class="feat-list">
+    <li class="feat-item"><span class="feat-num">F21-F30</span><div><div class="feat-name">Agents IA autonomes</div><div class="feat-desc">Researcher, Matcher, Verifier, Outreach, Scheduler, Coach, Analyst, Interviewer, Mapper, Forecaster</div></div></li>
+    <li class="feat-item"><span class="feat-num">F31</span><div><div class="feat-name">Labour Market Intelligence</div><div class="feat-desc">Tendances sectorielles, salaires, compétences émergentes</div></div></li>
+    <li class="feat-item"><span class="feat-num">F32</span><div><div class="feat-name">Assessment Engine</div><div class="feat-desc">Tests techniques, QCM adaptatifs, simulations</div></div></li>
+    <li class="feat-item"><span class="feat-num">F33</span><div><div class="feat-name">Interview Assistant IA</div><div class="feat-desc">Questions personnalisées par profil × poste</div></div></li>
+    <li class="feat-item"><span class="feat-num">F34</span><div><div class="feat-name">Talent CRM</div><div class="feat-desc">Nurturing candidats, campagnes email, pipeline long terme</div></div></li>
+    <li class="feat-item"><span class="feat-num">F35</span><div><div class="feat-name">Workforce Planning</div><div class="feat-desc">Prévision besoins RH N+1, N+3</div></div></li>
+    <li class="feat-item"><span class="feat-num">F36</span><div><div class="feat-name">Find Similar Talent</div><div class="feat-desc">"Trouve 10 profils similaires à ce top-performer"</div></div></li>
+    <li class="feat-item"><span class="feat-num">F37</span><div><div class="feat-name">WhatsApp Bot</div><div class="feat-desc">Candidature, suivi, questions par WhatsApp</div></div></li>
+    <li class="feat-item"><span class="feat-num">F38</span><div><div class="feat-name">QR Code Pro</div><div class="feat-desc">Carte pro numérique, lien vers profil Digital Passport</div></div></li>
+    <li class="feat-item"><span class="feat-num">F39-F60</span><div><div class="feat-name">+22 fonctionnalités avancées</div><div class="feat-desc">Onboarding IA, offboarding tracking, DEI analytics, blind hiring, référencement automatique, scoring de rétention, mobile app, etc.</div></div></li>
+  </ul>
+
+  <h3><span class="badge badge-p3">P3</span> Phase 3 — Plateforme (mois 19-36)</h3>
+  <div class="pill-row">
+    <span class="pill">F61 - Marketplace de talents</span><span class="pill">F62 - Labour Market Digital Twin</span>
+    <span class="pill">F63 - Certifications vérifiables (blockchain)</span><span class="pill">F64 - Prédiction de chômage régional</span>
+    <span class="pill">F65 - API pour gouvernements</span><span class="pill">F66 - Apprentissage continu (LMS)</span>
+    <span class="pill">F67 - Simulateur de trajectoire</span><span class="pill">F68 - Score ESG / impact social</span>
+    <span class="pill">F69 - Conformité locale 54 pays africains</span><span class="pill">F70 - SDK tiers (ATS, SIRH)</span>
+    <span class="pill">F71-F100+ - Vision 2040+</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     05 — ARCHITECTURE FONCTIONNELLE
+═══════════════════════════════════════════ -->
+<section class="section" id="s05">
+  <div class="section-header">
+    <span class="section-num">05 / 20</span>
+    <h2>Architecture Fonctionnelle</h2>
+  </div>
+
+  <div class="arch-layer">
+    <div class="layer-label">Interface Utilisateur</div>
+    <div class="arch-row">
+      <div class="arch-box accent">Web App (React)</div>
+      <div class="arch-box accent">Desktop (Electron)</div>
+      <div class="arch-box accent">Mobile (PWA)</div>
+      <div class="arch-box accent">WhatsApp Bot</div>
+      <div class="arch-box accent">API Publique</div>
+    </div>
+  </div>
+
+  <div class="arch-layer">
+    <div class="layer-label">Couche Produit</div>
+    <div class="arch-row">
+      <div class="arch-box">Matching Engine</div>
+      <div class="arch-box">ATS / Pipeline</div>
+      <div class="arch-box">Career Copilot</div>
+      <div class="arch-box">Labour Market</div>
+      <div class="arch-box">Assessment</div>
+    </div>
+  </div>
+
+  <div class="arch-layer">
+    <div class="layer-label">Intelligence Artificielle</div>
+    <div class="arch-row">
+      <div class="arch-box gold">LLM Gateway</div>
+      <div class="arch-box gold">Agents IA</div>
+      <div class="arch-box gold">Skills Graph</div>
+      <div class="arch-box gold">Vector Search</div>
+      <div class="arch-box gold">NLP Pipeline</div>
+    </div>
+  </div>
+
+  <div class="arch-layer">
+    <div class="layer-label">Backend / API</div>
+    <div class="arch-row">
+      <div class="arch-box">FastAPI (Python)</div>
+      <div class="arch-box">Auth (JWT/OAuth)</div>
+      <div class="arch-box">Queue (Redis)</div>
+      <div class="arch-box">Storage (S3/local)</div>
+    </div>
+  </div>
+
+  <div class="arch-layer">
+    <div class="layer-label">Données</div>
+    <div class="arch-row">
+      <div class="arch-box green">PostgreSQL + pgvector</div>
+      <div class="arch-box green">Graph DB (Neo4j)</div>
+      <div class="arch-box green">Redis Cache</div>
+      <div class="arch-box green">OpenSearch</div>
+    </div>
+  </div>
+
+  <h3>Modules fonctionnels majeurs</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Module</th><th>Description</th><th>Phase</th></tr>
+      <tr><td><strong>CV Intelligence</strong></td><td>Parsing, structuration, extraction d'entités</td><td><span class="badge badge-mvp">MVP</span></td></tr>
+      <tr><td><strong>Job Intelligence</strong></td><td>Parsing offres, normalisation, mapping ESCO</td><td><span class="badge badge-mvp">MVP</span></td></tr>
+      <tr><td><strong>Matching Engine</strong></td><td>Scoring multi-dimensionnel + vectoriel</td><td><span class="badge badge-mvp">MVP</span></td></tr>
+      <tr><td><strong>ATS Pipeline</strong></td><td>Kanban, workflow, emails, notes</td><td><span class="badge badge-mvp">MVP</span></td></tr>
+      <tr><td><strong>Skills Graph</strong></td><td>Taxonomie + relations sémantiques</td><td><span class="badge badge-p1">P1</span></td></tr>
+      <tr><td><strong>Talent Graph</strong></td><td>Réseau de relations talent-poste-entreprise</td><td><span class="badge badge-p1">P1</span></td></tr>
+      <tr><td><strong>Career Copilot</strong></td><td>Coach IA pour candidats</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Labour Market LMI</strong></td><td>Données marché, tendances, salaires</td><td><span class="badge badge-p2">P2</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     06 — ARCHITECTURE TECHNIQUE
+═══════════════════════════════════════════ -->
+<section class="section" id="s06">
+  <div class="section-header">
+    <span class="section-num">06 / 20</span>
+    <h2>Architecture Technique</h2>
+  </div>
+
+  <h3>Stack technologique</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Couche</th><th>Technologie MVP</th><th>Technologie cible</th></tr>
+      <tr><td>Frontend</td><td>HTML/CSS/JS vanilla</td><td>React 18 + TypeScript + Tailwind</td></tr>
+      <tr><td>Desktop</td><td>Tkinter + EXE PyInstaller</td><td>Electron + React</td></tr>
+      <tr><td>Backend API</td><td>FastAPI (Python 3.11)</td><td>FastAPI + gRPC microservices</td></tr>
+      <tr><td>Base de données</td><td>SQLite → PostgreSQL</td><td>PostgreSQL 16 + pgvector + TimescaleDB</td></tr>
+      <tr><td>Vector Store</td><td>pgvector (intégré PG)</td><td>pgvector + Qdrant</td></tr>
+      <tr><td>Graph DB</td><td>—</td><td>Neo4j ou FalkorDB</td></tr>
+      <tr><td>Cache</td><td>Mémoire Python</td><td>Redis 7</td></tr>
+      <tr><td>Search</td><td>SQL LIKE</td><td>OpenSearch / Meilisearch</td></tr>
+      <tr><td>Queue</td><td>Asyncio tasks</td><td>Redis Queue / Celery</td></tr>
+      <tr><td>LLM local</td><td>Ollama (Llama3, Gemma)</td><td>Ollama + vLLM</td></tr>
+      <tr><td>LLM cloud</td><td>Groq API</td><td>Multi-provider gateway</td></tr>
+      <tr><td>Authentification</td><td>—</td><td>JWT + OAuth2 (Google, LinkedIn)</td></tr>
+      <tr><td>Conteneurs</td><td>Docker Compose</td><td>Kubernetes (K8s)</td></tr>
+      <tr><td>CI/CD</td><td>GitHub Actions</td><td>GitHub Actions + ArgoCD</td></tr>
+      <tr><td>Monitoring</td><td>Logs fichier</td><td>Prometheus + Grafana + Sentry</td></tr>
+      <tr><td>Cloud</td><td>Local / VPS</td><td>AWS/GCP + multi-région Afrique</td></tr>
+    </table>
+  </div>
+
+  <h3>LLM Gateway — Architecture agnostique</h3>
+  <pre><code>class LLMGateway:
+    providers = {
+        "ollama":    OllamaProvider(base_url="http://localhost:11434"),
+        "groq":      GroqProvider(api_key=GROQ_KEY),
+        "openai":    OpenAIProvider(api_key=OAI_KEY),
+        "anthropic": AnthropicProvider(api_key=CLAUDE_KEY),
+        "deepseek":  DeepSeekProvider(api_key=DS_KEY),
+        "gemini":    GeminiProvider(api_key=GEMINI_KEY),
+    }
+    # Fallback automatique: ollama → groq → openai
+    async def complete(self, messages, model="auto", fallback=True):
+        ...</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     07 — MODÈLE DE DONNÉES
+═══════════════════════════════════════════ -->
+<section class="section" id="s07">
+  <div class="section-header">
+    <span class="section-num">07 / 20</span>
+    <h2>Modèle de Données Complet</h2>
+  </div>
+
+  <h3>Entités principales</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Entité</th><th>Clé</th><th>Attributs principaux</th></tr>
+      <tr><td><strong>Organization</strong></td><td>org_id UUID</td><td>name, plan, settings, country, logo</td></tr>
+      <tr><td><strong>User</strong></td><td>user_id UUID</td><td>email, role, org_id, auth_provider, prefs</td></tr>
+      <tr><td><strong>Candidate</strong></td><td>candidate_id UUID</td><td>name, email, phone, location, career_score, embedding[]</td></tr>
+      <tr><td><strong>CV</strong></td><td>cv_id UUID</td><td>candidate_id, raw_text, structured JSON, file_path, language, parsed_at</td></tr>
+      <tr><td><strong>Job</strong></td><td>job_id UUID</td><td>title, org_id, description, required_skills[], embedding[], status</td></tr>
+      <tr><td><strong>Match</strong></td><td>match_id UUID</td><td>cv_id, job_id, global_score, dimensions JSON, pipeline_status, notes</td></tr>
+      <tr><td><strong>Skill</strong></td><td>skill_id UUID</td><td>name, esco_uri, category, synonyms[], embedding[]</td></tr>
+      <tr><td><strong>SkillRelation</strong></td><td>—</td><td>skill_id_a, skill_id_b, relation_type, weight</td></tr>
+      <tr><td><strong>Assessment</strong></td><td>assessment_id UUID</td><td>candidate_id, type, score, answers JSON, completed_at</td></tr>
+      <tr><td><strong>Interview</strong></td><td>interview_id UUID</td><td>match_id, scheduled_at, type, notes, outcome</td></tr>
+      <tr><td><strong>CareerEvent</strong></td><td>event_id UUID</td><td>candidate_id, type, company, title, start_date, end_date, skills[]</td></tr>
+      <tr><td><strong>LMISnapshot</strong></td><td>snap_id UUID</td><td>country, sector, role, avg_salary, demand_score, date</td></tr>
+    </table>
+  </div>
+
+  <h3>Relations clés</h3>
+  <pre><code>Candidate ──< CV ──< Match >── Job >── Organization
+Candidate ──< CareerEvent
+Candidate ──< Assessment
+Match ──< Interview
+Skill ──< SkillRelation >── Skill  (graphe)
+CV ─── Candidate (embedding dans pgvector)
+Job ─── Organization (embedding dans pgvector)</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     08 — ALGORITHME DE MATCHING
+═══════════════════════════════════════════ -->
+<section class="section" id="s08">
+  <div class="section-header">
+    <span class="section-num">08 / 20</span>
+    <h2>Algorithme de Matching</h2>
+  </div>
+
+  <h3>Score global — 6 dimensions pondérées</h3>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-name">Compétences techniques</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:30%;background:var(--accent)"></div></div>
+      <div class="score-pct">30% — Hard skills, stack tech</div>
+    </div>
+    <div class="score-card">
+      <div class="score-name">Expérience pertinente</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:20%;background:var(--accent2)"></div></div>
+      <div class="score-pct">20% — Années + secteur + niveau</div>
+    </div>
+    <div class="score-card">
+      <div class="score-name">Formation / Diplômes</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:15%;background:var(--accent3)"></div></div>
+      <div class="score-pct">15% — Niveau + domaine + accréditation</div>
+    </div>
+    <div class="score-card">
+      <div class="score-name">Culture Fit</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:15%;background:#A78BFA"></div></div>
+      <div class="score-pct">15% — Valeurs, style de travail</div>
+    </div>
+    <div class="score-card">
+      <div class="score-name">Potentiel d'évolution</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:10%;background:#FB7185"></div></div>
+      <div class="score-pct">10% — Progression, apprentissage</div>
+    </div>
+    <div class="score-card">
+      <div class="score-name">Communication</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:10%;background:#34D399"></div></div>
+      <div class="score-pct">10% — Langues, soft skills, leadership</div>
+    </div>
+  </div>
+
+  <h3>Pipeline de matching</h3>
+  <ol class="steps">
+    <li><div class="step-title">Parsing &amp; Extraction</div><div class="step-desc">Extraction LLM → JSON structuré (nom, compétences, expériences, formation, langues)</div></li>
+    <li><div class="step-title">Normalisation ESCO</div><div class="step-desc">Mapping des compétences extraites vers le référentiel ESCO via embedding similarity</div></li>
+    <li><div class="step-title">Vectorisation</div><div class="step-desc">Génération d'embeddings 1536 dims pour le CV et le poste (OpenAI ada / local nomic-embed)</div></li>
+    <li><div class="step-title">Score sémantique</div><div class="step-desc">Cosine similarity entre embeddings CV ↔ JD = score de base 0-100</div></li>
+    <li><div class="step-title">Scoring 6D LLM</div><div class="step-desc">Prompt structuré → extraction des 6 dimensions avec justification en langage naturel</div></li>
+    <li><div class="step-title">Score composite</div><div class="step-desc">score_global = Σ(dim_i × poids_i) × 100 — normalisé sur 100</div></li>
+    <li><div class="step-title">Recommandation</div><div class="step-desc">TOP_MATCH (≥80), BON_MATCH (60-79), MATCH_PARTIEL (40-59), NON_RECOMMANDÉ (&lt;40)</div></li>
+  </ol>
+
+  <h3>Formule</h3>
+  <pre><code>score_global = (
+    comp_tech      × 0.30 +
+    exp_pertinente × 0.20 +
+    formation      × 0.15 +
+    culture_fit    × 0.15 +
+    potentiel      × 0.10 +
+    communication  × 0.10
+) × 100
+
+# Bonus sémantique vectoriel (optionnel, Phase 1)
+score_final = score_global × 0.7 + cosine_similarity × 0.3</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     09 — SKILLS GRAPH
+═══════════════════════════════════════════ -->
+<section class="section" id="s09">
+  <div class="section-header">
+    <span class="section-num">09 / 20</span>
+    <h2>Skills Graph</h2>
+  </div>
+
+  <p>Le Skills Graph est la colonne vertébrale taxonomique de TALENT OS. Chaque compétence est un nœud dans un graphe dirigé de relations sémantiques.</p>
+
+  <h3>Structure du nœud Skill</h3>
+  <pre><code>{
+  "skill_id": "uuid",
+  "name": "Machine Learning",
+  "esco_uri": "http://data.europa.eu/esco/skill/S1.5.3",
+  "category": "HARD_SKILL",
+  "sector": ["Tech", "Data Science"],
+  "synonyms": ["ML", "Deep Learning", "IA prédictive"],
+  "embedding": [0.023, -0.187, ...],  // 1536 dims
+  "demand_score": 94,                 // Marché Afrique 2026
+  "growth_rate": "+18%/an"
+}</code></pre>
+
+  <h3>Types de relations</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Relation</th><th>Exemple</th><th>Usage</th></tr>
+      <tr><td><code>REQUIRES</code></td><td>Machine Learning → Python</td><td>Prérequis technique</td></tr>
+      <tr><td><code>ENHANCES</code></td><td>Python → Data Analysis</td><td>Compétence amplificatrice</td></tr>
+      <tr><td><code>IS_PART_OF</code></td><td>TensorFlow → Machine Learning</td><td>Hiérarchie taxonomique</td></tr>
+      <tr><td><code>SIMILAR_TO</code></td><td>React → Vue.js</td><td>Substituabilité</td></tr>
+      <tr><td><code>LEADS_TO</code></td><td>Junior Dev → Senior Dev</td><td>Progression de carrière</td></tr>
+      <tr><td><code>VALUED_IN</code></td><td>Swahili → Marché Kenya</td><td>Valeur géographique</td></tr>
+    </table>
+  </div>
+
+  <h3>Sources de données</h3>
+  <div class="pill-row">
+    <span class="pill">ESCO v1.2 (EU, 13 905 compétences)</span>
+    <span class="pill">O*NET (US, 35 000+ occupations)</span>
+    <span class="pill">LinkedIn Skills Graph (inféré)</span>
+    <span class="pill">Offres d'emploi africaines (scraping)</span>
+    <span class="pill">Certifications Coursera/edX</span>
+    <span class="pill">Référentiels CFA/UEMOA</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     10 — TALENT GRAPH
+═══════════════════════════════════════════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <span class="section-num">10 / 20</span>
+    <h2>Talent Graph</h2>
+  </div>
+
+  <p>Le Talent Graph est une représentation dynamique des connexions entre <strong>Personnes</strong>, <strong>Compétences</strong>, <strong>Postes</strong>, <strong>Entreprises</strong> et <strong>Formations</strong>.</p>
+
+  <h3>Nœuds du graphe</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">👤</div><div class="card-title">Person</div><div class="card-desc">Candidat ou employé avec profil, compétences, historique</div></div>
+    <div class="card"><div class="card-icon">🏢</div><div class="card-title">Company</div><div class="card-desc">Entreprise, secteur, culture, technologies utilisées</div></div>
+    <div class="card"><div class="card-icon">💼</div><div class="card-title">Role</div><div class="card-desc">Poste normalisé (ex: "Data Engineer L3")</div></div>
+    <div class="card"><div class="card-icon">⚡</div><div class="card-title">Skill</div><div class="card-desc">Nœud du Skills Graph (voir section 09)</div></div>
+    <div class="card"><div class="card-icon">🎓</div><div class="card-title">Education</div><div class="card-desc">Diplôme, formation, certification</div></div>
+    <div class="card"><div class="card-icon">📍</div><div class="card-title">Location</div><div class="card-desc">Ville, pays, région (géolocalisation talent)</div></div>
+  </div>
+
+  <h3>Relations clés du Talent Graph</h3>
+  <pre><code>(Person)-[:HAS_SKILL {level, since}]->(Skill)
+(Person)-[:WORKED_AT {from, to, title}]->(Company)
+(Person)-[:HELD_ROLE]->(Role)
+(Person)-[:STUDIED_AT {degree, year}]->(Education)
+(Company)-[:HAS_OPENING]->(Role)
+(Role)-[:REQUIRES_SKILL {mandatory}]->(Skill)
+(Skill)-[:SIMILAR_TO {similarity: 0.87}]->(Skill)
+(Person)-[:KNOWS {strength}]->(Person)  // réseau</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     11 — AGENTS IA
+═══════════════════════════════════════════ -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <span class="section-num">11 / 20</span>
+    <h2>Agents IA</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Agent</th><th>Rôle</th><th>Outils</th><th>Phase</th></tr>
+      <tr><td><strong>Researcher</strong></td><td>Recherche proactive de profils sur le web, LinkedIn, GitHub</td><td>Web search, scraping API</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Matcher</strong></td><td>Lance et optimise le matching en arrière-plan</td><td>Scoring engine, pgvector</td><td><span class="badge badge-mvp">MVP</span></td></tr>
+      <tr><td><strong>Verifier</strong></td><td>Vérifie diplômes, certifications, références</td><td>APIs universitaires, LinkedIn</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Outreach</strong></td><td>Rédige et envoie des messages personnalisés aux candidats</td><td>Email API, WhatsApp</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Scheduler</strong></td><td>Planifie les entretiens selon disponibilités</td><td>Calendar API, email</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Interviewer</strong></td><td>Génère des questions contextuelles par profil × poste</td><td>LLM + Skills Graph</td><td><span class="badge badge-p1">P1</span></td></tr>
+      <tr><td><strong>Career Coach</strong></td><td>Conseille le candidat sur sa trajectoire, ses lacunes</td><td>LLM + LMI + Skills Graph</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Analyst</strong></td><td>Génère des rapports de marché et de performance RH</td><td>SQL, charts, LLM</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td><strong>Forecaster</strong></td><td>Prédit besoins en recrutement, risques de départ</td><td>ML models, TimescaleDB</td><td><span class="badge badge-p3">P3</span></td></tr>
+      <tr><td><strong>Mapper</strong></td><td>Mappe en continu nouvelles compétences sur ESCO</td><td>Embeddings, vector search</td><td><span class="badge badge-p1">P1</span></td></tr>
+    </table>
+  </div>
+
+  <h3>Principe Human-in-the-Loop</h3>
+  <p>Tous les agents <em>recommandent</em> — seul le recruteur humain <em>décide</em>. Conformité EU AI Act Article 14 : contrôle humain obligatoire sur toute décision d'emploi automatisée. L'IA est une couche de suggestion, jamais de décision finale.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     12 — INTERFACES
+═══════════════════════════════════════════ -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <span class="section-num">12 / 20</span>
+    <h2>Interfaces Candidat / Recruteur / RH</h2>
+  </div>
+
+  <h3>Interface Recruteur (priorité MVP)</h3>
+  <ul>
+    <li><strong>Dashboard</strong> : KPIs temps réel (CVs reçus, matches en attente, pipeline global)</li>
+    <li><strong>Gestion CVs</strong> : table filtrée, recherche full-text, vue détaillée structurée</li>
+    <li><strong>Matching</strong> : sélection de CVs × poste, lancement en masse, suivi de progression</li>
+    <li><strong>Rapport</strong> : modal wide avec score anneau SVG, 6 barres dimensionnelles, questions entretien, plan onboarding</li>
+    <li><strong>Pipeline Kanban</strong> : colonnes drag-and-drop, filtre par poste, notes inline</li>
+  </ul>
+
+  <h3>Interface Candidat (Phase 1)</h3>
+  <ul>
+    <li><strong>Profil Digital Passport</strong> : CV structuré, compétences validées, Career Score</li>
+    <li><strong>Career Copilot</strong> : chat IA pour optimiser CV, se préparer aux entretiens</li>
+    <li><strong>Suivi candidature</strong> : statut en temps réel dans le pipeline du recruteur</li>
+    <li><strong>Recommandations</strong> : offres correspondant au profil, formations suggérées</li>
+  </ul>
+
+  <h3>Interface DRH / Analytics (Phase 2)</h3>
+  <ul>
+    <li><strong>Workforce Dashboard</strong> : répartition compétences équipe, gaps, risques de départ</li>
+    <li><strong>Labour Market Intel</strong> : tendances salaires, compétences émergentes par secteur</li>
+    <li><strong>Rapports conformité</strong> : DEI, parité, audit IA pour EU AI Act</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     13 — SÉCURITÉ IA & GOUVERNANCE
+═══════════════════════════════════════════ -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <span class="section-num">13 / 20</span>
+    <h2>Sécurité IA et Gouvernance</h2>
+  </div>
+
+  <h3>Cadres de conformité</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Cadre</th><th>Exigences clés pour TALENT OS</th></tr>
+      <tr><td><strong>EU AI Act (2024)</strong></td><td>Système à haut risque (Art. 6) → transparence, contrôle humain, documentation, audit</td></tr>
+      <tr><td><strong>RGPD / GDPR</strong></td><td>Consentement explicite, droit à l'effacement, portabilité des données, DPO</td></tr>
+      <tr><td><strong>Loi ivoirienne</strong></td><td>Protection données personnelles (Loi n° 2013-450), ARTCI</td></tr>
+      <tr><td><strong>ISO 27001</strong></td><td>Cible Phase 2 : certification sécurité information</td></tr>
+    </table>
+  </div>
+
+  <h3>Mesures techniques anti-biais</h3>
+  <ul>
+    <li><strong>Blind scoring</strong> : suppression du nom, genre, âge, ethnie avant le scoring IA</li>
+    <li><strong>Audit de parité</strong> : monitoring continu des taux de sélection par groupe démographique</li>
+    <li><strong>Explicabilité</strong> : chaque score accompagné d'une justification en langage naturel</li>
+    <li><strong>Dataset diversifié</strong> : entraînement sur données multi-culturelles, multilinguales</li>
+    <li><strong>Red teaming</strong> : tests adversariaux réguliers sur le moteur de scoring</li>
+  </ul>
+
+  <h3>Sécurité infrastructure</h3>
+  <div class="pill-row">
+    <span class="pill">HTTPS/TLS partout</span><span class="pill">JWT rotation</span><span class="pill">Rate limiting API</span>
+    <span class="pill">Chiffrement at-rest AES-256</span><span class="pill">Logs d'audit immuables</span>
+    <span class="pill">Isolation tenant PostgreSQL</span><span class="pill">Backup quotidien chiffré</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     14 — MODÈLE ÉCONOMIQUE
+═══════════════════════════════════════════ -->
+<section class="section" id="s14">
+  <div class="section-header">
+    <span class="section-num">14 / 20</span>
+    <h2>Modèle Économique SaaS / API / Enterprise</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Plan</th><th>Cible</th><th>Fonctionnalités</th><th>Prix/mois</th></tr>
+      <tr><td><strong>Starter</strong></td><td>Agences &lt;5 recruteurs</td><td>50 CVs/mois, 5 postes, matching IA, Kanban</td><td>Gratuit</td></tr>
+      <tr><td><strong>Pro</strong></td><td>Agences PME</td><td>Illimité CVs, postes, API, Skills Graph, rapport PDF</td><td>49 €/mois</td></tr>
+      <tr><td><strong>Business</strong></td><td>Entreprises 50-500</td><td>Multi-utilisateurs, Analytics DRH, Agents IA, White-label</td><td>199 €/mois</td></tr>
+      <tr><td><strong>Enterprise</strong></td><td>Grands groupes, gouvernements</td><td>On-premise, SLA 99.9%, intégrations SIRH, API complète</td><td>Sur devis</td></tr>
+      <tr><td><strong>API Pay-per-use</strong></td><td>Développeurs, intégrateurs</td><td>REST API, 1000 matchings = $20</td><td>$0.02/match</td></tr>
+    </table>
+  </div>
+
+  <h3>Marchés additionnels</h3>
+  <ul>
+    <li><strong>Gouvernements africains</strong> : licences nationales pour agences publiques d'emploi</li>
+    <li><strong>Institutions de formation</strong> : module placement des diplômés</li>
+    <li><strong>ONG / Développement</strong> : tarif solidaire pour accès à l'emploi des jeunes</li>
+    <li><strong>Data marketplace</strong> : insights de marché du travail agrégés (anonymisés) aux employeurs</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     15 — ROADMAP 2026-2030
+═══════════════════════════════════════════ -->
+<section class="section" id="s15">
+  <div class="section-header">
+    <span class="section-num">15 / 20</span>
+    <h2>Roadmap 2026–2030</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-year">Q1–Q2 2026 — MVP</div>
+      <div class="tl-title">Fondation opérationnelle</div>
+      <div class="tl-desc">CV Matcher → TALENT OS Core. FastAPI + PostgreSQL + UI React. EXE Windows. Déploiement AEJ Abidjan.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-year">Q3–Q4 2026 — Talent Core</div>
+      <div class="tl-title">Skills Graph + Matching vectoriel</div>
+      <div class="tl-desc">pgvector, ESCO mapping, Digital Career Passport, Career Score, API v1, multi-tenancy.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent2)"></div>
+      <div class="tl-year">2027 — Intelligence Layer</div>
+      <div class="tl-title">Agents IA + LMI + WhatsApp</div>
+      <div class="tl-desc">10 agents IA autonomes, Labour Market Intelligence, WhatsApp Bot, Assessment Engine. Expansion CI, Sénégal, Ghana.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent2)"></div>
+      <div class="tl-year">2028 — Talent Platform</div>
+      <div class="tl-title">SaaS multi-pays + Talent Graph</div>
+      <div class="tl-desc">Neo4j Talent Graph, Talent CRM, Workforce Planning, Certifications, Mobile app. 10 pays africains.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent3)"></div>
+      <div class="tl-year">2029–2030 — Scale</div>
+      <div class="tl-title">Pan-africain + intégrations mondiales</div>
+      <div class="tl-desc">30 pays, 1M+ profils, Labour Market Digital Twin, API gouvernementale, partenariats UA/CEDEAO/BIT.</div>
+    </div>
+  </div>
+
+  <h3>Métriques de succès 2030</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">👥</div><div class="card-title">1 million</div><div class="card-desc">Profils candidats actifs</div></div>
+    <div class="card"><div class="card-icon">🏢</div><div class="card-title">5 000</div><div class="card-desc">Entreprises clientes</div></div>
+    <div class="card"><div class="card-icon">🌍</div><div class="card-title">30 pays</div><div class="card-desc">Présence africaine</div></div>
+    <div class="card"><div class="card-icon">💰</div><div class="card-title">€2M ARR</div><div class="card-desc">Revenus récurrents annuels</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     16 — VISION 2030-2055
+═══════════════════════════════════════════ -->
+<section class="section" id="s16">
+  <div class="section-header">
+    <span class="section-num">16 / 20</span>
+    <h2>Architecture Évolutive 2030–2040 et 2040–2055</h2>
+  </div>
+
+  <h3>2030–2040 : Le Système Nerveux du Marché du Travail Africain</h3>
+  <ul>
+    <li><strong>Labour Market Digital Twin</strong> : modèle temps réel du marché du travail de 54 pays africains</li>
+    <li><strong>Certifications décentralisées</strong> : blockchain (Polygon/Ethereum) pour diplômes et compétences vérifiables</li>
+    <li><strong>IA générative personnalisée</strong> : modèle LLM fine-tuné sur données africaines (langues, cultures, secteurs)</li>
+    <li><strong>Prédiction macroéconomique</strong> : anticipation des besoins en compétences par secteur et par pays</li>
+    <li><strong>Intégration systèmes éducatifs</strong> : lien direct universités → entreprises via API TALENT OS</li>
+  </ul>
+
+  <h3>2040–2055 : Infrastructure Universelle du Capital Humain</h3>
+  <ul>
+    <li><strong>Digital Career Passport universel</strong> : identité professionnelle reconnue par 100+ gouvernements</li>
+    <li><strong>AGI-augmented workforce planning</strong> : planification des besoins humains à l'ère de l'automatisation</li>
+    <li><strong>Skills-based economy</strong> : TALENT OS comme infrastructure de référence pour toutes les transactions de compétences</li>
+    <li><strong>African Labour Market Standard</strong> : TALENT OS comme référentiel officiel de l'Union Africaine</li>
+    <li><strong>Continuum formation-emploi</strong> : parcours apprenants continus de 0 à 60 ans, géré par l'IA</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     17 — SPÉCIFICATIONS MVP
+═══════════════════════════════════════════ -->
+<section class="section" id="s17">
+  <div class="section-header">
+    <span class="section-num">17 / 20</span>
+    <h2>Spécifications MVP</h2>
+  </div>
+
+  <h3>Périmètre MVP (3 mois)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Composant</th><th>Inclus MVP</th><th>Exclu MVP</th></tr>
+      <tr><td>Import CVs</td><td>PDF, DOCX, images OCR</td><td>ODT, RTF, PPTX</td></tr>
+      <tr><td>Import offres</td><td>Texte brut + PDF</td><td>Scraping sites emploi</td></tr>
+      <tr><td>Matching IA</td><td>6D scoring + LLM local</td><td>Embeddings vectoriels</td></tr>
+      <tr><td>Pipeline</td><td>Kanban 6 colonnes + notes</td><td>Emails automatiques</td></tr>
+      <tr><td>Dashboard</td><td>Stats basiques</td><td>Analytics avancés</td></tr>
+      <tr><td>Auth</td><td>Non (accès local)</td><td>Multi-users, OAuth</td></tr>
+      <tr><td>Base de données</td><td>SQLite</td><td>PostgreSQL</td></tr>
+      <tr><td>Interface</td><td>Web (FastAPI)</td><td>Mobile, Electron</td></tr>
+      <tr><td>EXE Windows</td><td>Oui (PyInstaller)</td><td>Mac, Linux</td></tr>
+    </table>
+  </div>
+
+  <h3>Critères d'acceptation MVP</h3>
+  <ul>
+    <li>Upload d'un CV PDF en moins de 3 secondes</li>
+    <li>Score de matching généré en moins de 15 secondes (Ollama local)</li>
+    <li>Rapport affiché avec score global + 6 dimensions + recommandation</li>
+    <li>Mise à jour du pipeline par glisser-déposer ou sélecteur</li>
+    <li>EXE Windows fonctionne sans Python installé</li>
+    <li>Données persistées entre redémarrages</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     18 — STRUCTURE GIT
+═══════════════════════════════════════════ -->
+<section class="section" id="s18">
+  <div class="section-header">
+    <span class="section-num">18 / 20</span>
+    <h2>Structure Git Exacte du Projet</h2>
+  </div>
+
+  <pre><code>talent-os/
+├── README.md
+├── .gitignore
+├── docker-compose.yml
+├── Makefile
+│
+├── apps/
+│   ├── web/                     # Frontend React (cible Phase 1)
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   ├── pages/
+│   │   │   ├── hooks/
+│   │   │   └── api/
+│   │   ├── public/
+│   │   └── package.json
+│   │
+│   └── desktop/                 # Electron (Phase 2)
+│       └── ...
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI entry point
+│   │   ├── config.py            # Settings (env vars, frozen mode)
+│   │   ├── database.py          # SQLAlchemy / asyncpg setup
+│   │   ├── models/
+│   │   │   ├── db_models.py     # ORM models
+│   │   │   └── schemas.py       # Pydantic schemas
+│   │   ├── routers/
+│   │   │   ├── cv_router.py
+│   │   │   ├── job_router.py
+│   │   │   ├── match_router.py
+│   │   │   ├── candidate_router.py
+│   │   │   └── lmi_router.py
+│   │   ├── services/
+│   │   │   ├── ai_service.py    # LLM Gateway + scoring
+│   │   │   ├── parser_service.py # CV/JD parsing
+│   │   │   ├── vector_service.py # Embeddings + pgvector
+│   │   │   ├── skills_service.py # Skills Graph
+│   │   │   └── lmi_service.py   # Labour Market Intelligence
+│   │   └── agents/
+│   │       ├── matcher.py
+│   │       ├── researcher.py
+│   │       ├── coach.py
+│   │       └── outreach.py
+│   ├── tests/
+│   │   ├── test_matching.py
+│   │   └── test_parsing.py
+│   └── requirements.txt
+│
+├── frontend/                    # UI vanilla (MVP actuel)
+│   ├── index.html
+│   ├── css/app.css
+│   └── js/
+│       ├── main.js
+│       ├── api.js
+│       └── components.js
+│
+├── data/
+│   ├── skills/
+│   │   ├── esco_skills.json     # Taxonomie ESCO
+│   │   └── africa_skills.json   # Compétences spécifiques Afrique
+│   └── migrations/
+│       ├── 001_initial.sql
+│       └── 002_add_vectors.sql
+│
+├── ml/
+│   ├── embeddings/              # Scripts génération embeddings
+│   ├── bias_audit/              # Tests biais algorithmiques
+│   └── notebooks/               # Explorations Jupyter
+│
+├── docs/
+│   ├── architecture/            # Ce document
+│   ├── api/                     # Swagger specs
+│   └── guides/                  # Installation, usage
+│
+└── deploy/
+    ├── windows/
+    │   ├── BUILD_EXE.bat
+    │   └── cv_matcher.spec
+    ├── docker/
+    │   └── Dockerfile
+    └── k8s/                     # Phase 2+
+        └── manifests/</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     19 — POSTGRESQL
+═══════════════════════════════════════════ -->
+<section class="section" id="s19">
+  <div class="section-header">
+    <span class="section-num">19 / 20</span>
+    <h2>Base de Données PostgreSQL</h2>
+  </div>
+
+  <h3>Schéma principal</h3>
+  <pre><code>-- Extensions
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS vector;  -- pgvector
+
+-- Organisations (multi-tenancy)
+CREATE TABLE organizations (
+  org_id    UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  name      TEXT NOT NULL,
+  plan      TEXT DEFAULT 'starter',
+  country   TEXT DEFAULT 'CI',
+  settings  JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Candidats
+CREATE TABLE candidates (
+  candidate_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  org_id       UUID REFERENCES organizations(org_id),
+  name         TEXT,
+  email        TEXT,
+  phone        TEXT,
+  location     TEXT,
+  career_score FLOAT DEFAULT 0,
+  embedding    vector(1536),
+  metadata     JSONB DEFAULT '{}',
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- CVs
+CREATE TABLE cvs (
+  cv_id        UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  candidate_id UUID REFERENCES candidates(candidate_id) ON DELETE CASCADE,
+  org_id       UUID REFERENCES organizations(org_id),
+  raw_text     TEXT,
+  structured   JSONB,  -- {skills, experience, education, languages}
+  file_path    TEXT,
+  language     TEXT DEFAULT 'fr',
+  embedding    vector(1536),
+  parsed_at    TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Offres d'emploi
+CREATE TABLE jobs (
+  job_id       UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  org_id       UUID REFERENCES organizations(org_id),
+  title        TEXT NOT NULL,
+  description  TEXT,
+  required_skills JSONB DEFAULT '[]',
+  embedding    vector(1536),
+  status       TEXT DEFAULT 'active',
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Résultats de matching
+CREATE TABLE matches (
+  match_id         UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  cv_id            UUID REFERENCES cvs(cv_id),
+  job_id           UUID REFERENCES jobs(job_id),
+  global_score     FLOAT,
+  comp_tech        FLOAT,
+  exp_pertinente   FLOAT,
+  formation        FLOAT,
+  culture_fit      FLOAT,
+  potentiel        FLOAT,
+  communication    FLOAT,
+  recommendation   TEXT,
+  report_json      JSONB,
+  pipeline_status  TEXT DEFAULT 'nouveau',
+  notes            TEXT,
+  created_at       TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(cv_id, job_id)
+);
+
+-- Compétences (Skills Graph nodes)
+CREATE TABLE skills (
+  skill_id    UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  name        TEXT NOT NULL UNIQUE,
+  esco_uri    TEXT,
+  category    TEXT,  -- HARD_SKILL, SOFT_SKILL, LANGUAGE
+  sector      TEXT[],
+  synonyms    TEXT[],
+  embedding   vector(1536),
+  demand_score FLOAT DEFAULT 0
+);
+
+-- Relations du Skills Graph
+CREATE TABLE skill_relations (
+  id            SERIAL PRIMARY KEY,
+  skill_id_a    UUID REFERENCES skills(skill_id),
+  skill_id_b    UUID REFERENCES skills(skill_id),
+  relation_type TEXT,  -- REQUIRES, ENHANCES, SIMILAR_TO, etc.
+  weight        FLOAT DEFAULT 1.0
+);
+
+-- Index vectoriels pour recherche sémantique
+CREATE INDEX ON cvs USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+CREATE INDEX ON jobs USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+CREATE INDEX ON skills USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+
+-- Index standards
+CREATE INDEX ON matches(cv_id);
+CREATE INDEX ON matches(job_id);
+CREATE INDEX ON matches(pipeline_status);
+CREATE INDEX ON matches(global_score DESC);</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     20 — PREMIER PROTOTYPE
+═══════════════════════════════════════════ -->
+<section class="section" id="s20">
+  <div class="section-header">
+    <span class="section-num">20 / 20</span>
+    <h2>Premier Prototype Fonctionnel Windows + Web</h2>
+  </div>
+
+  <h3>Ce qui existe déjà (CV Matcher actuel)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Composant</th><th>Fichier</th><th>Status</th></tr>
+      <tr><td>Backend FastAPI</td><td>backend/app/main.py</td><td class="check">✓ Opérationnel</td></tr>
+      <tr><td>Scoring IA 6D</td><td>backend/app/services/ai_service.py</td><td class="check">✓ Opérationnel</td></tr>
+      <tr><td>Parsing universel</td><td>backend/app/services/parser_service.py</td><td class="check">✓ Opérationnel</td></tr>
+      <tr><td>Base de données</td><td>SQLite (db_models.py)</td><td class="partial">~ → PostgreSQL</td></tr>
+      <tr><td>Interface Web</td><td>frontend/ (HTML/CSS/JS)</td><td class="check">✓ Opérationnel</td></tr>
+      <tr><td>Pipeline Kanban</td><td>frontend/js/main.js</td><td class="check">✓ Opérationnel</td></tr>
+      <tr><td>EXE Windows</td><td>BUILD_EXE.bat + .spec</td><td class="check">✓ Build script prêt</td></tr>
+      <tr><td>Tkinter Desktop</td><td>docs/aej-cv-matcher/</td><td class="check">✓ Opérationnel</td></tr>
+    </table>
+  </div>
+
+  <h3>Prochaines étapes immédiates (Sprint 1 — 2 semaines)</h3>
+  <ol class="steps">
+    <li><div class="step-title">Migration SQLite → PostgreSQL</div><div class="step-desc">Réécrire database.py avec asyncpg + SQLAlchemy async. Ajouter pgvector. Migrations Alembic.</div></li>
+    <li><div class="step-title">Ajout multi-tenancy basique</div><div class="step-desc">Colonne org_id sur toutes les tables. Middleware d'isolation par organisation.</div></li>
+    <li><div class="step-title">Authentification JWT</div><div class="step-desc">Login email/mot de passe. Tokens JWT 24h. Routes protégées.</div></li>
+    <li><div class="step-title">Migration vers React (optionnel Phase 1)</div><div class="step-desc">Ou amélioration de l'UI vanilla actuelle avec composants plus riches.</div></li>
+    <li><div class="step-title">Docker Compose complet</div><div class="step-desc">Services : app (FastAPI), db (PostgreSQL 16 + pgvector), redis, ollama. Un seul commande pour tout lancer.</div></li>
+    <li><div class="step-title">Tests automatisés</div><div class="step-desc">pytest pour scoring, parsing, API endpoints. CI GitHub Actions.</div></li>
+  </ol>
+
+  <h3>Commande de démarrage cible</h3>
+  <pre><code># Démarrage tout-en-un
+docker compose up -d
+# → PostgreSQL sur :5432
+# → Ollama sur :11434
+# → FastAPI sur :8000
+# → Frontend sur http://localhost:8000
+
+# OU version Windows standalone
+./dist/TALENT_OS/TALENT_OS.exe</code></pre>
+
+  <h3>Résumé de transformation</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📁</div>
+      <div class="card-title">Aujourd'hui</div>
+      <div class="card-desc">CV Matcher local · SQLite · UI vanilla · Ollama · EXE Windows</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚀</div>
+      <div class="card-title">Sprint 1 (2 sem.)</div>
+      <div class="card-desc">PostgreSQL · Auth JWT · Docker · Tests CI</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Phase 1 (6 mois)</div>
+      <div class="card-desc">Skills Graph · pgvector · Career Passport · API v1</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">2027</div>
+      <div class="card-desc">Agents IA · LMI · WhatsApp · 5 pays</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <div class="card-title">2030</div>
+      <div class="card-desc">1M profils · 30 pays · €2M ARR</div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Build TOC from sections
+const sections = [
+  ["s01","Vision produit"],["s02","Benchmark 40 logiciels"],["s03","Matrice concurrents"],
+  ["s04","100+ fonctionnalités"],["s05","Architecture fonctionnelle"],["s06","Architecture technique"],
+  ["s07","Modèle de données"],["s08","Algorithme matching"],["s09","Skills Graph"],
+  ["s10","Talent Graph"],["s11","Agents IA"],["s12","Interfaces UX"],
+  ["s13","Sécurité & gouvernance"],["s14","Modèle économique"],["s15","Roadmap 2026-2030"],
+  ["s16","Vision 2030-2055"],["s17","Spécifications MVP"],["s18","Structure Git"],
+  ["s19","Base PostgreSQL"],["s20","Premier prototype"]
+];
+const toc = document.getElementById('toc');
+sections.forEach(([id,label],i) => {
+  const a = document.createElement('a');
+  a.className='toc-link';a.href='#'+id;
+  a.innerHTML=`<span class="toc-num">${String(i+1).padStart(2,'0')}</span>${label}`;
+  a.addEventListener('click',e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:'smooth'})});
+  toc.appendChild(a);
+});
+// Highlight active section
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.toc-link').forEach(l=>l.classList.remove('active'));
+      const link=document.querySelector(`.toc-link[href="#${e.target.id}"]`);
+      if(link){link.classList.add('active');link.scrollIntoView({block:'nearest'});}
+    }
+  });
+},{rootMargin:'-20% 0px -60% 0px'});
+document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+</script>
