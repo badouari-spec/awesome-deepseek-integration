@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYEBARA — Intelligence Talent pour l'Afrique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ── Sidebar ────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">T</div>
+    <div class="logo-text">
+      <span class="logo-name">TYEBARA</span>
+      <span class="logo-sub">Intelligence Talent</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-view="dashboard">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Tableau de bord
+    </a>
+    <a href="#" class="nav-item" data-view="cvs">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      CVs & Candidats
+    </a>
+    <a href="#" class="nav-item" data-view="jobs">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      Fiches de Poste
+    </a>
+    <a href="#" class="nav-item" data-view="matching">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Matching IA
+    </a>
+    <a href="#" class="nav-item" data-view="pipeline">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Pipeline ATS
+    </a>
+    <a href="#" class="nav-item" data-view="passport">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Career Passport
+    </a>
+    <div class="nav-divider"></div>
+    <a href="#" class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Paramètres IA
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="llm-status" id="llmStatus">
+      <div class="status-dot offline"></div>
+      <span>Connexion IA...</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ───────────────────────────────────────────────────── -->
+<main class="main-content">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 class="page-title" id="pageTitle">Tableau de bord</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="ai-badge" id="aiBadge">
+        <div class="pulse-dot"></div>
+        <span id="modelName">IA Local</span>
+      </div>
+      <button class="btn btn-primary" id="quickMatchBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg>
+        Nouveau matching
+      </button>
+    </div>
+  </header>
+
+  <!-- ── DASHBOARD ─────────────────────────────────────────────── -->
+  <section class="view active" id="view-dashboard">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="stat-info">
+          <div class="stat-num" id="statCVs">0</div>
+          <div class="stat-label">CVs uploadés</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <div class="stat-info">
+          <div class="stat-num" id="statJobs">0</div>
+          <div class="stat-label">Postes actifs</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="stat-info">
+          <div class="stat-num" id="statMatches">0</div>
+          <div class="stat-label">Analyses IA</div>
+        </div>
+      </div>
+      <div class="stat-card highlight">
+        <div class="stat-icon gold"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="stat-info">
+          <div class="stat-num" id="statTop">0</div>
+          <div class="stat-label">Top Matches</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent matches -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Dernières analyses IA</h3>
+        <button class="btn btn-sm" onclick="switchView('matching')">Voir tout</button>
+      </div>
+      <div id="recentMatchesList" class="match-list"></div>
+    </div>
+
+    <!-- Pipeline overview -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Pipeline de recrutement</h3>
+        <button class="btn btn-sm" onclick="switchView('pipeline')">Vue Kanban</button>
+      </div>
+      <div class="pipeline-bars" id="pipelineBars"></div>
+    </div>
+  </section>
+
+  <!-- ── CVs ───────────────────────────────────────────────────── -->
+  <section class="view" id="view-cvs">
+    <div class="toolbar">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="cvFiles" multiple accept=".pdf,.docx,.doc,.odt,.rtf,.txt,.png,.jpg,.jpeg,.xlsx" hidden>
+        <div class="upload-content" onclick="document.getElementById('cvFiles').click()">
+          <svg class="upload-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="upload-text">
+            <strong>Déposer vos CVs ici</strong>
+            <span>PDF, DOCX, ODT, RTF, TXT, Images — tous formats</span>
+          </div>
+          <button class="btn btn-primary btn-sm">Parcourir</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>CVs téléversés (<span id="cvCount">0</span>)</h3>
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="cvSearch" placeholder="Rechercher un CV...">
+        </div>
+      </div>
+      <div id="cvList" class="cv-grid"></div>
+    </div>
+  </section>
+
+  <!-- ── JOBS ──────────────────────────────────────────────────── -->
+  <section class="view" id="view-jobs">
+    <div class="toolbar">
+      <button class="btn btn-primary" id="newJobBtn">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouvelle fiche de poste
+      </button>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Fiches de poste (<span id="jobCount">0</span>)</h3>
+      </div>
+      <div id="jobList" class="job-grid"></div>
+    </div>
+    <!-- Modal job -->
+    <div class="modal" id="jobModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="jobModalTitle">Nouvelle fiche de poste</h3>
+          <button class="modal-close" onclick="closeModal('jobModal')">✕</button>
+        </div>
+        <form id="jobForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Titre du poste *</label>
+              <input type="text" id="jobTitle" required placeholder="Ex: Développeur Full Stack Senior">
+            </div>
+            <div class="form-group sm">
+              <label>Contrat</label>
+              <select id="jobContract">
+                <option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option><option>Alternance</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Localisation</label>
+              <input type="text" id="jobLocation" placeholder="Ex: Abidjan, Côte d'Ivoire">
+            </div>
+            <div class="form-group sm">
+              <label>Expérience min (ans)</label>
+              <input type="number" id="jobExpMin" value="0" min="0" max="20">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description / Fiche de poste complète *</label>
+            <textarea id="jobDesc" rows="8" required placeholder="Copiez-collez la description complète du poste. Plus c'est détaillé, meilleur est le matching IA."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Salaire (optionnel)</label>
+            <input type="text" id="jobSalary" placeholder="Ex: 500 000 - 800 000 XOF/mois">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" onclick="closeModal('jobModal')">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer le poste</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MATCHING ───────────────────────────────────────────────── -->
+  <section class="view" id="view-matching">
+    <div class="matching-setup card">
+      <h3>Lancer une analyse IA</h3>
+      <div class="matching-form">
+        <div class="form-group">
+          <label>Fiche de poste cible</label>
+          <select id="matchingJobSelect">
+            <option value="">— Sélectionner un poste —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>CVs à analyser</label>
+          <div id="cvCheckboxList" class="cv-checkbox-list"></div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="launchMatchBtn">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Lancer le matching IA
+        </button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Résultats de matching</h3>
+        <select id="filterJobMatching" class="select-sm">
+          <option value="">Tous les postes</option>
+        </select>
+      </div>
+      <div id="matchResults" class="match-results"></div>
+    </div>
+  </section>
+
+  <!-- ── PIPELINE KANBAN ────────────────────────────────────────── -->
+  <section class="view" id="view-pipeline">
+    <div class="toolbar">
+      <select id="filterJobKanban" class="select-sm">
+        <option value="">Tous les postes</option>
+      </select>
+      <button class="btn btn-sm" onclick="loadKanban()">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Actualiser
+      </button>
+    </div>
+    <div class="kanban-board" id="kanbanBoard">
+      <!-- Colonnes générées dynamiquement -->
+    </div>
+  </section>
+
+  <!-- ── CAREER PASSPORT ────────────────────────────────────────── -->
+  <section class="view" id="view-passport">
+    <div class="passport-intro">
+      <div class="passport-hero">
+        <div class="passport-icon">🏆</div>
+        <h2>Digital Career Passport</h2>
+        <p>Analysez la trajectoire professionnelle d'un candidat — compétences, niveau, lacunes, recommandations.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Générer un Passport Carrière</h3>
+      </div>
+      <div class="form-group">
+        <label>Sélectionner un CV</label>
+        <select id="passportCvSelect">
+          <option value="">— Sélectionner —</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="genPassportBtn">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Analyser le profil
+      </button>
+      <div id="passportResult" class="passport-result hidden"></div>
+    </div>
+  </section>
+
+  <!-- ── SETTINGS ───────────────────────────────────────────────── -->
+  <section class="view" id="view-settings">
+    <div class="settings-grid">
+      <div class="card">
+        <div class="card-header"><h3>Modèle IA</h3></div>
+        <div class="settings-section">
+          <div class="form-group">
+            <label>Provider LLM</label>
+            <select id="settProvider">
+              <option value="ollama">Ollama (Local)</option>
+              <option value="groq">Groq (Cloud rapide)</option>
+              <option value="openai">OpenAI (GPT)</option>
+              <option value="deepseek">DeepSeek</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Modèle</label>
+            <select id="settModel"></select>
+          </div>
+          <div class="ollama-status card-inset" id="ollamaStatusCard">
+            <div class="status-row">
+              <span>Connexion Ollama</span>
+              <span class="badge" id="ollamaStatus">Vérification...</span>
+            </div>
+            <div id="ollamaModelsList" class="models-list"></div>
+          </div>
+          <div class="info-box">
+            <strong>TYEBARA fonctionne 100% local</strong> avec Ollama. Vos données restent sur votre machine — aucune information ne quitte votre infrastructure.
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>À propos de TYEBARA</h3></div>
+        <div class="about-box">
+          <div class="about-logo">T</div>
+          <h2>TYEBARA</h2>
+          <p class="slogan">Le travail de l'homme</p>
+          <p>Plateforme d'Intelligence Talent conçue pour l'Afrique. Matching IA local, sécurisé et sans dépendance cloud.</p>
+          <div class="about-stats">
+            <div><strong>v1.0</strong><span>Version</span></div>
+            <div><strong>🇨🇮</strong><span>Made in Côte d'Ivoire</span></div>
+            <div><strong>100%</strong><span>Local & Sécurisé</span></div>
+          </div>
+          <div class="about-features">
+            <div class="feature-pill">✓ Matching 6 dimensions</div>
+            <div class="feature-pill">✓ Pipeline ATS Kanban</div>
+            <div class="feature-pill">✓ Career Passport</div>
+            <div class="feature-pill">✓ Tous formats de CV</div>
+            <div class="feature-pill">✓ Questions d'entretien IA</div>
+            <div class="feature-pill">✓ Plan d'onboarding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Match Report Modal ─────────────────────────────────────── -->
+<div class="modal" id="reportModal">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <h3 id="reportModalTitle">Rapport de matching</h3>
+      <button class="modal-close" onclick="closeModal('reportModal')">✕</button>
+    </div>
+    <div id="reportContent"></div>
+  </div>
+</div>
+
+<!-- ── Toast ──────────────────────────────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

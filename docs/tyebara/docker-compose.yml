@@ -1,0 +1,91 @@
+version: '3.9'
+
+services:
+  # ── TYEBARA Backend ───────────────────────────────────────
+  tyebara-api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: tyebara_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://tyebara:tyebara_pass@postgres:5432/tyebara
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - LLM_MODEL=${LLM_MODEL:-llama3.2:3b}
+      - OLLAMA_URL=http://ollama:11434
+      - SECRET_KEY=${SECRET_KEY:-tyebara-secret-change-in-prod}
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - tyebara_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - tyebara_net
+
+  # ── PostgreSQL ─────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: tyebara_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       tyebara
+      POSTGRES_USER:     tyebara
+      POSTGRES_PASSWORD: tyebara_pass
+    volumes:
+      - tyebara_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tyebara"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tyebara_net
+
+  # ── Ollama (LLM local) ─────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: tyebara_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - tyebara_ollama:/root/.ollama
+    networks:
+      - tyebara_net
+    # GPU support (optionnel)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # ── Nginx (reverse proxy) ──────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: tyebara_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - tyebara_certs:/etc/nginx/certs
+    depends_on:
+      - tyebara-api
+    networks:
+      - tyebara_net
+
+volumes:
+  tyebara_pgdata:
+  tyebara_uploads:
+  tyebara_ollama:
+  tyebara_certs:
+
+networks:
+  tyebara_net:
+    driver: bridge
