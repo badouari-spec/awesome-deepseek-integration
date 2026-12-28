@@ -1,0 +1,31 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
+httpx==0.28.1
+python-multipart==0.0.20
+python-dotenv==1.0.1
+
+# Claude API (Anthropic)
+anthropic==0.40.0
+
+# Parsing documents
+pdfplumber==0.11.4
+python-docx==1.1.2
+openpyxl==3.1.5
+striprtf==0.0.26
+beautifulsoup4==4.12.3
+Pillow==11.1.0
+
+# Optional — OCR
+# pytesseract==0.3.13
+
+# Google Drive
+google-auth==2.37.0
+google-auth-httplib2==0.2.0
+google-api-python-client==2.154.0
+
+# PostgreSQL (production)
+# asyncpg==0.30.0

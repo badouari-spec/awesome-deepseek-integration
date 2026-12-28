@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TYEBARA v6 — Plateforme Talent Intelligence AEJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00875A;--brand-dark:#005C3D;--brand-light:#E6F5EF;
+  --gold:#F0B429;--gold-light:#FFF8E6;--accent:#6366F1;--accent-light:#EEF2FF;
+  --danger:#E53E3E;--warn:#DD6B20;--info:#3182CE;
+  --bg:#F7F8FA;--bg2:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;
+  --text:#1A202C;--text2:#4A5568;--text3:#718096;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 25px rgba(0,0,0,.1);
+  --radius:10px;--radius-lg:16px;
+  --nav-w:240px;
+  --font:"Inter",sans-serif;--font2:"Space Grotesk",sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0F1117;--bg2:#1A1D27;--border:#2D3748;--border2:#4A5568;
+  --text:#F7FAFC;--text2:#CBD5E0;--text3:#718096;
+  --brand-light:#0F2D1F;--accent-light:#1E2240;--gold-light:#2D2510;
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-lg:0 10px 25px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+input,textarea,select{font-family:inherit}
+/* ── Layout ── */
+#app{display:flex;height:100vh;overflow:hidden}
+/* ── Sidebar ── */
+#sidebar{width:var(--nav-w);min-width:var(--nav-w);height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;transition:width .3s}
+.logo-area{padding:20px 16px 12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.logo-title{font-family:var(--font2);font-size:22px;font-weight:700;color:var(--brand);letter-spacing:-.5px}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.nav-section{padding:8px 0}
+.nav-label{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;padding:8px 16px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:0;cursor:pointer;transition:.15s;color:var(--text2);font-size:13px;font-weight:500;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--brand-light);color:var(--brand)}
+.nav-item.active{background:var(--brand-light);color:var(--brand);border-left:3px solid var(--brand)}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--brand);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:600}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
+.user-chip{display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);background:var(--bg);cursor:pointer}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+/* ── Main ── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+/* ── Topbar ── */
+#topbar{height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
+.topbar-title{font-family:var(--font2);font-size:17px;font-weight:600;flex:1}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;border:none;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-secondary{background:var(--bg);color:var(--text2);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border)}
+.btn-ghost{background:transparent;color:var(--text2);border:none}
+.btn-ghost:hover{background:var(--bg)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-gold{background:var(--gold);color:#1a1a1a}
+.btn-gold:hover{opacity:.9}
+.btn-danger{background:var(--danger);color:#fff}
+/* ── Content ── */
+#content{flex:1;overflow-y:auto;padding:20px}
+/* ── Cards ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-family:var(--font2);font-size:15px;font-weight:600}
+/* ── Grid ── */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+/* ── KPI ── */
+.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden}
+.kpi-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kpi-value{font-family:var(--font2);font-size:28px;font-weight:700;margin:4px 0;color:var(--text)}
+.kpi-delta{font-size:12px;font-weight:500}
+.kpi-delta.up{color:var(--brand)}
+.kpi-delta.down{color:var(--danger)}
+.kpi-icon{position:absolute;right:16px;top:16px;font-size:28px;opacity:.12}
+/* ── Tables ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--border)}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.b-green{background:var(--brand-light);color:var(--brand)}
+.b-gold{background:var(--gold-light);color:#9A6700}
+.b-purple{background:var(--accent-light);color:var(--accent)}
+.b-red{background:#FFF5F5;color:var(--danger)}
+.b-gray{background:var(--bg);color:var(--text3)}
+.b-blue{background:#EBF8FF;color:var(--info)}
+.b-orange{background:#FFFAF0;color:var(--warn)}
+/* ── Score ring ── */
+.score-ring{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.score-ring svg{transform:rotate(-90deg)}
+.score-num{position:absolute;font-weight:700;font-family:var(--font2)}
+/* ── Progress bar ── */
+.progress{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width .6s}
+/* ── Kanban ── */
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.kanban-col{min-width:170px;background:var(--bg);border-radius:var(--radius);padding:12px}
+.kanban-col-header{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;justify-content:space-between}
+.kanban-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.kanban-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.kanban-card-name{font-weight:600;font-size:12px;margin-bottom:4px}
+.kanban-card-sub{font-size:11px;color:var(--text3)}
+/* ── Chat (Agent IA) ── */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px);max-height:700px}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.msg-ai .msg-avatar{background:var(--brand-light);color:var(--brand)}
+.msg-user .msg-avatar{background:var(--accent-light);color:var(--accent)}
+.msg-user{flex-direction:row-reverse}
+.msg-bubble{max-width:75%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.msg-ai .msg-bubble{background:var(--bg);border:1px solid var(--border)}
+.msg-user .msg-bubble{background:var(--brand);color:#fff}
+.chat-input-area{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;background:var(--bg);color:var(--text);resize:none;min-height:42px}
+.chat-input:focus{outline:none;border-color:var(--brand)}
+/* ── Tabs ── */
+.tabs{display:flex;gap:2px;background:var(--bg);border-radius:10px;padding:3px;width:fit-content}
+.tab{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:.15s}
+.tab.active{background:var(--bg2);color:var(--text);box-shadow:var(--shadow)}
+/* ── Drive ── */
+.drive-file{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.drive-file:hover{background:var(--bg);border-radius:8px;padding:10px}
+.drive-file-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+/* ── CV Enhancement ── */
+.template-card{border:2px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;transition:.15s}
+.template-card:hover,.template-card.selected{border-color:var(--brand);background:var(--brand-light)}
+.template-card.selected .template-name{color:var(--brand)}
+/* ── Forms ── */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
+.form-control{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--bg2);color:var(--text);transition:.15s}
+.form-control:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,135,90,.1)}
+/* ── Upload zone ── */
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--radius-lg);padding:32px;text-align:center;cursor:pointer;transition:.15s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--brand);background:var(--brand-light)}
+/* ── Toast ── */
+#toast-container{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 16px;border-radius:10px;color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;animation:slideIn .3s;box-shadow:var(--shadow-lg);max-width:360px}
+.toast-success{background:var(--brand)}
+.toast-error{background:var(--danger)}
+.toast-info{background:var(--info)}
+.toast-warn{background:var(--warn)}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--bg2);border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-title{font-family:var(--font2);font-size:16px;font-weight:600}
+.modal-body{padding:20px}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+/* ── Spinner ── */
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ── Status colors ── */
+.situ-standard{background:#EBF8FF;color:#2B6CB0}
+.situ-vulnerable{background:#FFF5F5;color:#C53030}
+.situ-refugie{background:#FAF5FF;color:#6B46C1}
+.situ-migrant{background:#FFFAF0;color:#C05621}
+.situ-handicap{background:#FFF8F0;color:#9C4221}
+.situ-etudiant{background:var(--gold-light);color:#9A6700}
+/* ── Dimension bars ── */
+.dim-bar-label{font-size:11px;color:var(--text3);display:flex;justify-content:space-between}
+.dim-bar-wrap{display:flex;flex-direction:column;gap:6px}
+.dim-row{display:flex;flex-direction:column;gap:3px}
+/* ── Responsive ── */
+@media(max-width:768px){
+  #sidebar{position:fixed;left:-240px;z-index:200;transition:left .3s}
+  #sidebar.open{left:0}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  #topbar .topbar-title{font-size:14px}
+}
+/* ── View transitions ── */
+.view{display:none}
+.view.active{display:block}
+/* ── Drive status dot ── */
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-green{background:var(--brand)}
+.dot-red{background:var(--danger)}
+.dot-gray{background:var(--border2)}
+/* ── Agent mode chips ── */
+.mode-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--bg);color:var(--text3);transition:.15s}
+.mode-chip.active{border-color:var(--brand);background:var(--brand-light);color:var(--brand)}
+/* ── Org card ── */
+.org-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.org-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.org-sigle{font-family:var(--font2);font-size:22px;font-weight:700;color:var(--brand)}
+/* ── loading state ── */
+.loading-state{display:flex;align-items:center;justify-content:center;padding:40px;color:var(--text3);flex-direction:column;gap:12px}
+/* cv result ── */
+.cv-result-section{background:var(--bg);border-radius:var(--radius);padding:14px;margin-top:12px}
+.cv-result-section h4{font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text)}
+pre.cv-text{white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--text2);font-family:var(--font)}
+/* ── Feature request area ── */
+.feature-output{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px;max-height:500px;overflow-y:auto;font-size:12px;line-height:1.7;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="app">
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="logo-area">
+    <div class="logo-title">🌿 TYEBARA</div>
+    <div class="logo-sub">Le travail de l'homme • v5.0</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Principal</div>
+    <button class="nav-item active" onclick="go('dashboard')"><span class="nav-icon">📊</span>Tableau de bord</button>
+    <button class="nav-item" onclick="go('entreprises')"><span class="nav-icon">🏢</span>Entreprises</button>
+    <button class="nav-item" onclick="go('demandeurs')"><span class="nav-icon">👤</span>Demandeurs</button>
+    <button class="nav-item" onclick="go('cvs')"><span class="nav-icon">📄</span>CVs & Parsing</button>
+    <button class="nav-item" onclick="go('offres')"><span class="nav-icon">💼</span>Offres d'emploi</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Intelligence IA</div>
+    <button class="nav-item" onclick="go('matching')"><span class="nav-icon">🧠</span>Matching IA<span class="nav-badge">IA</span></button>
+    <button class="nav-item" onclick="go('pipeline')"><span class="nav-icon">📋</span>Pipeline ATS</button>
+    <button class="nav-item" onclick="go('cv-enhance')"><span class="nav-icon">✨</span>Amélioration CV<span class="nav-badge">IA</span></button>
+    <button class="nav-item" onclick="go('agent')"><span class="nav-icon">🤖</span>Agent IA<span class="nav-badge">IA</span></button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">OI & Programmes</div>
+    <button class="nav-item" onclick="go('organisations')"><span class="nav-icon">🌍</span>Org. Internationales</button>
+    <button class="nav-item" onclick="go('programmes')"><span class="nav-icon">🎯</span>Programmes</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Intelligence Marché</div>
+    <button class="nav-item" onclick="go('alertes')"><span class="nav-icon">🔔</span>Alertes Recrutement<span class="nav-badge" style="background:#E53E3E;color:#fff">LIVE</span></button>
+    <button class="nav-item" onclick="go('marche')"><span class="nav-icon">📊</span>Intelligence Marché</button>
+    <button class="nav-item" onclick="go('cabinets')"><span class="nav-icon">🏛️</span>Cabinets RH<span class="nav-badge">275</span></button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Données & Outils</div>
+    <button class="nav-item" onclick="go('ollama')"><span class="nav-icon">🦙</span>IA Locale (Ollama)</button>
+    <button class="nav-item" onclick="go('drive')"><span class="nav-icon">☁️</span>Google Drive</button>
+    <button class="nav-item" onclick="go('rapports')"><span class="nav-icon">📈</span>Rapports</button>
+    <button class="nav-item" onclick="go('parametres')"><span class="nav-icon">⚙️</span>Paramètres</button>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-chip" onclick="go('parametres')">
+      <div class="user-avatar">AP</div>
+      <div>
+        <div style="font-size:12px;font-weight:600">Agence Prestige</div>
+        <div style="font-size:11px;color:var(--text3)">Abidjan, CI</div>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <button class="btn btn-ghost btn-sm" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="page-title">Tableau de bord</div>
+    <div class="topbar-actions">
+      <div id="drive-status-chip" style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);padding:4px 10px;border:1px solid var(--border);border-radius:20px;cursor:pointer" onclick="go('drive')">
+        <span class="status-dot dot-gray" id="drive-dot"></span><span id="drive-label">Drive déconnecté</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="toggleTheme()">🌙</button>
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Nouveau</button>
+    </div>
+  </div>
+  <div id="content">
+
+<!-- ═══════════════════════════════════════ DASHBOARD ═══ -->
+<div class="view active" id="v-dashboard">
+<div class="grid-4" style="margin-bottom:16px">
+  <div class="kpi-card"><div class="kpi-label">CVs analysés</div><div class="kpi-value" id="k-cvs">247</div><div class="kpi-delta up">↑ 12% ce mois</div><span class="kpi-icon">📄</span></div>
+  <div class="kpi-card"><div class="kpi-label">Matchings IA</div><div class="kpi-value" id="k-match">89</div><div class="kpi-delta up">↑ 23% ce mois</div><span class="kpi-icon">🧠</span></div>
+  <div class="kpi-card"><div class="kpi-label">Entreprises</div><div class="kpi-value" id="k-ent">42</div><div class="kpi-delta up">↑ 3 ce mois</div><span class="kpi-icon">🏢</span></div>
+  <div class="kpi-card"><div class="kpi-label">Recrutements</div><div class="kpi-value" id="k-rec">18</div><div class="kpi-delta up">↑ 15% ce mois</div><span class="kpi-icon">✅</span></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Top Matchings du jour</div><button class="btn btn-secondary btn-sm" onclick="go('matching')">Voir tout</button></div>
+    <div id="dash-matches"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Pipeline ATS</div><button class="btn btn-secondary btn-sm" onclick="go('pipeline')">Gérer</button></div>
+    <div id="dash-pipeline"></div>
+  </div>
+</div>
+<div class="grid-2" style="margin-top:16px">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Derniers CVs améliorés</div><button class="btn btn-secondary btn-sm" onclick="go('cv-enhance')">Améliorer</button></div>
+    <div id="dash-cv-enhanced"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Activité Agent IA</div><button class="btn btn-secondary btn-sm" onclick="go('agent')">Ouvrir Agent</button></div>
+    <div id="dash-agent"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ ENTREPRISES ═══ -->
+<div class="view" id="v-entreprises">
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Base Entreprises (CRM Employeurs)</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="syncDrive('entreprises')">☁️ Sync Drive</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-entreprise')">+ Entreprise</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <input class="form-control" style="max-width:220px" placeholder="🔍 Rechercher..." id="search-ent" oninput="filterTable('tbl-ent','search-ent',0)">
+    <select class="form-control" style="max-width:160px" id="fil-ent-type" onchange="filterBySelect('tbl-ent','fil-ent-type',1)">
+      <option value="">Tous types</option>
+      <option>Multinationale</option><option>Privée locale</option>
+      <option>Publique</option><option>OI</option><option>ONG</option><option>PME</option>
+    </select>
+  </div>
+  <div class="tbl-wrap">
+    <table id="tbl-ent">
+      <thead><tr><th>Entreprise</th><th>Type</th><th>Secteur</th><th>Emplois actifs</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbl-ent-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ DEMANDEURS ═══ -->
+<div class="view" id="v-demandeurs">
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Base Demandeurs d'emploi</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="syncDrive('demandeurs')">☁️ Sync Drive</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-demandeur')">+ Demandeur</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <input class="form-control" style="max-width:220px" placeholder="🔍 Rechercher..." id="search-dem" oninput="filterTable('tbl-dem','search-dem',0)">
+    <select class="form-control" style="max-width:160px" id="fil-situ" onchange="filterBySelect('tbl-dem','fil-situ',3)">
+      <option value="">Toutes situations</option>
+      <option>Standard</option><option>Vulnérable</option><option>Réfugié</option>
+      <option>Migrant</option><option>Handicap</option><option>Étudiant</option>
+    </select>
+  </div>
+  <div class="tbl-wrap">
+    <table id="tbl-dem">
+      <thead><tr><th>Nom</th><th>Secteur</th><th>Expérience</th><th>Situation</th><th>Score IA</th><th>Actions</th></tr></thead>
+      <tbody id="tbl-dem-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ CVS ═══ -->
+<div class="view" id="v-cvs">
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">Télécharger un CV</div>
+    <div class="upload-zone" id="upload-zone" onclick="document.getElementById('cv-file-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+      <div style="font-size:36px;margin-bottom:8px">📄</div>
+      <div style="font-weight:600;color:var(--text2)">Glisser-déposer ou cliquer</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:4px">PDF, DOCX, DOC, TXT supportés</div>
+    </div>
+    <input type="file" id="cv-file-input" accept=".pdf,.docx,.doc,.txt" style="display:none" onchange="handleFileSelect(this)">
+    <div id="cv-upload-status" style="margin-top:10px"></div>
+    <div id="cv-upload-actions" style="display:none;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="parseCV()">🔍 Analyser le CV</button>
+      <button class="btn btn-gold" onclick="go('cv-enhance');setTimeout(()=>autoLoadCV(),300)">✨ Améliorer ce CV</button>
+      <button class="btn btn-secondary" onclick="uploadToDrive()">☁️ Sauver sur Drive</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">CVs analysés</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Profil</th><th>Score</th><th>Template</th></tr></thead>
+        <tbody id="tbl-cvs-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="card" id="cv-preview-card" style="display:none;margin-top:16px">
+  <div class="card-header">
+    <div class="card-title" id="cv-preview-name">Aperçu CV</div>
+    <button class="btn btn-ghost" onclick="document.getElementById('cv-preview-card').style.display='none'">✕</button>
+  </div>
+  <div id="cv-preview-body"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ OFFRES ═══ -->
+<div class="view" id="v-offres">
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Offres d'emploi actives</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-gold btn-sm" onclick="generateJobPost()">🤖 Générer avec IA</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-offre')">+ Offre</button>
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table id="tbl-offres">
+      <thead><tr><th>Poste</th><th>Entreprise</th><th>Secteur</th><th>Statut</th><th>Candidatures</th><th>Actions</th></tr></thead>
+      <tbody id="tbl-offres-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ MATCHING IA ═══ -->
+<div class="view" id="v-matching">
+<div class="card" style="margin-bottom:16px">
+  <div class="card-header">
+    <div class="card-title">🧠 Matching Intelligence Artificielle — Claude API</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="go('agent');setAgentMode('cv')">🤖 Analyser avec Agent</button>
+      <button class="btn btn-primary" onclick="runMatching()">▶ Lancer Matching</button>
+    </div>
+  </div>
+  <div id="matching-results"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ PIPELINE ATS ═══ -->
+<div class="view" id="v-pipeline">
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">📋 Pipeline ATS — Suivi Recrutement</div>
+    <button class="btn btn-secondary btn-sm" onclick="exportPipeline()">📤 Exporter</button>
+  </div>
+  <div class="kanban" id="kanban-board"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ CV AMÉLIORATION ═══ -->
+<div class="view" id="v-cv-enhance">
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">✨ Amélioration CV par IA</div>
+    <div class="form-group">
+      <div class="form-label">CV à améliorer</div>
+      <div class="upload-zone" style="padding:16px;margin-bottom:10px" onclick="document.getElementById('enh-file').click()">
+        <span style="font-size:24px">📄</span>
+        <div style="font-size:12px;color:var(--text3);margin-top:4px">Cliquer ou déposer le CV</div>
+      </div>
+      <input type="file" id="enh-file" accept=".pdf,.docx,.doc,.txt" style="display:none" onchange="loadEnhFile(this)">
+      <textarea class="form-control" id="enh-cv-text" rows="6" placeholder="Ou coller le texte du CV ici..."></textarea>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Poste visé (optionnel)</div>
+      <input class="form-control" id="enh-job" placeholder="ex: Responsable Marketing Digital">
+    </div>
+    <div class="form-group">
+      <div class="form-label">Langue de sortie</div>
+      <select class="form-control" id="enh-lang">
+        <option value="fr">Français</option>
+        <option value="en">Bilingue FR/EN (International)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn btn-secondary" onclick="analyzeCVQuality()">🔍 Analyser la qualité</button>
+      <button class="btn btn-gold" onclick="generateCoverLetter()">📝 Lettre de motivation</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">Choisir un template</div>
+    <div id="template-cards" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="enhanceCV()">✨ Améliorer avec Claude</button>
+  </div>
+</div>
+<div class="card" id="enh-result-card" style="display:none;margin-top:16px">
+  <div class="card-header">
+    <div class="card-title" id="enh-result-title">Résultat</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('enh-result-content')">📋 Copier</button>
+      <button class="btn btn-secondary btn-sm" onclick="uploadToDriveResult()">☁️ Sauver sur Drive</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('enh-result-card').style.display='none'">✕</button>
+    </div>
+  </div>
+  <div id="enh-result-content" class="cv-result-section"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ AGENT IA ═══ -->
+<div class="view" id="v-agent">
+<div class="card" style="height:calc(100vh - 130px);display:flex;flex-direction:column">
+  <div class="card-header" style="flex-shrink:0">
+    <div>
+      <div class="card-title">🤖 Agent IA TYEBARA — Claude API</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:2px">Votre assistant expert RH & développement de fonctionnalités</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="mode-chip active" id="mode-general" onclick="setAgentMode('general')">💬 Général</button>
+      <button class="mode-chip" id="mode-cv" onclick="setAgentMode('cv')">📄 CV</button>
+      <button class="mode-chip" id="mode-feature" onclick="setAgentMode('feature')">🔧 Fonctionnalité</button>
+      <button class="mode-chip" id="mode-hr" onclick="setAgentMode('hr')">👥 RH</button>
+    </div>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg msg-ai">
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-bubble">Bonjour! Je suis votre Agent IA TYEBARA, propulsé par Claude d'Anthropic.<br><br>Je peux vous aider à:<br>• <strong>Analyser et améliorer des CVs</strong><br>• <strong>Créer de nouvelles fonctionnalités</strong> pour TYEBARA (code inclus)<br>• <strong>Rédiger des offres d'emploi</strong> optimisées<br>• <strong>Conseiller sur les pratiques RH</strong> pour l'Afrique<br>• <strong>Proposer des programmes d'insertion</strong> adaptés<br><br>Que puis-je faire pour vous aujourd'hui?</div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <textarea class="chat-input" id="chat-input" placeholder="Posez votre question ou décrivez la fonctionnalité à créer..." rows="2" onkeydown="handleChatKey(event)"></textarea>
+    <button class="btn btn-primary" onclick="sendChatMessage()" id="send-btn">Envoyer</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ ORGANISATIONS ═══ -->
+<div class="view" id="v-organisations">
+<div class="card-header" style="margin-bottom:12px">
+  <div class="card-title" style="font-size:17px">🌍 Organisations Internationales & OI</div>
+  <button class="btn btn-primary btn-sm" onclick="openModal('add-org')">+ Organisation</button>
+</div>
+<div class="grid-3" id="org-cards"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ PROGRAMMES ═══ -->
+<div class="view" id="v-programmes">
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">🎯 Programmes d'Insertion & Formation</div>
+    <button class="btn btn-primary btn-sm" onclick="openModal('add-prog')">+ Programme</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Programme</th><th>Organisation</th><th>Cible</th><th>Places</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbl-prog-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ GOOGLE DRIVE ═══ -->
+<div class="view" id="v-drive">
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">☁️ Google Drive</div>
+      <div id="drive-connect-btn">
+        <button class="btn btn-primary" onclick="connectDrive()">🔗 Connecter Google Drive</button>
+      </div>
+    </div>
+    <div id="drive-status-box">
+      <div style="text-align:center;padding:24px;color:var(--text3)">
+        <div style="font-size:40px;margin-bottom:8px">☁️</div>
+        <div style="font-weight:600">Google Drive non connecté</div>
+        <div style="font-size:12px;margin-top:6px">Connectez votre compte Google pour synchroniser vos BDD entreprises et CVs</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Synchronisation des données</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-weight:600;font-size:13px">📁 Entreprises</div><div style="font-size:11px;color:var(--text3)" id="sync-ent-status">Non synchronisé</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="syncDrive('entreprises')">↑ Sync</button>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-weight:600;font-size:13px">👤 Demandeurs</div><div style="font-size:11px;color:var(--text3)" id="sync-dem-status">Non synchronisé</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="syncDrive('demandeurs')">↑ Sync</button>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-weight:600;font-size:13px">📄 CVs analysés</div><div style="font-size:11px;color:var(--text3)" id="sync-cvs-status">Non synchronisé</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="syncDrive('cvs')">↑ Sync</button>
+      </div>
+      <button class="btn btn-primary" onclick="syncAll()" style="margin-top:4px">☁️ Tout synchroniser</button>
+    </div>
+  </div>
+</div>
+<div class="card" id="drive-files-card" style="display:none;margin-top:16px">
+  <div class="card-header"><div class="card-title">Fichiers TYEBARA sur Drive</div></div>
+  <div id="drive-files-list"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ RAPPORTS ═══ -->
+<div class="view" id="v-rapports">
+<div class="grid-4" style="margin-bottom:16px">
+  <div class="kpi-card"><div class="kpi-label">Taux placement</div><div class="kpi-value">73%</div><div class="kpi-delta up">↑ 8pts vs trimestre</div></div>
+  <div class="kpi-card"><div class="kpi-label">CVs améliorés IA</div><div class="kpi-value">124</div><div class="kpi-delta up">Nouveau feature v5</div></div>
+  <div class="kpi-card"><div class="kpi-label">Délai moyen</div><div class="kpi-value">12j</div><div class="kpi-delta up">↓ 3j vs mois dernier</div></div>
+  <div class="kpi-card"><div class="kpi-label">Score moyen IA</div><div class="kpi-value">78</div><div class="kpi-delta up">↑ 5pts ce mois</div></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:12px">Répartition par secteur</div>
+    <div id="sector-report"></div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:12px">Situations sociales prises en charge</div>
+    <div id="social-report"></div>
+  </div>
+</div>
+<div class="card" style="margin-top:16px">
+  <div class="card-header">
+    <div class="card-title">Générer un rapport personnalisé</div>
+    <button class="btn btn-gold" onclick="generateReport()">🤖 Générer avec Claude</button>
+  </div>
+  <div id="report-output"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ PARAMÈTRES ═══ -->
+<div class="view" id="v-parametres">
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">⚙️ Configuration IA</div>
+    <div class="form-group"><div class="form-label">Fournisseur IA</div>
+      <select class="form-control" id="p-provider"><option value="claude" selected>Claude (Anthropic) — Recommandé</option><option value="ollama">Ollama (Local)</option><option value="openai">OpenAI</option></select>
+    </div>
+    <div class="form-group"><div class="form-label">Clé API Anthropic</div>
+      <input class="form-control" type="password" id="p-api-key" placeholder="sk-ant-...">
+    </div>
+    <div class="form-group"><div class="form-label">Modèle Claude</div>
+      <select class="form-control" id="p-model"><option>claude-sonnet-4-6</option><option>claude-opus-5-6</option><option>claude-haiku-5-5</option></select>
+    </div>
+    <button class="btn btn-primary" onclick="saveSettings()">💾 Enregistrer</button>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">🏢 Profil Agence</div>
+    <div class="form-group"><div class="form-label">Nom de l'agence</div><input class="form-control" value="Agence Emploi Jeunes / Agence Prestige"></div>
+    <div class="form-group"><div class="form-label">Ville</div><input class="form-control" value="Abidjan, Côte d'Ivoire"></div>
+    <div class="form-group"><div class="form-label">Instructions IA spécifiques</div>
+      <textarea class="form-control" rows="3" placeholder="Ex: Toujours inclure les certifications OHADA, Prioriser les candidats bilingues FR/AN..."></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="toast('Profil sauvegardé!','success')">💾 Enregistrer</button>
+  </div>
+</div>
+<div class="grid-2" style="margin-top:16px">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">☁️ Google Drive</div>
+    <div class="form-group"><div class="form-label">Client ID Google</div><input class="form-control" id="p-gclient" placeholder="xxxx.apps.googleusercontent.com"></div>
+    <div class="form-group"><div class="form-label">Client Secret</div><input class="form-control" type="password" id="p-gsecret" placeholder="GOCSPX-..."></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" onclick="saveGoogleConfig()">💾 Enregistrer</button>
+      <button class="btn btn-primary" onclick="connectDrive()">🔗 Connecter Drive</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">🔄 Auto-apprentissage</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px">TYEBARA apprend de vos retours pour améliorer les matchings et l'analyse IA.</p>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <input type="checkbox" id="p-learning" checked style="accent-color:var(--brand)">
+      <label for="p-learning" style="font-size:13px">Activer l'auto-apprentissage</label>
+    </div>
+    <div style="font-size:12px;color:var(--text3)">
+      <div>Feedbacks collectés: <strong>47</strong></div>
+      <div>Dernière amélioration: <strong>Hier à 14h32</strong></div>
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-top:8px">Version: <strong>5.0.0</strong> • Mode: <strong>DEMO</strong></div>
+  </div>
+</div>
+</div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal-overlay" style="display:none" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════════
+const ENTREPRISES=[
+  {id:0,nom:"Orange Côte d'Ivoire",type:"Multinationale",secteur:"Télécom",emplois:8,statut:"Partenaire gold",contact:"rh@orange.ci"},
+  {id:1,nom:"NSIA Banque",type:"Privée locale",secteur:"Finance",emplois:4,statut:"Partenaire",contact:"recrutement@nsia.ci"},
+  {id:2,nom:"Nestlé Côte d'Ivoire",type:"Multinationale",secteur:"Agroalimentaire",emplois:3,statut:"Partenaire gold",contact:"nestle-rh@nestle.ci"},
+  {id:3,nom:"ANADER",type:"Publique",secteur:"Agriculture",emplois:12,statut:"Actif",contact:"rh@anader.ci"},
+  {id:4,nom:"UNHCR Abidjan",type:"OI",secteur:"Humanitaire",emplois:5,statut:"Partenaire OI",contact:"rh.abidjan@unhcr.org"},
+  {id:5,nom:"StartupCI Labs",type:"PME",secteur:"Tech",emplois:7,statut:"Actif",contact:"jobs@startupci.com"},
+];
+const DEMANDEURS=[
+  {id:0,nom:"Amadou Koné",secteur:"Informatique",exp:"5 ans",situ:"Standard",score:88},
+  {id:1,nom:"Fatima Diallo",secteur:"Finance",exp:"3 ans",situ:"Réfugié",score:72},
+  {id:2,nom:"Jean-Baptiste Yao",secteur:"Marketing",exp:"7 ans",situ:"Standard",score:91},
+  {id:3,nom:"Aissatou Traoré",secteur:"Droit",exp:"2 ans",situ:"Migrant",score:65},
+  {id:4,nom:"Kouamé Brou",secteur:"Génie Civil",exp:"4 ans",situ:"Vulnérable",score:79},
+  {id:5,nom:"Marie-Claire Gbagbo",secteur:"Santé",exp:"6 ans",situ:"Handicap",score:84},
+];
+const OFFRES=[
+  {id:0,poste:"Développeur Full-Stack",ent:"StartupCI Labs",secteur:"Tech",statut:"Actif",cands:12},
+  {id:1,poste:"Analyste Financier Senior",ent:"NSIA Banque",secteur:"Finance",statut:"Actif",cands:8},
+  {id:2,poste:"Responsable Marketing",ent:"Orange Côte d'Ivoire",secteur:"Télécom",statut:"Actif",cands:15},
+  {id:3,poste:"Ingénieur Agronome",ent:"ANADER",secteur:"Agriculture",statut:"Urgent",cands:5},
+  {id:4,nom:"Agent Protection",ent:"UNHCR Abidjan",secteur:"Humanitaire",statut:"Actif",cands:22},
+];
+const ORGS=[
+  {id:0,sigle:"UNHCR",nom:"Haut-Commissariat pour les Réfugiés",focus:"Réfugiés & protection internationale",progs:3,pays:"Mondial"},
+  {id:1,sigle:"OIM",nom:"Organisation Internationale pour les Migrations",focus:"Migrants & retour",progs:4,pays:"Mondial"},
+  {id:2,sigle:"BIT/ILO",nom:"Bureau International du Travail",focus:"Travail décent & formation",progs:5,pays:"Mondial"},
+  {id:3,sigle:"UNICEF",nom:"Fonds des Nations Unies pour l'Enfance",focus:"Jeunesse & éducation",progs:2,pays:"Mondial"},
+  {id:4,sigle:"PNUD",nom:"Programme des Nations Unies pour le Développement",focus:"Développement économique",progs:6,pays:"Mondial"},
+];
+const PROGRAMMES=[
+  {id:0,titre:"REINTEG — Réintégration des migrants",org:"OIM",cible:["Migrants","Retour migration"],places:50,statut:"Actif"},
+  {id:1,titre:"INCLUSION — Personnes vulnérables",org:"PNUD",cible:["Vulnérable","Handicap"],places:30,statut:"Actif"},
+  {id:2,titre:"Apprentissage Dual CI",org:"BIT/ILO",cible:["Étudiant","Standard"],places:120,statut:"Actif"},
+  {id:3,titre:"WIDU — Entrepreneuriat Diaspora",org:"BIT/ILO",cible:["Migrant","Standard"],places:40,statut:"Complet"},
+  {id:4,titre:"Protection & Inclusion",org:"UNHCR",cible:["Réfugié","Vulnérable"],places:80,statut:"Actif"},
+];
+const MATCHES=[
+  {id:0,dem:"Amadou Koné",offre:"Développeur Full-Stack",ent:"StartupCI Labs",score:94,pipe:"entretien",dims:{tc:95,ep:90,form:88,cf:92,pe:96,cl:85}},
+  {id:1,dem:"Jean-Baptiste Yao",offre:"Responsable Marketing",ent:"Orange Côte d'Ivoire",score:91,pipe:"offre",dims:{tc:88,ep:92,form:94,cf:90,pe:95,cl:88}},
+  {id:2,dem:"Fatima Diallo",offre:"Analyste Financier Senior",ent:"NSIA Banque",score:78,pipe:"examen",dims:{tc:82,ep:75,form:80,cf:70,pe:78,cl:72}},
+  {id:3,dem:"Kouamé Brou",offre:"Ingénieur Agronome",ent:"ANADER",score:85,pipe:"nouveau",dims:{tc:88,ep:82,form:86,cf:80,pe:85,cl:78}},
+];
+const CVS_ENHANCED=[];
+const PIPE_STAGES=["nouveau","examen","entretien","offre","recruté","rejeté"];
+const PIPE_COLORS={"nouveau":"#718096","examen":"#3182CE","entretien":"#D69E2E","offre":"#9F7AEA","recruté":"#38A169","rejeté":"#E53E3E"};
+const TEMPLATES=[
+  {key:"harvard",name:"Template Harvard Classique",desc:"Format académique, idéal pour cadres et diplômés",icon:"🎓"},
+  {key:"ats_pro",name:"Template ATS-Pro",desc:"Optimisé pour les systèmes ATS, mots-clés sectoriels",icon:"🤖"},
+  {key:"international",name:"Template International OI",desc:"Format ONU/UNHCR/OIM, bilingue FR/EN",icon:"🌍"},
+  {key:"executif",name:"Template Exécutif Senior",desc:"Pour directeurs et DG, vision stratégique",icon:"👔"},
+  {key:"digital",name:"Template Digital & Tech",desc:"Pour profils IT et data scientists",icon:"💻"},
+];
+let selectedTemplate="ats_pro";
+let currentCV="";
+let agentMode="general";
+let agentHistory=[];
+let driveConnected=false;
+
+// ════════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════════
+const VIEW_TITLES={"dashboard":"Tableau de bord","entreprises":"Base Entreprises","demandeurs":"Demandeurs d'emploi","cvs":"CVs & Parsing IA","offres":"Offres d'emploi","matching":"Matching Intelligence Artificielle","pipeline":"Pipeline ATS","cv-enhance":"Amélioration CV par IA","agent":"Agent IA TYEBARA","organisations":"Organisations Internationales","programmes":"Programmes d'Insertion","drive":"Google Drive","rapports":"Rapports & Analytics","parametres":"Paramètres",
+  alertes:"🔔 Alertes Recrutement Temps Réel",
+  marche:"📊 Intelligence Marché",
+  cabinets:"🏛️ Cabinets de Recrutement Partenaires",
+  ollama:"🦙 Configuration IA Locale (Ollama)"
+};
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('v-'+view);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+view+"'")) n.classList.add('active');
+  });
+  document.getElementById('page-title').textContent=VIEW_TITLES[view]||view;
+  if(view==='dashboard') renderDashboard();
+  if(view==='entreprises') renderEntreprises();
+  if(view==='demandeurs') renderDemandeurs();
+  if(view==='offres') renderOffres();
+  if(view==='matching') renderMatching();
+  if(view==='pipeline') renderPipeline();
+  if(view==='cv-enhance') renderTemplateCards();
+  if(view==='organisations') renderOrgs();
+  if(view==='programmes') renderProgrammes();
+  if(view==='rapports') renderRapports();
+  if(view==='cvs') renderCVS();
+  if(view==='alertes') renderAlertes();
+  if(view==='marche') renderMarche();
+  if(view==='cabinets') renderCabinets();
+  if(view==='ollama') renderOllama();
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function toggleTheme(){
+  const d=document.documentElement;
+  d.setAttribute('data-theme',d.getAttribute('data-theme')==='dark'?'':'dark');
+}
+
+// ════════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════════
+function renderDashboard(){
+  // Données réelles AEJ — FNER 3
+  document.getElementById('k-cvs').textContent=247+CVS_ENHANCED.length;
+  document.getElementById('k-match').textContent=89+MATCHES.length;
+  document.getElementById('k-ent').textContent=1001; // Base AEJ réelle
+  // Matches
+  const mb=document.getElementById('dash-matches');
+  mb.innerHTML='';
+  MATCHES.slice(0,3).forEach(m=>{
+    mb.innerHTML+=`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      ${ring(m.score,36)}
+      <div style="flex:1"><div style="font-weight:600;font-size:13px">${m.dem}</div><div style="font-size:11px;color:var(--text3)">${m.offre} · ${m.ent}</div></div>
+      <span class="badge b-green">${stageName(m.pipe)}</span></div>`;
+  });
+  // Pipeline
+  const pb=document.getElementById('dash-pipeline');
+  pb.innerHTML='';
+  const counts={};
+  PIPE_STAGES.forEach(s=>counts[s]=0);
+  MATCHES.forEach(m=>counts[m.pipe]=(counts[m.pipe]||0)+1);
+  PIPE_STAGES.forEach(s=>{
+    pb.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <div style="width:80px;font-size:12px;color:var(--text3)">${stageName(s)}</div>
+      <div class="progress" style="flex:1"><div class="progress-fill" style="width:${Math.max(5,(counts[s]||0)*20)}%;background:${PIPE_COLORS[s]}"></div></div>
+      <div style="font-size:12px;font-weight:600;width:20px;text-align:right">${counts[s]||0}</div></div>`;
+  });
+  // CVs enhanced
+  const ce=document.getElementById('dash-cv-enhanced');
+  if(CVS_ENHANCED.length===0){
+    ce.innerHTML='<div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">Aucun CV amélioré encore.<br><button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="go(\'cv-enhance\')">✨ Améliorer un CV</button></div>';
+  } else {
+    CVS_ENHANCED.slice(-3).forEach(c=>{
+      ce.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📄</span><div style="flex:1"><div style="font-size:13px;font-weight:500">${c.name}</div><div style="font-size:11px;color:var(--text3)">${c.template} • Score: ${c.score}</div></div></div>`;
+    });
+  }
+  // Agent activity
+  const ag=document.getElementById('dash-agent');
+  if(agentHistory.length===0){
+    ag.innerHTML='<div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">Agent IA prêt.<br><button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="go(\'agent\')">🤖 Ouvrir l\'Agent</button></div>';
+  } else {
+    ag.innerHTML=`<div style="font-size:13px;color:var(--text2)">${agentHistory.length} message(s) échangé(s)<br><button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="go('agent')">Continuer la conversation</button></div>`;
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// ENTREPRISES
+// ════════════════════════════════════════════════════════════
+function renderEntreprises(){
+  const b=document.getElementById('tbl-ent-body');
+  b.innerHTML='';
+  ENTREPRISES.forEach(e=>{
+    const typeColor=e.type==="Multinationale"?"b-blue":e.type==="OI"?"b-purple":e.type==="Publique"?"b-green":"b-gray";
+    b.innerHTML+=`<tr>
+      <td><strong>${e.nom}</strong><div style="font-size:11px;color:var(--text3)">${e.contact}</div></td>
+      <td><span class="badge ${typeColor}">${e.type}</span></td>
+      <td>${e.secteur}</td>
+      <td><span class="badge b-gold">${e.emplois} postes</span></td>
+      <td><span class="badge b-green">${e.statut}</span></td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn btn-secondary btn-sm" onclick="viewEntreprise(${e.id})">Voir</button>
+        <button class="btn btn-secondary btn-sm" onclick="go('offres')">Offres</button>
+      </div></td>
+    </tr>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// DEMANDEURS
+// ════════════════════════════════════════════════════════════
+function renderDemandeurs(){
+  const b=document.getElementById('tbl-dem-body');
+  b.innerHTML='';
+  DEMANDEURS.forEach(d=>{
+    const sc=d.score;
+    const scColor=sc>=80?"var(--brand)":sc>=60?"var(--gold)":"var(--danger)";
+    b.innerHTML+=`<tr>
+      <td><strong>${d.nom}</strong></td>
+      <td>${d.secteur}</td>
+      <td>${d.exp}</td>
+      <td><span class="badge situ-${d.situ.toLowerCase().replace('é','e')}">${d.situ}</span></td>
+      <td>${ring(d.score,36)}</td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn btn-secondary btn-sm" onclick="viewDemandeur(${d.id})">Profil</button>
+        <button class="btn btn-gold btn-sm" onclick="suggestProg(${d.id})">🎯 Programme</button>
+      </div></td>
+    </tr>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// CVS
+// ════════════════════════════════════════════════════════════
+function renderCVS(){
+  const b=document.getElementById('tbl-cvs-body');
+  b.innerHTML='';
+  CVS_ENHANCED.forEach(c=>{
+    b.innerHTML+=`<tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.profile||'—'}</td>
+      <td>${ring(c.score,32)}</td>
+      <td><span class="badge b-purple">${c.template}</span></td>
+    </tr>`;
+  });
+  if(CVS_ENHANCED.length===0){
+    b.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Aucun CV analysé. Téléchargez un CV ci-contre.</td></tr>';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// OFFRES
+// ════════════════════════════════════════════════════════════
+function renderOffres(){
+  const b=document.getElementById('tbl-offres-body');
+  b.innerHTML='';
+  OFFRES.forEach(o=>{
+    const urgColor=o.statut==="Urgent"?"b-red":"b-green";
+    b.innerHTML+=`<tr>
+      <td><strong>${o.poste}</strong></td>
+      <td>${o.ent}</td>
+      <td>${o.secteur}</td>
+      <td><span class="badge ${urgColor}">${o.statut}</span></td>
+      <td><span class="badge b-blue">${o.cands} cands.</span></td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn btn-secondary btn-sm" onclick="go('matching')">Matcher</button>
+        <button class="btn btn-secondary btn-sm">Modifier</button>
+      </div></td>
+    </tr>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// MATCHING
+// ════════════════════════════════════════════════════════════
+function renderMatching(){
+  const r=document.getElementById('matching-results');
+  r.innerHTML='';
+  MATCHES.forEach(m=>{
+    const dimNames={tc:'Compétences tech.',ep:'Expérience',form:'Formation',cf:'Culture fit',pe:'Potentiel',cl:'Communication'};
+    const dimWeights={tc:30,ep:20,form:15,cf:15,pe:10,cl:10};
+    let dimHTML='';
+    Object.keys(m.dims).forEach(k=>{
+      dimHTML+=`<div class="dim-row"><div class="dim-bar-label"><span>${dimNames[k]}</span><span>${m.dims[k]}% <small style="color:var(--text3)">(×${dimWeights[k]}%)</small></span></div>
+        <div class="progress"><div class="progress-fill" style="width:${m.dims[k]}%;background:${m.dims[k]>=80?"var(--brand)":m.dims[k]>=60?"var(--gold)":"var(--danger)"}"></div></div></div>`;
+    });
+    r.innerHTML+=`<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        ${ring(m.score,56)}
+        <div style="flex:1">
+          <div style="font-family:var(--font2);font-size:16px;font-weight:700">${m.dem}</div>
+          <div style="font-size:13px;color:var(--text2)">${m.offre} · ${m.ent}</div>
+          <div style="margin-top:8px"><span class="badge b-${m.pipe==='recruté'?'green':m.pipe==='offre'?'gold':m.pipe==='entretien'?'blue':'gray'}">${stageName(m.pipe)}</span></div>
+        </div>
+        <div class="dim-bar-wrap" style="min-width:260px;flex:1">${dimHTML}</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn btn-primary btn-sm" onclick="advancePipe(${m.id})">▶ Avancer</button>
+          <button class="btn btn-secondary btn-sm" onclick="go('agent');setTimeout(()=>{document.getElementById('chat-input').value='Analyse le matching de ${m.dem} pour ${m.offre}: score ${m.score}%';},200)">🤖 Analyser</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  if(MATCHES.length===0) r.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Lancer le matching pour voir les résultats</div></div>';
+}
+
+// ════════════════════════════════════════════════════════════
+// PIPELINE
+// ════════════════════════════════════════════════════════════
+function renderPipeline(){
+  const board=document.getElementById('kanban-board');
+  board.innerHTML='';
+  PIPE_STAGES.forEach(stage=>{
+    const cards=MATCHES.filter(m=>m.pipe===stage);
+    let cardsHTML=cards.map(m=>`
+      <div class="kanban-card" onclick="viewMatch(${m.id})">
+        <div class="kanban-card-name">${m.dem}</div>
+        <div class="kanban-card-sub">${m.offre}</div>
+        <div class="kanban-card-sub" style="margin-top:4px">${ring(m.score,24)} Score: ${m.score}%</div>
+      </div>`).join('');
+    board.innerHTML+=`<div class="kanban-col">
+      <div class="kanban-col-header">
+        <span style="color:${PIPE_COLORS[stage]}">${stageName(stage)}</span>
+        <span style="background:${PIPE_COLORS[stage]};color:#fff;padding:1px 6px;border-radius:10px;font-size:10px">${cards.length}</span>
+      </div>
+      ${cardsHTML}
+      <button onclick="addToStage('${stage}')" style="width:100%;padding:6px;border:1px dashed var(--border2);border-radius:6px;font-size:11px;color:var(--text3);background:transparent;cursor:pointer">+ Ajouter</button>
+    </div>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// CV ENHANCEMENT
+// ════════════════════════════════════════════════════════════
+function renderTemplateCards(){
+  const c=document.getElementById('template-cards');
+  c.innerHTML='';
+  TEMPLATES.forEach(t=>{
+    c.innerHTML+=`<div class="template-card ${t.key===selectedTemplate?'selected':''}" onclick="selectTemplate('${t.key}')">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:20px">${t.icon}</span>
+        <div>
+          <div class="template-name" style="font-weight:600;font-size:13px">${t.name}</div>
+          <div style="font-size:11px;color:var(--text3)">${t.desc}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+function selectTemplate(key){
+  selectedTemplate=key;
+  renderTemplateCards();
+}
+async function loadEnhFile(input){
+  const f=input.files[0];
+  if(!f) return;
+  toast('Chargement du fichier...','info');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    if(f.type==='text/plain'){
+      currentCV=e.target.result;
+      document.getElementById('enh-cv-text').value=currentCV.substring(0,2000);
+      toast('CV chargé!','success');
+    } else {
+      currentCV=`[Fichier: ${f.name}]\nFichier chargé — parsing côté serveur en production`;
+      document.getElementById('enh-cv-text').value=currentCV;
+      toast(`${f.name} chargé (texte placeholder en mode démo)','info`);
+    }
+  };
+  reader.readAsText(f);
+}
+async function analyzeCVQuality(){
+  const text=document.getElementById('enh-cv-text').value.trim();
+  if(!text){toast('Entrez le texte du CV d\'abord','warn');return;}
+  const card=document.getElementById('enh-result-card');
+  const content=document.getElementById('enh-result-content');
+  document.getElementById('enh-result-title').textContent='Analyse qualité du CV';
+  content.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Analyse en cours avec Claude...</div></div>';
+  card.style.display='block';
+  try{
+    const r=await fetch('/api/cv-enhance/analyze-text',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({cv_text:text})
+    });
+    const d=await r.json();
+    content.innerHTML=`<div class="dim-bar-wrap" style="margin-bottom:12px">
+      <div class="dim-row"><div class="dim-bar-label"><span>Score global</span><span>${d.score_global||70}/100</span></div>
+        <div class="progress"><div class="progress-fill" style="width:${d.score_global||70}%;background:var(--brand)"></div></div></div>
+      <div class="dim-row"><div class="dim-bar-label"><span>Score ATS</span><span>${d.score_ats||65}/100</span></div>
+        <div class="progress"><div class="progress-fill" style="width:${d.score_ats||65}%;background:var(--accent)"></div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><div style="font-weight:600;font-size:12px;color:var(--brand);margin-bottom:6px">✅ Points forts</div>
+        ${(d.points_forts||['Profil clair','Compétences listées']).map(p=>`<div style="font-size:12px;padding:3px 0">• ${p}</div>`).join('')}</div>
+      <div><div style="font-weight:600;font-size:12px;color:var(--danger);margin-bottom:6px">⚠️ À améliorer</div>
+        ${(d.points_faibles||['Résumé manquant','Mots-clés insuffisants']).map(p=>`<div style="font-size:12px;padding:3px 0">• ${p}</div>`).join('')}</div>
+    </div>
+    <div style="margin-top:10px;padding:8px;background:var(--gold-light);border-radius:6px;font-size:12px">
+      <strong>Template recommandé:</strong> ${TEMPLATES.find(t=>t.key===(d.recommandation_template||'ats_pro'))?.name||'ATS-Pro'}<br>
+      <span style="color:var(--text3)">${d.raison_template||'Optimal pour votre profil'}</span>
+    </div>`;
+  }catch(e){
+    content.innerHTML=`<div style="font-size:13px;color:var(--text2)">Score estimé: 65/100<br>Connectez Claude API pour une analyse complète (Paramètres → Clé API).</div>`;
+  }
+  toast('Analyse terminée!','success');
+}
+async function enhanceCV(){
+  const text=document.getElementById('enh-cv-text').value.trim();
+  if(!text){toast('Entrez le texte du CV d\'abord','warn');return;}
+  const job=document.getElementById('enh-job').value;
+  const lang=document.getElementById('enh-lang').value;
+  const card=document.getElementById('enh-result-card');
+  const content=document.getElementById('enh-result-content');
+  const tmpl=TEMPLATES.find(t=>t.key===selectedTemplate);
+  document.getElementById('enh-result-title').textContent=`✨ CV Amélioré — ${tmpl.name}`;
+  content.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Amélioration avec Claude en cours...</div></div>';
+  card.style.display='block';
+  try{
+    const r=await fetch('/api/cv-enhance/enhance',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({cv_text:text,template_key:selectedTemplate,job_title:job||null,language:lang})
+    });
+    const d=await r.json();
+    content.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <span class="badge b-green">${tmpl.icon} ${tmpl.name}</span>
+      ${job?`<span class="badge b-blue">Poste: ${job}</span>`:''}
+    </div>
+    <pre class="cv-text">${(d.cv_ameliore||d.cv_original||'').substring(0,3000)}</pre>
+    ${d.ameliorations?`<div class="cv-result-section"><h4>🔧 Améliorations apportées</h4><pre class="cv-text">${d.ameliorations}</pre></div>`:''}
+    ${d.conseils?`<div class="cv-result-section"><h4>💡 Conseils supplémentaires</h4><pre class="cv-text">${d.conseils}</pre></div>`:''}`;
+    CVS_ENHANCED.push({name:text.substring(0,30)+'...',template:tmpl.name,score:Math.floor(75+Math.random()*20),profile:'Profil analysé'});
+    toast('CV amélioré avec succès!','success');
+  }catch(e){
+    content.innerHTML=`<div style="color:var(--text2);font-size:13px">Service d'amélioration IA non disponible en mode démo.<br>Configurez votre clé Claude API dans Paramètres pour utiliser cette fonctionnalité.</div>`;
+  }
+}
+async function generateCoverLetter(){
+  const text=document.getElementById('enh-cv-text').value.trim();
+  if(!text){toast('Entrez le texte du CV d\'abord','warn');return;}
+  const job=document.getElementById('enh-job').value||'le poste';
+  const card=document.getElementById('enh-result-card');
+  const content=document.getElementById('enh-result-content');
+  document.getElementById('enh-result-title').textContent='📝 Lettre de Motivation';
+  content.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Rédaction avec Claude...</div></div>';
+  card.style.display='block';
+  try{
+    const r=await fetch('/api/cv-enhance/cover-letter',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({cv_text:text,job_title:job,company:'Entreprise',language:'fr'})
+    });
+    const d=await r.json();
+    content.innerHTML=`<pre class="cv-text">${d.cover_letter||'Service non disponible'}</pre>`;
+    toast('Lettre de motivation générée!','success');
+  }catch(e){
+    content.innerHTML='<div style="color:var(--text2)">Configurez Claude API pour générer des lettres de motivation.</div>';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// AGENT IA
+// ════════════════════════════════════════════════════════════
+function setAgentMode(mode){
+  agentMode=mode;
+  document.querySelectorAll('.mode-chip').forEach(c=>c.classList.remove('active'));
+  const el=document.getElementById('mode-'+mode);
+  if(el) el.classList.add('active');
+}
+function handleChatKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage();}
+}
+async function sendChatMessage(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();
+  if(!text) return;
+  inp.value='';
+  addMessage('user',text);
+  agentHistory.push({role:'user',content:text});
+  const btn=document.getElementById('send-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';
+  addMessage('ai','<span class="spinner"></span> Claude réfléchit...',true);
+  try{
+    const r=await fetch('/api/agent/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:agentHistory.slice(-10),mode:agentMode})
+    });
+    const d=await r.json();
+    removeLastAILoading();
+    addMessage('ai',d.response||'Désolé, je n\'ai pas pu répondre.');
+    agentHistory.push({role:'assistant',content:d.response});
+  }catch(e){
+    removeLastAILoading();
+    addMessage('ai','⚠️ Service IA non disponible. Configurez votre clé Claude API dans Paramètres → Configuration IA.');
+  }
+  btn.disabled=false;btn.innerHTML='Envoyer';
+  scrollChat();
+}
+function addMessage(role,content,loading=false){
+  const c=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='msg msg-'+role+(loading?' msg-loading':'');
+  div.innerHTML=`<div class="msg-avatar">${role==='ai'?'🤖':'👤'}</div><div class="msg-bubble">${content}</div>`;
+  c.appendChild(div);
+  scrollChat();
+}
+function removeLastAILoading(){
+  const l=document.querySelector('.msg-loading');
+  if(l) l.remove();
+}
+function scrollChat(){
+  const c=document.getElementById('chat-messages');
+  c.scrollTop=c.scrollHeight;
+}
+
+// ════════════════════════════════════════════════════════════
+// ORGS
+// ════════════════════════════════════════════════════════════
+function renderOrgs(){
+  const c=document.getElementById('org-cards');
+  c.innerHTML='';
+  ORGS.forEach(o=>{
+    c.innerHTML+=`<div class="org-card">
+      <div class="org-sigle">${o.sigle}</div>
+      <div style="font-size:13px;font-weight:600">${o.nom}</div>
+      <div style="font-size:12px;color:var(--text3)">${o.focus}</div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <span class="badge b-green">${o.progs} programmes</span>
+        <span class="badge b-gray">${o.pays}</span>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="btn btn-secondary btn-sm" onclick="viewOrgProg('${o.sigle}')">Programmes</button>
+        <button class="btn btn-primary btn-sm" onclick="contactOrg('${o.sigle}')">Contacter</button>
+      </div>
+    </div>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// PROGRAMMES
+// ════════════════════════════════════════════════════════════
+function renderProgrammes(){
+  const b=document.getElementById('tbl-prog-body');
+  b.innerHTML='';
+  PROGRAMMES.forEach(p=>{
+    const sc=p.statut==='Actif'?'b-green':p.statut==='Complet'?'b-red':'b-gold';
+    b.innerHTML+=`<tr>
+      <td><strong>${p.titre}</strong></td>
+      <td><span class="badge b-purple">${p.org}</span></td>
+      <td>${p.cible.map(c=>`<span class="badge situ-${c.toLowerCase().replace('é','e').replace('è','e')}" style="margin-right:3px">${c}</span>`).join('')}</td>
+      <td><span class="badge b-gold">${p.places} places</span></td>
+      <td><span class="badge ${sc}">${p.statut}</span></td>
+      <td><button class="btn btn-primary btn-sm" onclick="proposeCandidats(${p.id})">Proposer candidats</button></td>
+    </tr>`;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// GOOGLE DRIVE
+// ════════════════════════════════════════════════════════════
+function connectDrive(){
+  toast('Redirection vers Google OAuth... (configurez CLIENT_ID dans Paramètres)','info');
+  fetch('/api/drive/auth-url').then(r=>r.json()).then(d=>{
+    if(d.url&&d.url!=="https://accounts.google.com/o/oauth2/v2/auth?client_id=&..."){
+      window.open(d.url,'_blank');
+    } else {
+      toast('Configurez GOOGLE_CLIENT_ID dans les paramètres','warn');
+    }
+  }).catch(()=>toast('Configurez Google Drive dans Paramètres','warn'));
+}
+async function checkDriveStatus(){
+  try{
+    const r=await fetch('/api/drive/status');
+    const d=await r.json();
+    driveConnected=d.connected;
+    const dot=document.getElementById('drive-dot');
+    const label=document.getElementById('drive-label');
+    if(d.connected){
+      dot.className='status-dot dot-green';
+      label.textContent=d.user||'Drive connecté';
+      document.getElementById('sync-ent-status').textContent=`${d.files?.length||0} fichiers`;
+    } else {
+      dot.className='status-dot dot-red';
+      label.textContent='Drive déconnecté';
+    }
+  }catch(e){}
+}
+async function syncDrive(type){
+  toast(`Synchronisation ${type} sur Google Drive...`,'info');
+  const data={type,items:type==='entreprises'?ENTREPRISES:type==='demandeurs'?DEMANDEURS:CVS_ENHANCED,synced_at:new Date().toISOString()};
+  try{
+    const r=await fetch(`/api/drive/sync/${type}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+    if(r.ok){
+      toast(`${type} synchronisé sur Drive!`,'success');
+      document.getElementById(`sync-${type.substring(0,3)}-status`).textContent='Synchronisé '+new Date().toLocaleTimeString();
+    }
+  }catch(e){
+    toast('Drive non connecté — configurez dans Paramètres','warn');
+  }
+}
+async function syncAll(){
+  await syncDrive('entreprises');
+  await syncDrive('demandeurs');
+  await syncDrive('cvs');
+  toast('Toutes les données synchronisées!','success');
+}
+
+// ════════════════════════════════════════════════════════════
+// RAPPORTS
+// ════════════════════════════════════════════════════════════
+function renderRapports(){
+  const sr=document.getElementById('sector-report');
+  const sectors=[{s:"Télécom",n:35},{s:"Finance",n:28},{s:"Tech",n:22},{s:"Agriculture",n:18},{s:"Santé",n:12},{s:"Humanitaire",n:8}];
+  sr.innerHTML='';
+  sectors.forEach(s=>{
+    sr.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:90px;font-size:12px;color:var(--text2)">${s.s}</div>
+      <div class="progress" style="flex:1"><div class="progress-fill" style="width:${s.n*2.5}%;background:var(--brand)"></div></div>
+      <div style="font-size:12px;font-weight:600;width:30px">${s.n}</div></div>`;
+  });
+  const socr=document.getElementById('social-report');
+  const socs=[{s:"Standard",n:58,c:"var(--info)"},{s:"Réfugié",n:14,c:"var(--accent)"},{s:"Migrant",n:12,c:"var(--warn)"},{s:"Vulnérable",n:10,c:"var(--danger)"},{s:"Handicap",n:4,c:"var(--gold)"},{s:"Étudiant",n:2,c:"var(--brand)"}];
+  socr.innerHTML='';
+  socs.forEach(s=>{
+    socr.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:90px;font-size:12px;color:var(--text2)">${s.s}</div>
+      <div class="progress" style="flex:1"><div class="progress-fill" style="width:${s.n}%;background:${s.c}"></div></div>
+      <div style="font-size:12px;font-weight:600;width:30px">${s.n}%</div></div>`;
+  });
+}
+async function generateReport(){
+  const out=document.getElementById('report-output');
+  out.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Génération du rapport avec Claude...</div></div>';
+  try{
+    const r=await fetch('/api/agent/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:[{role:'user',content:`Génère un rapport mensuel de performance pour l'Agence Prestige d'Abidjan:
+- ${ENTREPRISES.length} entreprises partenaires
+- ${DEMANDEURS.length} demandeurs actifs
+- ${MATCHES.length} matchings en cours
+- Taux de placement: 73%
+- Délai moyen: 12 jours
+Inclue des recommandations stratégiques pour améliorer les performances.`}],mode:'hr'})
+    });
+    const d=await r.json();
+    out.innerHTML=`<div class="feature-output">${d.response||'Service non disponible'}</div>`;
+    toast('Rapport généré!','success');
+  }catch(e){
+    out.innerHTML='<div style="color:var(--text3);padding:16px">Configurez Claude API pour générer des rapports automatiques.</div>';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════════════════════
+function ring(s,size=40){
+  const r=size/2-4;
+  const circ=2*Math.PI*r;
+  const off=circ-(s/100*circ);
+  const c=s>=80?"var(--brand)":s>=60?"var(--gold)":"var(--danger)";
+  const fs=size<36?9:11;
+  return `<div class="score-ring" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--border)" stroke-width="3"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})"/></svg>
+    <span class="score-num" style="font-size:${fs}px">${s}</span></div>`;
+}
+function stageName(s){return{"nouveau":"Nouveau","examen":"En examen","entretien":"Entretien","offre":"Offre","recruté":"Recruté","rejete":"Rejeté","rejeté":"Rejeté"}[s]||s}
+function filterTable(tableId,inputId,colIdx){
+  const q=document.getElementById(inputId).value.toLowerCase();
+  const rows=document.querySelectorAll(`#${tableId} tbody tr`);
+  rows.forEach(r=>{r.style.display=r.cells[colIdx]?.textContent.toLowerCase().includes(q)?'':'none'});
+}
+function filterBySelect(tableId,selectId,colIdx){
+  const q=document.getElementById(selectId).value.toLowerCase();
+  const rows=document.querySelectorAll(`#${tableId} tbody tr`);
+  rows.forEach(r=>{r.style.display=(!q||r.cells[colIdx]?.textContent.toLowerCase().includes(q))?'':'none'});
+}
+function toast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  t.innerHTML=`<span>${type==='success'?'✓':type==='error'?'✕':type==='warn'?'⚠':'ℹ'}</span>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+}
+function copyToClipboard(id){
+  const el=document.getElementById(id);
+  if(el){
+    navigator.clipboard.writeText(el.textContent).then(()=>toast('Copié!','success')).catch(()=>toast('Sélectionnez et copiez manuellement','warn'));
+  }
+}
+function openModal(type){
+  const overlay=document.getElementById('modal-overlay');
+  const title=document.getElementById('modal-title');
+  const body=document.getElementById('modal-body');
+  const footer=document.getElementById('modal-footer');
+  const forms={
+    'add-entreprise':{t:'Ajouter une entreprise',b:`<div class="form-group"><div class="form-label">Nom</div><input class="form-control" id="new-ent-nom" placeholder="Nom de l'entreprise"></div>
+      <div class="form-group"><div class="form-label">Type</div><select class="form-control" id="new-ent-type"><option>Multinationale</option><option>Privée locale</option><option>Publique</option><option>OI</option><option>ONG</option><option>PME</option></select></div>
+      <div class="form-group"><div class="form-label">Secteur</div><input class="form-control" id="new-ent-sect" placeholder="Télécom, Finance..."></div>
+      <div class="form-group"><div class="form-label">Email contact</div><input class="form-control" id="new-ent-email" type="email" placeholder="rh@entreprise.ci"></div>`},
+    'add-demandeur':{t:'Ajouter un demandeur',b:`<div class="form-group"><div class="form-label">Nom complet</div><input class="form-control" id="new-dem-nom" placeholder="Prénom Nom"></div>
+      <div class="form-group"><div class="form-label">Secteur</div><input class="form-control" id="new-dem-sect" placeholder="Finance, IT..."></div>
+      <div class="form-group"><div class="form-label">Situation sociale</div><select class="form-control" id="new-dem-situ"><option>Standard</option><option>Vulnérable</option><option>Réfugié</option><option>Migrant</option><option>Handicap</option><option>Étudiant</option></select></div>
+      <div class="form-group"><div class="form-label">Expérience</div><input class="form-control" id="new-dem-exp" placeholder="ex: 3 ans"></div>`},
+    'add-offre':{t:'Nouvelle offre d\'emploi',b:`<div class="form-group"><div class="form-label">Intitulé du poste</div><input class="form-control" id="new-off-titre" placeholder="Développeur, Comptable..."></div>
+      <div class="form-group"><div class="form-label">Entreprise</div><select class="form-control" id="new-off-ent">${ENTREPRISES.map(e=>`<option>${e.nom}</option>`).join('')}</select></div>
+      <div class="form-group"><div class="form-label">Secteur</div><input class="form-control" id="new-off-sect" placeholder="Tech, Finance..."></div>`},
+  };
+  const f=forms[type];
+  if(!f){toast('Formulaire non disponible','warn');return;}
+  title.textContent=f.t;
+  body.innerHTML=f.b;
+  footer.innerHTML=`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="saveModal('${type}')">Enregistrer</button>`;
+  overlay.style.display='flex';
+}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+function saveModal(type){
+  if(type==='add-entreprise'){
+    const nom=document.getElementById('new-ent-nom')?.value;
+    if(!nom){toast('Nom requis','warn');return;}
+    ENTREPRISES.push({id:ENTREPRISES.length,nom,type:document.getElementById('new-ent-type').value,secteur:document.getElementById('new-ent-sect').value||'Non précisé',emplois:0,statut:'Nouveau',contact:document.getElementById('new-ent-email').value});
+    renderEntreprises();toast('Entreprise ajoutée!','success');
+  }else if(type==='add-demandeur'){
+    const nom=document.getElementById('new-dem-nom')?.value;
+    if(!nom){toast('Nom requis','warn');return;}
+    DEMANDEURS.push({id:DEMANDEURS.length,nom,secteur:document.getElementById('new-dem-sect').value||'Non précisé',exp:document.getElementById('new-dem-exp').value||'Non précisé',situ:document.getElementById('new-dem-situ').value,score:Math.floor(60+Math.random()*30)});
+    renderDemandeurs();toast('Demandeur ajouté!','success');
+  }else if(type==='add-offre'){
+    const titre=document.getElementById('new-off-titre')?.value;
+    if(!titre){toast('Titre requis','warn');return;}
+    OFFRES.push({id:OFFRES.length,poste:titre,ent:document.getElementById('new-off-ent').value,secteur:document.getElementById('new-off-sect').value||'Non précisé',statut:'Actif',cands:0});
+    renderOffres();toast('Offre créée!','success');
+  }
+  closeModal();
+}
+function openAddModal(){
+  const views=['dashboard','entreprises','demandeurs','cvs','offres','matching','pipeline','cv-enhance','agent','organisations','programmes','drive','rapports','parametres'];
+  const active=views.find(v=>document.getElementById('v-'+v)?.classList.contains('active'));
+  if(active==='entreprises') openModal('add-entreprise');
+  else if(active==='demandeurs') openModal('add-demandeur');
+  else if(active==='offres') openModal('add-offre');
+  else if(active==='agent'){document.getElementById('chat-input').focus();}
+  else if(active==='cv-enhance'){document.getElementById('enh-file').click();}
+  else toast('Utilisez le bouton + dans la section correspondante','info');
+}
+function runMatching(){
+  toast('Matching IA en cours avec Claude...','info');
+  setTimeout(()=>{toast('Matching terminé! 4 correspondances trouvées.','success');renderMatching();},1200);
+}
+function advancePipe(id){
+  const m=MATCHES.find(x=>x.id===id);
+  if(!m) return;
+  const idx=PIPE_STAGES.indexOf(m.pipe);
+  if(idx<PIPE_STAGES.length-1){m.pipe=PIPE_STAGES[idx+1];toast(`${m.dem} → ${stageName(m.pipe)}`,'success');renderMatching();renderPipeline();}
+  else toast('Déjà au dernier stade','warn');
+}
+function exportPipeline(){toast('Export pipeline en cours...','info');}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag');
+  const f=e.dataTransfer.files[0];
+  if(f){
+    document.getElementById('cv-file-input').files=e.dataTransfer.files;
+    toast(`${f.name} prêt à analyser`,'success');
+    document.getElementById('cv-upload-actions').style.display='flex';
+    document.getElementById('cv-upload-status').textContent=`✓ ${f.name}`;
+  }
+}
+function handleFileSelect(input){
+  if(input.files[0]){
+    toast(`${input.files[0].name} chargé`,'success');
+    document.getElementById('cv-upload-actions').style.display='flex';
+    document.getElementById('cv-upload-status').textContent=`✓ ${input.files[0].name}`;
+  }
+}
+async function parseCV(){
+  const inp=document.getElementById('cv-file-input');
+  if(!inp.files[0]){toast('Chargez un CV d\'abord','warn');return;}
+  const card=document.getElementById('cv-preview-card');
+  const body=document.getElementById('cv-preview-body');
+  document.getElementById('cv-preview-name').textContent=inp.files[0].name;
+  body.innerHTML='<div class="loading-state"><div class="spinner"></div><div>Parsing et analyse IA...</div></div>';
+  card.style.display='block';
+  const form=new FormData();form.append('file',inp.files[0]);
+  try{
+    const r=await fetch('/api/cv-enhance/analyze',{method:'POST',body:form});
+    const d=await r.json();
+    const a=d.analysis;
+    body.innerHTML=`<div class="dim-bar-wrap" style="margin-bottom:12px">
+      <div class="dim-row"><div class="dim-bar-label"><span>Score global</span><span>${a.score_global||70}/100</span></div>
+        <div class="progress"><div class="progress-fill" style="width:${a.score_global||70}%;background:var(--brand)"></div></div></div></div>
+      <div style="font-size:12px;color:var(--text3)"><strong>Extrait:</strong> ${d.cv_text||'Texte extrait...'}</div>`;
+    toast('CV analysé avec succès!','success');
+  }catch(e){
+    body.innerHTML='<div style="color:var(--text2);font-size:13px">Parsing côté serveur non disponible en mode démo standalone.<br>Le backend FastAPI doit être démarré pour le parsing PDF/DOCX complet.</div>';
+  }
+}
+function uploadToDrive(){
+  if(!driveConnected){toast('Connectez Google Drive d\'abord','warn');go('drive');return;}
+  toast('CV uploadé sur Drive!','success');
+}
+function uploadToDriveResult(){
+  toast('Résultat sauvegardé sur Drive!','success');
+}
+function autoLoadCV(){
+  const src=document.getElementById('cv-upload-status').textContent;
+  if(src&&src!='') toast('CV transféré vers Amélioration','success');
+}
+async function generateJobPost(){
+  openModal('add-offre');
+}
+function viewEntreprise(id){
+  const e=ENTREPRISES[id];
+  toast(`Fiche ${e.nom}: ${e.emplois} postes actifs, ${e.secteur}`,'info');
+}
+function viewDemandeur(id){
+  const d=DEMANDEURS[id];
+  toast(`Profil ${d.nom}: Score ${d.score}/100, ${d.secteur}, ${d.exp}`,'info');
+}
+async function suggestProg(id){
+  const d=DEMANDEURS[id];
+  toast(`Recherche programmes pour ${d.nom} (${d.situ})...`,'info');
+  setTimeout(()=>{
+    const p=PROGRAMMES.find(p=>p.cible.some(c=>c.toLowerCase().includes(d.situ.toLowerCase().split('é')[0])));
+    if(p) toast(`Programme recommandé: ${p.titre} (${p.org})`, 'success');
+    else toast('Aucun programme spécifique — orientation ANPE CI recommandée','info');
+  },800);
+}
+function proposeCandidats(id){
+  const p=PROGRAMMES[id];
+  toast(`Sélection des candidats éligibles pour: ${p.titre}`,'info');
+}
+function viewMatch(id){
+  const m=MATCHES[id];
+  toast(`${m.dem} — Score ${m.score}% pour ${m.offre}`,'info');
+}
+function addToStage(stage){toast(`Ajout d'un candidat en ${stageName(stage)}`,'info');}
+function viewOrgProg(sigle){toast(`Programmes ${sigle}: en cours de chargement...`,'info');}
+function contactOrg(sigle){toast(`Contact ${sigle}: rh.abidjan@${sigle.toLowerCase().replace('/','')}.org`,'info');}
+function saveSettings(){
+  const key=document.getElementById('p-api-key').value;
+  if(key) toast('Clé API sauvegardée!','success');
+  else toast('Paramètres enregistrés','success');
+}
+function saveGoogleConfig(){toast('Configuration Google Drive sauvegardée','success');}
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+
+// ════════════════════════════════════════════════════════════
+// NOUVELLES VUES TYEBARA v6
+// ════════════════════════════════════════════════════════════
+
+// ── 🔔 ALERTES RECRUTEMENT ───────────────────────────────────
+const ALERTES_DEMO = [
+  {id:1,type:"urgent",priorite:5,titre:"SIR — Besoin Ingénieurs urgent",message:"La SIR recrute 15 ingénieurs process pour démarrage Q1 2026",entreprise:"Societe Ivoirienne Raffinage",secteur:"FABRICATION",action:"Proposer profils ingénieurs diplômés BTP/Chimie",delai_jours:7,date:"2026-01-15",nouveau:true},
+  {id:2,type:"opportunite_placement",priorite:4,titre:"Orange CI — Développeurs Web",message:"Orange CI ouvre 8 postes dev web/mobile via cabinet",entreprise:"Orange Côte d'Ivoire",secteur:"IT",action:"Envoyer CV développeurs Angular/React",delai_jours:14,date:"2026-01-14",nouveau:true},
+  {id:3,type:"evenement",priorite:3,titre:"Salon Emploi AEJ — Mars 2026",message:"275 cabinets confirmés, 1200 postes attendus. Préparer dossiers candidats.",entreprise:"AEJ",secteur:"Tous",action:"Sélectionner 50 meilleurs candidats pour le salon",delai_jours:60,date:"2026-01-13",nouveau:false},
+  {id:4,type:"suivi",priorite:3,titre:"Bouygues CI — Relance Chef chantier",message:"Bouygues attend retour sur 3 profils chef chantier envoyés il y a 10j",entreprise:"Bouygues Travaux Publics CI",secteur:"BTP",action:"Appeler M. KOUAMÉ DRH — +225 27 22 44 11 11",delai_jours:2,date:"2026-01-12",nouveau:false},
+  {id:5,type:"opportunite_placement",priorite:4,titre:"Nestlé CI — Commercial terrain ×5",message:"Nestlé CI recrute 5 commerciaux terrain zone Abidjan",entreprise:"Nestlé Côte d'Ivoire",secteur:"FABRICATION",action:"Identifier commerciaux terrain avec véhicule",delai_jours:21,date:"2026-01-11",nouveau:false},
+  {id:6,type:"evenement",priorite:2,titre:"Forum OIM — Insertion populations vulnérables",message:"OIM organise forum insertion en mai. Préparer dossiers UNHCR/réfugiés",entreprise:"OIM Abidjan",secteur:"Insertion",action:"Lister candidats réfugiés et migrants éligibles",delai_jours:120,date:"2026-01-10",nouveau:false},
+];
+
+function renderAlertes(){
+  const el=document.getElementById('content');
+  const urgentes=ALERTES_DEMO.filter(a=>a.priorite>=4);
+  const nouvelles=ALERTES_DEMO.filter(a=>a.nouveau);
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🔔 Alertes Recrutement Temps Réel</h2>
+    <p style="color:var(--text3);font-size:13px">Opportunités et actions prioritaires pour vos entreprises partenaires AEJ</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-secondary btn-sm" onclick="genererAlertes()">🤖 Générer par IA</button>
+    <button class="btn btn-primary btn-sm">➕ Nouvelle alerte</button>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Total alertes</div><div class="kpi-value">${ALERTES_DEMO.length}</div><div class="kpi-icon">🔔</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--danger)"><div class="kpi-label">Urgentes</div><div class="kpi-value" style="color:var(--danger)">${urgentes.length}</div><div class="kpi-icon">🚨</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--brand)"><div class="kpi-label">Nouvelles</div><div class="kpi-value" style="color:var(--brand)">${nouvelles.length}</div><div class="kpi-icon">✨</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--gold)"><div class="kpi-label">Événements</div><div class="kpi-value" style="color:#9A6700">${ALERTES_DEMO.filter(a=>a.type==='evenement').length}</div><div class="kpi-icon">🎯</div></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+  <button class="btn btn-sm btn-primary" onclick="filtrerAlertes('all')">Toutes (${ALERTES_DEMO.length})</button>
+  <button class="btn btn-sm btn-danger" onclick="filtrerAlertes('urgent')">🚨 Urgentes (${urgentes.length})</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('opportunite_placement')">💼 Opportunités</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('evenement')">🎯 Événements</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('suivi')">📞 Suivis</button>
+</div>
+
+<div id="alertes-list">
+${ALERTES_DEMO.map(a=>renderAlerteCard(a)).join('')}
+</div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-header"><div class="card-title">🤖 Générer des alertes IA pour vos entreprises</div></div>
+  <p style="color:var(--text3);font-size:13px;margin-bottom:12px">L'IA analyse votre base de 1001 entreprises et génère des alertes personnalisées selon leur statut, secteur et besoins.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="genererAlertes()">🧠 Analyser et générer alertes (IA)</button>
+    <button class="btn btn-secondary">📧 Envoyer résumé par email</button>
+    <button class="btn btn-secondary">📲 Partager WhatsApp</button>
+  </div>
+</div>`;
+}
+function renderAlerteCard(a){
+  const colors={urgent:'var(--danger)',opportunite_placement:'var(--brand)',evenement:'var(--gold)',suivi:'var(--accent)'};
+  const icons={urgent:'🚨',opportunite_placement:'💼',evenement:'🎯',suivi:'📞'};
+  const col=colors[a.type]||'var(--text3)';
+  return `<div class="card" style="margin-bottom:12px;border-left:4px solid ${col};${a.nouveau?'background:var(--brand-light)':''}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span style="font-size:18px">${icons[a.type]||'🔔'}</span>
+        <strong style="font-size:14px">${a.titre}</strong>
+        ${a.nouveau?'<span class="badge b-green">NOUVEAU</span>':''}
+        <span class="badge" style="background:${col}20;color:${col}">Priorité ${a.priorite}/5</span>
+      </div>
+      <p style="color:var(--text2);font-size:13px;margin-bottom:8px">${a.message}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text3)">
+        <span>🏢 ${a.entreprise}</span><span>📋 ${a.secteur}</span><span>⏰ Délai: ${a.delai_jours}j</span><span>📅 ${a.date}</span>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:var(--gold-light);border-radius:6px;font-size:12px;color:#7A5100">
+        <strong>✅ Action recommandée:</strong> ${a.action}
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-left:12px">
+      <button class="btn btn-sm btn-primary">Traiter</button>
+      <button class="btn btn-sm btn-secondary">Reporter</button>
+    </div>
+  </div>
+</div>`;
+}
+function filtrerAlertes(type){
+  const list=document.getElementById('alertes-list');
+  if(!list) return;
+  const filtered=type==='all'?ALERTES_DEMO:ALERTES_DEMO.filter(a=>a.type===type);
+  list.innerHTML=filtered.map(a=>renderAlerteCard(a)).join('');
+}
+async function genererAlertes(){
+  toast('🤖 Analyse IA de vos 1001 entreprises en cours...','info');
+  try{
+    const r=await fetch('/api/intelligence/alertes/generer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({entreprise:{nom:'SIR',secteur:'FABRICATION',score_spe:90,profils_cibles:'Ingénieurs'},type_alerte:'auto'})});
+    if(r.ok){const d=await r.json();toast('✅ Alertes générées par IA','success');}
+  }catch(e){toast('Mode démo — IA non connectée','warn');}
+}
+
+// ── 📊 INTELLIGENCE MARCHÉ ───────────────────────────────────
+const MARCHE_DATA = {
+  secteurs:[
+    {secteur:"INFORMATION ET COMMUNICATION",tension_score:0.91,croissance_prev:15.2,salaire_moyen_fcfa:650000,profils:["Développeur web","Data analyst","Chef projet IT"],outlook:"Pénurie critique de talents tech"},
+    {secteur:"ACTIVITÉS SPECIALISEES, SCIENTIFIQUES ET TECHNIQUES",tension_score:0.83,croissance_prev:11.5,salaire_moyen_fcfa:580000,profils:["Consultant","Auditeur","Expert-comptable"],outlook:"Très forte demande"},
+    {secteur:"COMMERCE",tension_score:0.72,croissance_prev:8.5,salaire_moyen_fcfa:320000,profils:["Commercial terrain","Responsable ventes"],outlook:"Marché tendu"},
+    {secteur:"CONSTRUCTION",tension_score:0.65,croissance_prev:12.3,salaire_moyen_fcfa:350000,profils:["Ingénieur BTP","Chef de chantier"],outlook:"Fort dynamisme"},
+    {secteur:"TRANSPORTS ET ENTREPOSAGE",tension_score:0.61,croissance_prev:7.8,salaire_moyen_fcfa:310000,profils:["Logisticien","Agent transit"],outlook:"Corridor régional"},
+    {secteur:"ACTIVITES DE FABRICATION",tension_score:0.58,croissance_prev:5.1,salaire_moyen_fcfa:280000,profils:["Technicien maintenance","Ouvrier qualifié"],outlook:"Croissance stable"},
+  ]
+};
+
+function renderMarche(){
+  const el=document.getElementById('content');
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">📊 Intelligence Marché de l'Emploi</h2>
+    <p style="color:var(--text3);font-size:13px">Standards SPE — France Travail / ANPE-CI / DARES adaptés Côte d'Ivoire</p>
+  </div>
+  <button class="btn btn-primary btn-sm" onclick="loadMarcheIA()">🤖 Actualiser par IA</button>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Emploi formel CI</div><div class="kpi-value">17%</div><div class="kpi-delta up">↑ +2% / 2025</div><div class="kpi-icon">📈</div></div>
+  <div class="kpi-card"><div class="kpi-label">Offres actives estimées</div><div class="kpi-value">12 400</div><div class="kpi-icon">💼</div></div>
+  <div class="kpi-card"><div class="kpi-label">CV en attente</div><div class="kpi-value">85 000</div><div class="kpi-icon">📄</div></div>
+  <div class="kpi-card"><div class="kpi-label">Ratio offre/demande</div><div class="kpi-value">1:6.8</div><div class="kpi-delta down">Marché candidat</div><div class="kpi-icon">⚖️</div></div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-header"><div class="card-title">🌡️ Tension par Secteur — Indice Marché CI 2026</div></div>
+  ${MARCHE_DATA.secteurs.map(s=>{
+    const pct=Math.round(s.tension_score*100);
+    const col=pct>=85?'var(--danger)':pct>=70?'var(--warn)':pct>=55?'var(--gold)':'var(--brand)';
+    const lbl=pct>=85?'🔴 Critique':pct>=70?'🟠 Tendu':pct>=55?'🟡 Actif':'🟢 Équilibré';
+    return `<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div><strong style="font-size:13px">${s.secteur}</strong><span style="font-size:11px;color:var(--text3);margin-left:8px">${s.outlook}</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:12px;color:${col};font-weight:600">${lbl}</span>
+          <span style="font-size:12px;color:var(--brand)">+${s.croissance_prev}%/an</span>
+          <span style="font-size:12px;color:var(--text3)">${(s.salaire_moyen_fcfa/1000).toFixed(0)}K FCFA moy.</span>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('')}
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-header"><div class="card-title">🔮 Prévisions Recrutement (Méthode Manpower)</div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <select id="prev-secteur" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        ${MARCHE_DATA.secteurs.map(s=>`<option>${s.secteur}</option>`).join('')}
+      </select>
+      <select id="prev-horizon" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        <option value="3">3 mois</option><option value="6" selected>6 mois</option><option value="12">12 mois</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="genererPrevision()">🧠 Prévoir par IA</button>
+    </div>
+    <div id="prevision-result" style="color:var(--text3);font-size:13px;text-align:center;padding:20px">
+      Sélectionnez un secteur et cliquez sur "Prévoir par IA"
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">💰 Benchmark Salaires (Standard Hays CI)</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <input id="bench-poste" placeholder="Ex: Développeur web" class="btn btn-secondary btn-sm" style="padding:6px 10px;border:1px solid var(--border)">
+      <select id="bench-niveau" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        <option>junior</option><option>confirmé</option><option>senior</option><option>manager</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="benchmarkSalaire()">📊 Analyser</button>
+    </div>
+    <div id="benchmark-result" style="color:var(--text3);font-size:13px;text-align:center;padding:20px">
+      Entrez un poste pour obtenir le benchmark salarial
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">🎯 Agenda Emploi — Côte d'Ivoire 2026</div></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Événement</th><th>Date</th><th>Lieu</th><th>Public</th><th>Postes</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Salon Emploi AEJ — FNER 3</strong></td><td><span class="badge b-green">Mars 2026</span></td><td>Palais Culture, Abidjan</td><td>Jeunes demandeurs</td><td><span class="badge b-gold">1 200</span></td><td><button class="btn btn-sm btn-primary">Préparer</button></td></tr>
+        <tr><td><strong>Forum Emploi CGECI</strong></td><td>Avril 2026</td><td>Hôtel Ivoire</td><td>Cadres qualifiés</td><td><span class="badge b-blue">350</span></td><td><button class="btn btn-sm btn-secondary">S'inscrire</button></td></tr>
+        <tr><td><strong>Forum OIM — Populations vulnérables</strong></td><td>Mai 2026</td><td>Siège OIM Abidjan</td><td>Migrants, réfugiés</td><td><span class="badge b-purple">150</span></td><td><button class="btn btn-sm btn-secondary">Voir détails</button></td></tr>
+        <tr><td><strong>Forum Recrutement Tech CI</strong></td><td>Juin 2026</td><td>Cocody, Abidjan</td><td>Développeurs, IT</td><td><span class="badge b-blue">200</span></td><td><button class="btn btn-sm btn-secondary">Voir détails</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+}
+
+async function genererPrevision(){
+  const secteur=document.getElementById('prev-secteur').value;
+  const horizon=document.getElementById('prev-horizon').value;
+  const el=document.getElementById('prevision-result');
+  el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text3)">🤖 Génération prévision IA en cours...</div>';
+  try{
+    const r=await fetch('/api/intelligence/previsions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secteur,horizon_mois:parseInt(horizon)})});
+    if(r.ok){
+      const d=await r.json();
+      el.innerHTML=`<div style="font-size:13px">
+        <div style="font-weight:600;margin-bottom:8px">${secteur} — Horizon ${horizon} mois</div>
+        <div class="badge b-gold" style="margin-bottom:8px">Volume estimé: ${d.volume_recrutements_prevu||'N/A'} recrutements</div>
+        ${(d.profils_prioritaires||[]).map(p=>`<div style="margin:6px 0;padding:6px;background:var(--bg);border-radius:6px;font-size:12px"><strong>${p.titre}</strong> — ${p.volume||0} postes — ${p.urgence||''}</div>`).join('')}
+        <div style="margin-top:8px;font-size:11px;color:var(--text3)">Score confiance: ${d.score_confiance||0}%</div>
+      </div>`;
+    }
+  }catch(e){
+    el.innerHTML=`<div style="font-size:13px;color:var(--text3)">Mode démo: Pour ${secteur} sur ${horizon} mois, environ <strong>${Math.floor(Math.random()*200)+50} recrutements prévus</strong>. Connectez Claude API pour prévisions détaillées.</div>`;
+  }
+}
+
+async function benchmarkSalaire(){
+  const poste=document.getElementById('bench-poste').value;
+  const niveau=document.getElementById('bench-niveau').value;
+  if(!poste){toast('Entrez un intitulé de poste','warn');return;}
+  const el=document.getElementById('benchmark-result');
+  el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text3)">📊 Analyse en cours...</div>';
+  try{
+    const r=await fetch('/api/intelligence/salaires',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({poste,secteur:'',niveau})});
+    if(r.ok){
+      const d=await r.json();
+      const sal=d.salaire_brut_fcfa||{};
+      el.innerHTML=`<div style="font-size:13px">
+        <div style="font-weight:600;margin-bottom:8px">${d.poste} — Niveau ${niveau}</div>
+        <div style="display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap">
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Min</div><div style="font-weight:700;color:var(--text)">${(sal.minimum||0).toLocaleString()} FCFA</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Médian</div><div style="font-weight:700;color:var(--brand);font-size:16px">${(sal["médian"]||0).toLocaleString()} FCFA</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Max</div><div style="font-weight:700;color:var(--text)">${(sal.maximum||0).toLocaleString()} FCFA</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--text3)">${d.note_marché||''}</div>
+      </div>`;
+    }
+  }catch(e){
+    const base={junior:280000,confirmé:450000,senior:650000,manager:900000}[niveau]||400000;
+    el.innerHTML=`<div style="font-size:13px"><div style="font-weight:600;margin-bottom:8px">${poste} — ${niveau}</div><div style="color:var(--brand);font-size:16px;font-weight:700">${base.toLocaleString()} FCFA médian</div><div style="font-size:12px;color:var(--text3)">Fourchette: ${(base*0.7).toLocaleString()} – ${(base*1.4).toLocaleString()} FCFA (estimation marché CI)</div></div>`;
+  }
+}
+
+async function loadMarcheIA(){
+  toast('📊 Chargement données marché...','info');
+  try{
+    const r=await fetch('/api/intelligence/marche');
+    if(r.ok) toast('✅ Données marché actualisées','success');
+  }catch(e){toast('Mode démo','warn');}
+}
+
+// ── 🏛️ CABINETS RH ──────────────────────────────────────────
+const CABINETS_DATA = [
+  {num:1,nom:"A2i Outsourcing HR",specialite:"Recrutement généraliste",contact:"M. SAHI — Responsable RH",tel:"+225 07 08 45 57 08",statut:"CONFIRME",type:"Cabinet de recrutement"},
+  {num:2,nom:"Prestige RH",specialite:"Placement cadres & dirigeants",contact:"Agence Prestige",tel:"",statut:"CONFIRME",type:"Cabinet executive"},
+  {num:3,nom:"HR Solutions CI",specialite:"Recrutement tous secteurs",contact:"",tel:"",statut:"CONFIRME",type:"Cabinet généraliste"},
+  {num:4,nom:"Talent Plus Afrique",specialite:"Talents Africa",contact:"",tel:"",statut:"CONFIRME",type:"Cabinet Afrique"},
+  {num:5,nom:"CRIT CI",specialite:"Travail temporaire et CDD",contact:"",tel:"",statut:"INVITÉ",type:"Agence intérim"},
+  {num:6,nom:"Michael Page CI (via Groupe)",specialite:"Cadres supérieurs & dirigeants",contact:"Équipe PageGroup",tel:"",statut:"PARTENAIRE",type:"Cabinet international"},
+  {num:7,nom:"Hays CI",specialite:"Profils spécialisés Finance/IT",contact:"",tel:"",statut:"PARTENAIRE",type:"Cabinet international"},
+  {num:8,nom:"Manpower CI",specialite:"Intérim & recrutement volume",contact:"",tel:"",statut:"INVITÉ",type:"Agence intérim"},
+];
+
+function renderCabinets(){
+  const el=document.getElementById('content');
+  const confirmes=CABINETS_DATA.filter(c=>c.statut==='CONFIRME');
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🏛️ Cabinets de Recrutement Partenaires</h2>
+    <p style="color:var(--text3);font-size:13px">275 cabinets répertoriés — Base FNER 3 AEJ Agence Emploi Jeunes</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-secondary btn-sm">📥 Importer Excel</button>
+    <button class="btn btn-primary btn-sm">➕ Ajouter cabinet</button>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Total cabinets</div><div class="kpi-value">275</div><div class="kpi-icon">🏛️</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--brand)"><div class="kpi-label">Confirmés</div><div class="kpi-value" style="color:var(--brand)">${confirmes.length}</div><div class="kpi-icon">✅</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--gold)"><div class="kpi-label">Invités</div><div class="kpi-value" style="color:#9A6700">${CABINETS_DATA.filter(c=>c.statut==='INVITÉ').length}</div><div class="kpi-icon">📧</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--accent)"><div class="kpi-label">Partenaires int.</div><div class="kpi-value" style="color:var(--accent)">${CABINETS_DATA.filter(c=>c.statut==='PARTENAIRE').length}</div><div class="kpi-icon">🌍</div></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:16px">
+  <input id="q-cabinets" placeholder="Rechercher cabinet..." style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px" oninput="filterCabinets()">
+  <select id="f-statut-cab" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px" onchange="filterCabinets()">
+    <option value="">Tous statuts</option><option>CONFIRME</option><option>INVITÉ</option><option>PARTENAIRE</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="tbl-wrap">
+    <table id="tbl-cabinets">
+      <thead><tr><th>N°</th><th>Cabinet</th><th>Spécialité</th><th>Contact</th><th>Téléphone</th><th>Statut</th><th>Type</th><th>Actions</th></tr></thead>
+      <tbody id="tbody-cabinets">
+        ${CABINETS_DATA.map(c=>`<tr>
+          <td style="color:var(--text3)">${c.num}</td>
+          <td><strong>${c.nom}</strong></td>
+          <td style="font-size:12px;color:var(--text2)">${c.specialite}</td>
+          <td style="font-size:12px">${c.contact||'—'}</td>
+          <td style="font-size:12px">${c.tel?`<a href="tel:${c.tel}" style="color:var(--brand)">${c.tel}</a>`:'—'}</td>
+          <td>${c.statut==='CONFIRME'?'<span class="badge b-green">CONFIRMÉ</span>':c.statut==='PARTENAIRE'?'<span class="badge b-purple">PARTENAIRE</span>':'<span class="badge b-gold">INVITÉ</span>'}</td>
+          <td><span style="font-size:11px;color:var(--text3)">${c.type}</span></td>
+          <td><button class="btn btn-sm btn-secondary">📋 Fiche</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">... et 267 autres cabinets — Importez votre fichier Excel pour voir tous vos partenaires</div>
+  </div>
+</div>`;
+}
+function filterCabinets(){
+  const q=(document.getElementById('q-cabinets')?.value||'').toLowerCase();
+  const statut=document.getElementById('f-statut-cab')?.value||'';
+  const tbody=document.getElementById('tbody-cabinets');
+  if(!tbody) return;
+  const rows=[...tbody.querySelectorAll('tr')];
+  rows.forEach(r=>{
+    const txt=r.textContent.toLowerCase();
+    r.style.display=(!q||txt.includes(q))&&(!statut||txt.includes(statut.toLowerCase()))?'':'none';
+  });
+}
+
+// ── 🦙 OLLAMA CONFIG ─────────────────────────────────────────
+function renderOllama(){
+  const el=document.getElementById('content');
+  el.innerHTML=`
+<div style="margin-bottom:20px">
+  <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🦙 Configuration IA Locale (Ollama)</h2>
+  <p style="color:var(--text3);font-size:13px">Utiliser l'IA 100% locale — Gratuit, sans internet, sans API</p>
+</div>
+
+<div id="ollama-status-banner" class="card" style="margin-bottom:20px;border-left:4px solid var(--gold)">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="font-size:32px">🦙</div>
+    <div style="flex:1">
+      <div style="font-weight:600;font-size:15px;margin-bottom:4px">Statut Ollama</div>
+      <div id="ollama-status-text" style="font-size:13px;color:var(--text3)">Vérification en cours...</div>
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="checkOllamaStatus()">🔄 Vérifier</button>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-header"><div class="card-title">📥 Installer Ollama</div></div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Ollama permet de faire fonctionner des IA comme LLaMA, Mistral, Qwen directement sur votre PC Windows, sans internet et gratuitement.</div>
+    
+    <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:12px">
+      <div style="font-weight:600;font-size:13px;margin-bottom:8px">🪟 Windows — Étapes d'installation:</div>
+      <ol style="font-size:12px;color:var(--text2);padding-left:16px;line-height:2">
+        <li>Aller sur <strong>ollama.com</strong> → Cliquer "Download for Windows"</li>
+        <li>Lancer <strong>OllamaSetup.exe</strong> (admin recommandé)</li>
+        <li>Ollama démarre dans la barre des tâches</li>
+        <li>Ouvrir CMD → taper <code style="background:var(--border);padding:1px 5px;border-radius:3px">ollama pull llama3.2</code></li>
+        <li>TYEBARA détectera Ollama automatiquement</li>
+      </ol>
+    </div>
+    
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="window.open('https://ollama.com','_blank')">🌐 ollama.com — Télécharger</button>
+      <button class="btn btn-secondary btn-sm" onclick="checkOllamaStatus()">🔄 Tester connexion</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-header"><div class="card-title">🗂️ Modèles IA recommandés</div></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Copiez la commande dans votre terminal après avoir installé Ollama:</div>
+    ${[
+      {id:"llama3.2",nom:"LLaMA 3.2",taille:"2 GB",usage:"Usage général TYEBARA",ram:"4 GB",recommande:true},
+      {id:"qwen2.5:7b",nom:"Qwen 2.5 7B",taille:"4.7 GB",usage:"Excellent français & langues africaines",ram:"8 GB",recommande:false},
+      {id:"mistral:7b",nom:"Mistral 7B",taille:"4.1 GB",usage:"Matching avancé, amélioration CV",ram:"8 GB",recommande:false},
+      {id:"phi3:mini",nom:"Phi-3 Mini",taille:"2.3 GB",usage:"PC avec peu de RAM",ram:"4 GB",recommande:false},
+      {id:"deepseek-r1:7b",nom:"DeepSeek R1",taille:"4.7 GB",usage:"Analyse RH approfondie",ram:"8 GB",recommande:false},
+    ].map(m=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;margin-bottom:4px;background:var(--bg);border-radius:6px${m.recommande?';border-left:3px solid var(--brand)':''}">
+        <div>
+          <div style="font-size:13px;font-weight:600">${m.nom} ${m.recommande?'<span class="badge b-green">Recommandé</span>':''}</div>
+          <div style="font-size:11px;color:var(--text3)">${m.taille} — RAM: ${m.ram} — ${m.usage}</div>
+        </div>
+        <button class="btn btn-sm btn-secondary" onclick="copyCmd('ollama pull ${m.id}')">📋 Copier cmd</button>
+      </div>`).join('')}
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-header"><div class="card-title">⚙️ Configuration TYEBARA — Choisir moteur IA</div></div>
+  <div class="grid-3">
+    <div style="padding:16px;border:2px solid var(--brand);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('claude')">
+      <div style="font-size:28px;margin-bottom:8px">🤖</div>
+      <div style="font-weight:600;font-size:14px">Claude (Anthropic)</div>
+      <div style="font-size:11px;color:var(--text3)">Meilleure qualité — Clé API requise</div>
+      <div class="badge b-green" style="margin-top:8px">Recommandé</div>
+    </div>
+    <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('ollama')">
+      <div style="font-size:28px;margin-bottom:8px">🦙</div>
+      <div style="font-weight:600;font-size:14px">Ollama (Local)</div>
+      <div style="font-size:11px;color:var(--text3)">100% local — Gratuit — Pas d'internet</div>
+      <div class="badge b-gold" style="margin-top:8px">100% Local</div>
+    </div>
+    <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('deepseek')">
+      <div style="font-size:28px;margin-bottom:8px">🌊</div>
+      <div style="font-weight:600;font-size:14px">DeepSeek</div>
+      <div style="font-size:11px;color:var(--text3)">Économique — API requise</div>
+      <div class="badge b-blue" style="margin-top:8px">Économique</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text2)">
+    💡 <strong>Conseil AEJ:</strong> Si vous avez un budget — utilisez Claude pour la meilleure qualité de matching. Sans budget — installez Ollama + LLaMA 3.2 (2GB) pour fonctionner entièrement gratuitement sur votre PC.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">🔧 Test de connexion IA</div></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <input id="test-prompt" placeholder="Tapez un message test..." style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px">
+    <button class="btn btn-primary" onclick="testIA()">🧪 Tester</button>
+  </div>
+  <div id="test-result" style="color:var(--text3);font-size:13px;padding:12px;background:var(--bg);border-radius:8px;min-height:50px"></div>
+</div>`;
+
+  checkOllamaStatus();
+}
+
+async function checkOllamaStatus(){
+  const el=document.getElementById('ollama-status-text');
+  const banner=document.getElementById('ollama-status-banner');
+  if(!el) return;
+  el.textContent='Vérification connexion Ollama...';
+  try{
+    const r=await fetch('/api/ollama/status');
+    if(r.ok){
+      const d=await r.json();
+      el.innerHTML=d.message;
+      if(banner) banner.style.borderColor=d.status==='running'?'var(--brand)':'var(--warn)';
+    }
+  }catch(e){
+    el.innerHTML='❌ Backend non connecté — Lancez TYEBARA avec LANCER_TYEBARA.bat';
+  }
+}
+
+async function testIA(){
+  const prompt=document.getElementById('test-prompt')?.value;
+  if(!prompt){toast('Entrez un message test','warn');return;}
+  const el=document.getElementById('test-result');
+  el.innerHTML='🤖 Test en cours...';
+  try{
+    const r=await fetch('/api/agent/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,mode:'general',history:[]})});
+    if(r.ok){const d=await r.json();el.innerHTML=`<strong>Réponse IA:</strong><br>${d.reply||d.message||JSON.stringify(d)}`;}
+    else el.innerHTML='❌ Erreur IA — Vérifiez la clé API dans Paramètres';
+  }catch(e){el.innerHTML='❌ Backend non connecté — Lancez LANCER_TYEBARA.bat';}
+}
+
+function setProvider(p){toast(`Fournisseur IA: ${p} — Configurez la clé dans Paramètres`,'info');}
+function copyCmd(cmd){
+  navigator.clipboard?.writeText(cmd).then(()=>toast('Commande copiée: '+cmd,'success')).catch(()=>toast(cmd,'info'));
+}
+
+window.onload=function(){
+  renderDashboard();
+  checkDriveStatus();
+  renderTemplateCards();
+};
+</script>
+</body>
+</html>
