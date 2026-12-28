@@ -3,1224 +3,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TYEBARA — Intelligence Talent Africaine v4</title>
+<title>TYEBARA — Intelligence Talent Afrique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --brand: #00875A;
-  --brand-light: #E6F5F0;
-  --brand-dark: #005C3D;
-  --gold: #F0B429;
-  --gold-light: #FEF9EC;
-  --accent: #6366F1;
-  --accent-light: #EEF2FF;
-  --danger: #E53E3E;
-  --danger-light: #FFF5F5;
-  --success: #38A169;
-  --warning: #D69E2E;
-  --info: #3182CE;
-  --bg: #F7F8FC;
-  --surface: #FFFFFF;
-  --surface2: #F0F2F7;
-  --border: #E2E8F0;
-  --text: #1A202C;
-  --text-muted: #718096;
-  --text-light: #A0AEC0;
-  --sidebar-w: 240px;
-  --header-h: 60px;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
-  --transition: 0.18s ease;
-}
-[data-theme="dark"] {
-  --bg: #0F1117;
-  --surface: #1A1D27;
-  --surface2: #242736;
-  --border: #2D3147;
-  --text: #F0F2F9;
-  --text-muted: #8891B0;
-  --text-light: #5A6180;
-  --brand-light: #0D2419;
-  --gold-light: #1A1500;
-  --accent-light: #12133A;
-  --danger-light: #1A0808;
-  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'Inter',system-ui,sans-serif;font-size:14px;color:var(--text);background:var(--bg);overflow:hidden}
-h1,h2,h3,h4,.num{font-family:'Space Grotesk',sans-serif}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit}
-input,textarea,select{font-family:inherit;font-size:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;width:100%;outline:none;transition:border-color var(--transition)}
-input:focus,textarea:focus,select:focus{border-color:var(--brand)}
-select option{background:var(--surface)}
-.app{display:flex;height:100vh;overflow:hidden}
-
-/* SIDEBAR */
-.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:transform var(--transition);z-index:100}
-.sidebar-brand{padding:16px 20px 12px;border-bottom:1px solid var(--border)}
-.brand-logo{display:flex;align-items:center;gap:10px}
-.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif}
-.brand-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.1}
-.brand-sub{font-size:10px;color:var(--text-muted);font-weight:400}
-.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0}
-.nav-section{padding:12px 16px 4px;font-size:10px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;margin:1px 8px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text-muted);transition:all var(--transition);font-weight:500;font-size:13px}
-.nav-item:hover{background:var(--surface2);color:var(--text)}
+:root{--brand:#00875A;--brand-dark:#005C3D;--brand-light:#E6F5EF;--gold:#F0B429;--gold-light:#FEF9EC;--accent:#6366F1;--accent-light:#EEF2FF;--danger:#E53E3E;--danger-light:#FFF5F5;--warning:#D97706;--info:#3B82F6;--info-light:#EFF6FF;--bg:#F8FAFC;--bg2:#FFFFFF;--bg3:#F1F5F9;--border:#E2E8F0;--border2:#CBD5E1;--text:#0F172A;--text2:#475569;--text3:#94A3B8;--sidebar-w:240px;--radius:10px;--radius-lg:16px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.10);--shadow-lg:0 8px 32px rgba(0,0,0,.12)}
+[data-theme="dark"]{--bg:#0F172A;--bg2:#1E293B;--bg3:#334155;--border:#334155;--border2:#475569;--text:#F1F5F9;--text2:#CBD5E1;--text3:#64748B;--brand-light:#003D2A;--gold-light:#2D2000;--accent-light:#1E1B4B;--danger-light:#2D0A0A;--info-light:#0C1B33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.num{font-family:'Space Grotesk',sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:200;transition:transform .3s}
+.sidebar-logo{padding:20px 16px 16px;border-bottom:1px solid var(--border)}
+.logo-name{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--brand)}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 8px}
+.nav-section{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;padding:16px 8px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:500;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
 .nav-item.active{background:var(--brand-light);color:var(--brand);font-weight:600}
-.nav-item .icon{width:18px;height:18px;flex-shrink:0;opacity:0.7}
-.nav-item.active .icon{opacity:1}
-.nav-badge{margin-left:auto;background:var(--brand);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;min-width:18px;text-align:center}
-.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex-shrink:0}
-.user-info{flex:1;min-width:0}
-.user-name{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-role{font-size:10px;color:var(--text-muted)}
-
-/* MAIN */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.topbar{height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
-.topbar-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;flex:1}
-.topbar-actions{display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;transition:all var(--transition);cursor:pointer}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:hover{background:var(--brand-dark)}
-.btn-secondary{background:var(--surface2);color:var(--text)}
-.btn-secondary:hover{background:var(--border)}
-.btn-ghost{color:var(--text-muted)}
-.btn-ghost:hover{background:var(--surface2);color:var(--text)}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-sm{padding:5px 10px;font-size:12px}
-.btn-icon{padding:7px;border-radius:var(--radius-sm)}
-.content{flex:1;overflow-y:auto;padding:24px}
-.view{display:none}
-.view.active{display:block}
-
-/* CARDS & GRIDS */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.card-title{font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif}
-
-/* KPI CARDS */
-.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform var(--transition);box-shadow:var(--shadow)}
-.kpi-card:hover{transform:translateY(-2px)}
-.kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.kpi-value{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;line-height:1}
-.kpi-label{font-size:12px;color:var(--text-muted);font-weight:500}
-.kpi-trend{font-size:11px;font-weight:600;display:flex;align-items:center;gap:3px}
-.trend-up{color:var(--success)}
-.trend-down{color:var(--danger)}
-
-/* BADGES */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
-.badge-green{background:var(--brand-light);color:var(--brand)}
-.badge-gold{background:var(--gold-light);color:#92700A}
-.badge-purple{background:var(--accent-light);color:var(--accent)}
-.badge-red{background:var(--danger-light);color:var(--danger)}
-.badge-blue{background:#EBF8FF;color:#2B6CB0}
-.badge-orange{background:#FFF3E0;color:#E65100}
-.badge-gray{background:var(--surface2);color:var(--text-muted)}
-
-/* SCORE RING */
-.score-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.score-ring-label{font-size:11px;color:var(--text-muted);text-align:center}
-svg.ring{transform:rotate(-90deg)}
-.ring-track{fill:none;stroke:var(--border)}
-.ring-fill{fill:none;stroke-linecap:round;transition:stroke-dashoffset 0.6s ease}
-
-/* TABLE */
-.table-wrap{overflow-x:auto}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.8}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;background:var(--brand);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:1px 6px;min-width:18px;text-align:center}
+.sidebar-footer{padding:12px 8px;border-top:1px solid var(--border)}
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.topbar-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;flex:1}
+.content{padding:24px;flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-dark)}
+.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{background:var(--border)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}.btn-ghost:hover{background:var(--bg3)}
+.btn-gold{background:var(--gold);color:#1a1a1a}.btn-sm{padding:5px 12px;font-size:12.5px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.stat-value{font-size:28px;font-weight:700;color:var(--text);font-family:'Space Grotesk',sans-serif;line-height:1}
+.stat-change{font-size:12px;font-weight:600}.stat-change.up{color:var(--brand)}.stat-change.down{color:var(--danger)}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.badge-green{background:var(--brand-light);color:var(--brand)}.badge-gold{background:var(--gold-light);color:#92400E}.badge-blue{background:var(--info-light);color:var(--info)}.badge-red{background:var(--danger-light);color:var(--danger)}.badge-purple{background:var(--accent-light);color:var(--accent)}.badge-gray{background:var(--bg3);color:var(--text2)}.badge-orange{background:#FFF7ED;color:#C2410C}
+.table-wrap{overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse}
-th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--surface2)}
-.td-name{font-weight:600}
-
-/* KANBAN */
-.kanban{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px}
-.kanban-col{min-width:220px;flex-shrink:0;background:var(--surface2);border-radius:var(--radius);overflow:hidden}
-.kanban-header{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-.kanban-col-title{font-weight:700;font-size:13px}
-.kanban-count{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
-.kanban-cards{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:200px}
-.kanban-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:box-shadow var(--transition)}
-.kanban-card:hover{box-shadow:var(--shadow-lg)}
-.kanban-card-name{font-weight:600;font-size:13px;margin-bottom:4px}
-.kanban-card-job{font-size:11px;color:var(--text-muted);margin-bottom:8px}
-.kanban-card-score{display:flex;align-items:center;justify-content:space-between}
-
-/* PIPELINE BAR */
-.pipeline-bar{display:flex;border-radius:8px;overflow:hidden;height:28px;gap:2px}
-.pipeline-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;cursor:pointer;transition:opacity var(--transition)}
-.pipeline-seg:hover{opacity:0.85}
-
-/* UPLOAD ZONE */
-.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:48px 24px;text-align:center;cursor:pointer;transition:all var(--transition)}
-.upload-zone:hover,.upload-zone.drag-over{border-color:var(--brand);background:var(--brand-light)}
-.upload-icon{font-size:48px;margin-bottom:12px}
-
-/* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.open{display:flex}
-.modal{background:var(--surface);border-radius:var(--radius);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+th{background:var(--bg3);padding:10px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+td{padding:11px 14px;border-top:1px solid var(--border);font-size:13.5px;vertical-align:middle}
+tr:hover td{background:var(--bg3)}
+.score-ring{position:relative;width:60px;height:60px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .ring-bg{fill:none;stroke:var(--border2);stroke-width:5}
+.score-ring .ring-fill{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.score-ring .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;min-height:400px}
+.kanban-col{min-width:220px;flex-shrink:0;background:var(--bg3);border-radius:var(--radius-lg);padding:12px}
+.kanban-col-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:600;font-size:13px}
+.kanban-count{background:var(--border2);border-radius:10px;padding:1px 7px;font-size:11px}
+.kanban-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px;cursor:pointer;transition:box-shadow .15s}
+.kanban-card:hover{box-shadow:var(--shadow-md)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12.5px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:13.5px;font-family:'Inter',sans-serif;transition:border-color .15s;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--brand)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border-radius:var(--radius-lg);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
 .modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700}
 .modal-body{padding:20px 24px}
-.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
-
-/* FORM */
-.form-row{margin-bottom:14px}
-.form-label{display:block;font-weight:600;font-size:12px;margin-bottom:5px;color:var(--text-muted)}
-.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-
-/* TOAST */
-.toast-container{position:fixed;bottom:20px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;min-width:280px;animation:slideIn 0.3s ease;font-size:13px;font-weight:500}
-.toast-success{border-left:4px solid var(--success)}
-.toast-error{border-left:4px solid var(--danger)}
-.toast-info{border-left:4px solid var(--info)}
+.modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.toast-container{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);font-size:13.5px;animation:slideIn .2s;min-width:260px}
+.toast.success{border-left:4px solid var(--brand)}.toast.error{border-left:4px solid var(--danger)}.toast.info{border-left:4px solid var(--info)}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-
-/* SEARCH BAR */
-.search-bar{position:relative}
-.search-bar input{padding-left:36px;background:var(--surface2);border-color:transparent;border-radius:20px}
-.search-bar input:focus{background:var(--surface);border-color:var(--brand)}
-.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:16px}
-
-/* PROGRESS */
-.progress-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
-.progress-fill{height:100%;border-radius:3px;transition:width 0.5s ease}
-
-/* CHIPS */
-.chip-row{display:flex;flex-wrap:wrap;gap:4px}
-.chip{padding:2px 8px;border-radius:12px;font-size:11px;background:var(--surface2);color:var(--text-muted);font-weight:500}
-
-/* SECTION HEADER */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.section-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
-.section-sub{color:var(--text-muted);font-size:13px;margin-top:2px}
-
-/* STAT ROW */
-.stat-row{display:flex;gap:16px;margin-bottom:8px}
-.stat-item{flex:1;text-align:center}
-.stat-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
-.stat-lbl{font-size:11px;color:var(--text-muted)}
-
-/* ORG CARD */
-.org-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;transition:box-shadow var(--transition);cursor:pointer}
-.org-card:hover{box-shadow:var(--shadow-lg)}
-.org-sigle{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:28px;color:var(--accent)}
-.org-nom{font-size:12px;color:var(--text-muted);line-height:1.4}
-
-/* SETTINGS */
-.settings-section{margin-bottom:28px}
-.settings-title{font-weight:700;font-size:14px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);font-family:'Space Grotesk',sans-serif}
-.settings-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
-.settings-row:last-child{border-bottom:none}
-.toggle{position:relative;width:40px;height:22px;flex-shrink:0}
-.toggle input{opacity:0;width:0;height:0;position:absolute}
-.toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:11px;cursor:pointer;transition:background var(--transition)}
-.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform var(--transition)}
-.toggle input:checked+.toggle-slider{background:var(--brand)}
-.toggle input:checked+.toggle-slider::before{transform:translateX(18px)}
-
-/* HAMBURGER */
-.hamburger{display:none;flex-direction:column;gap:4px;padding:8px;cursor:pointer}
-.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:all var(--transition)}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99}
-
-/* EMPTY STATE */
-.empty{text-align:center;padding:60px 20px;color:var(--text-muted)}
-.empty-icon{font-size:48px;margin-bottom:12px}
-.empty h3{font-weight:700;font-size:16px;color:var(--text);margin-bottom:6px}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  .grid-4{grid-template-columns:repeat(2,1fr)}
-  .grid-3{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:768px){
-  .sidebar{position:fixed;top:0;left:0;height:100%;transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .sidebar-overlay.open{display:block}
-  .hamburger{display:flex}
-  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
-  .content{padding:16px}
-  .topbar{padding:0 12px}
-}
+.prog-bar{background:var(--border);border-radius:10px;overflow:hidden;height:7px}
+.prog-fill{height:100%;border-radius:10px;transition:width .4s}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:500;color:var(--text2)}
+.view{display:none}.view.active{display:block}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;min-width:220px}
+.search-box input{background:none;border:none;outline:none;font-size:13.5px;color:var(--text);width:100%}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.person-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow)}
+.person-card:hover{box-shadow:var(--shadow-md);border-color:var(--brand-light);transform:translateY(-1px)}
+.person-card-name{font-weight:700;font-size:15px;line-height:1.2}
+.person-card-sub{font-size:12.5px;color:var(--text2);margin-top:2px}
+.pipeline-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pipeline-label{width:100px;font-size:12.5px;color:var(--text2);text-align:right;flex-shrink:0}
+.pipeline-bar{flex:1;height:28px;border-radius:6px;background:var(--bg3);overflow:hidden}
+.pipeline-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:700;color:#fff;transition:width .6s}
+.pipeline-count{margin-left:10px;font-size:13px;font-weight:700;min-width:28px}
+.theme-toggle{width:40px;height:22px;background:var(--border2);border-radius:11px;position:relative;cursor:pointer;border:none;transition:background .2s;flex-shrink:0}
+.theme-toggle.dark{background:var(--brand)}
+.theme-toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+.theme-toggle.dark::after{transform:translateX(18px)}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;border:none;background:none}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px}
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.activity-time{font-size:11.5px;color:var(--text3);white-space:nowrap}
+.stars{display:flex;gap:2px;cursor:pointer}
+.star{font-size:18px;color:var(--border2);transition:color .1s}.star.filled{color:var(--gold)}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamburger{display:flex}.stats-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBox">
+    <div class="modal-header"><span class="modal-title" id="modalTitle"></span><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
 <div class="app">
-<!-- SIDEBAR -->
 <nav class="sidebar" id="sidebar">
-  <div class="sidebar-brand">
-    <div class="brand-logo">
-      <div class="brand-icon">T</div>
-      <div>
-        <div class="brand-name">TYEBARA</div>
-        <div class="brand-sub">Intelligence Talent Africaine</div>
-      </div>
-    </div>
+  <div class="sidebar-logo">
+    <div class="logo-name">🌿 TYEBARA</div>
+    <div class="logo-sub">Le travail de l'homme</div>
   </div>
   <div class="sidebar-nav">
     <div class="nav-section">Principal</div>
-    <div class="nav-item active" data-view="dashboard" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      Tableau de bord
-    </div>
-    <div class="nav-section">Base de données</div>
-    <div class="nav-item" data-view="entreprises" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 7h18M3 14h18M6 3v4M12 3v4M18 3v4"/></svg>
-      Entreprises
-      <span class="nav-badge">6</span>
-    </div>
-    <div class="nav-item" data-view="demandeurs" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-      Demandeurs d'emploi
-      <span class="nav-badge">6</span>
-    </div>
+    <button class="nav-item active" onclick="showView('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tableau de bord</button>
+    <div class="nav-section">Personnes</div>
+    <button class="nav-item" onclick="showView('entreprises',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Entreprises<span class="nav-badge" id="badge-e">6</span></button>
+    <button class="nav-item" onclick="showView('demandeurs',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Demandeurs<span class="nav-badge" id="badge-d">6</span></button>
     <div class="nav-section">Recrutement</div>
-    <div class="nav-item" data-view="cvs" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      CVs & Parsing IA
-    </div>
-    <div class="nav-item" data-view="offres" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg>
-      Offres d'emploi
-    </div>
-    <div class="nav-item" data-view="matching" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
-      Matching IA
-      <span class="nav-badge">4</span>
-    </div>
-    <div class="nav-item" data-view="pipeline" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12H2M22 6H2M22 18H2"/></svg>
-      Pipeline ATS
-    </div>
+    <button class="nav-item" onclick="showView('cvs',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>CVs & Parsing IA</button>
+    <button class="nav-item" onclick="showView('offres',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Offres d'emploi</button>
+    <button class="nav-item" onclick="showView('matching',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Matching IA</button>
+    <button class="nav-item" onclick="showView('pipeline',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="18" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>Pipeline ATS</button>
     <div class="nav-section">International</div>
-    <div class="nav-item" data-view="organisations" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-      Organisations Int.
-    </div>
-    <div class="nav-item" data-view="programmes" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      Programmes
-      <span class="nav-badge">5</span>
-    </div>
-    <div class="nav-section">Profil & Analyse</div>
-    <div class="nav-item" data-view="passport" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 20c0-3 2-5 5-5s5 2 5 5"/></svg>
-      Career Passport
-    </div>
-    <div class="nav-item" data-view="rapports" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      Rapports
-    </div>
-    <div class="nav-item" data-view="parametres" onclick="nav(this)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41"/></svg>
-      Paramètres
-    </div>
+    <button class="nav-item" onclick="showView('organisations',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Organisations Int.</button>
+    <button class="nav-item" onclick="showView('programmes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Programmes</button>
+    <div class="nav-section">Analytique</div>
+    <button class="nav-item" onclick="showView('rapports',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Rapports</button>
+    <div class="nav-section">Système</div>
+    <button class="nav-item" onclick="showView('parametres',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Paramètres IA</button>
   </div>
   <div class="sidebar-footer">
-    <div class="user-avatar">AB</div>
-    <div class="user-info">
-      <div class="user-name">Agence Emploi Jeunes</div>
-      <div class="user-role">Administrateur</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="avatar" style="background:var(--brand-light);color:var(--brand);font-size:12px;width:30px;height:30px">AEJ</div>
+        <div><div style="font-size:12.5px;font-weight:600">Agence Emploi Jeunes</div><div style="font-size:11px;color:var(--text3)">Abidjan, CI</div></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"></button>
     </div>
-    <button class="btn btn-icon btn-ghost" onclick="toggleTheme()" title="Thème">🌙</button>
   </div>
 </nav>
-<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
-
-<!-- MAIN -->
 <div class="main">
   <div class="topbar">
-    <button class="hamburger" id="hamburger" onclick="openSidebar()">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="topbar-title" id="topbar-title">Tableau de bord</div>
-    <div class="topbar-actions">
-      <div class="search-bar" style="width:220px">
-        <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Rechercher…" id="global-search">
-      </div>
-      <button class="btn btn-primary btn-sm" onclick="openModal('modal-add')">+ Nouveau</button>
+    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="topbar-title" id="topbarTitle">Tableau de bord</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Rechercher..."></div>
+      <button class="btn btn-primary btn-sm" onclick="quickAdd()">+ Nouveau</button>
     </div>
   </div>
-
   <div class="content">
 
-    <!-- DASHBOARD -->
-    <div class="view active" id="view-dashboard">
-      <div class="section-header">
-        <div>
-          <div class="section-title">Tableau de bord</div>
-          <div class="section-sub">Vue d'ensemble — Décembre 2026</div>
-        </div>
-        <select style="width:auto;padding:6px 10px">
-          <option>Ce mois</option><option>Ce trimestre</option><option>Cette année</option>
-        </select>
-      </div>
-      <div class="grid-4" style="margin-bottom:24px">
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#E6F5F0">📄</div>
-          <div class="kpi-value num" style="color:var(--brand)">247</div>
-          <div class="kpi-label">CVs uploadés</div>
-          <div class="kpi-trend trend-up">↑ +18% ce mois</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#EEF2FF">👥</div>
-          <div class="kpi-value num" style="color:var(--accent)">183</div>
-          <div class="kpi-label">Demandeurs actifs</div>
-          <div class="kpi-trend trend-up">↑ +24 nouveaux</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#FEF9EC">🏢</div>
-          <div class="kpi-value num" style="color:var(--gold)">42</div>
-          <div class="kpi-label">Entreprises partenaires</div>
-          <div class="kpi-trend trend-up">↑ +3 ce mois</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#FFF5F5">🤖</div>
-          <div class="kpi-value num" style="color:var(--danger)">1 284</div>
-          <div class="kpi-label">Analyses IA réalisées</div>
-          <div class="kpi-trend trend-up">↑ Claude actif</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#E6F5F0">✅</div>
-          <div class="kpi-value num" style="color:var(--success)">94</div>
-          <div class="kpi-label">Matchings réussis ≥80%</div>
-          <div class="kpi-trend trend-up">↑ Taux 73%</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#EEF2FF">🎙️</div>
-          <div class="kpi-value num" style="color:var(--accent)">31</div>
-          <div class="kpi-label">En entretien</div>
-          <div class="kpi-trend" style="color:var(--text-muted)">→ Stable</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#FEF9EC">🌍</div>
-          <div class="kpi-value num" style="color:var(--gold)">58</div>
-          <div class="kpi-label">En programmes</div>
-          <div class="kpi-trend trend-up">↑ Migrants + réfugiés</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background:#E6F5F0">🏆</div>
-          <div class="kpi-value num" style="color:var(--brand)">67%</div>
-          <div class="kpi-label">Taux de placement</div>
-          <div class="kpi-trend trend-up">↑ +5pts vs N-1</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Pipeline Recrutement</div>
-            <span class="badge badge-green">Actif</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span>Nouveau</span><span class="num" style="font-weight:700">47</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:47%;background:#A0AEC0"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span>Examen</span><span class="num" style="font-weight:700">38</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:38%;background:var(--accent)"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span>Entretien</span><span class="num" style="font-weight:700">31</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:31%;background:var(--gold)"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span>Offre</span><span class="num" style="font-weight:700">19</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:19%;background:var(--info)"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span>Recruté</span><span class="num" style="font-weight:700">67</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:67%;background:var(--brand)"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Activité récente</div>
-            <button class="btn btn-ghost btn-sm">Tout voir</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:32px;height:32px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🤖</div>
-              <div><div style="font-weight:600;font-size:12px">Amadou Koné → Orange CI</div><div style="font-size:11px;color:var(--text-muted)">Score IA: 91% — il y a 3 min</div></div>
-            </div>
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">📋</div>
-              <div><div style="font-weight:600;font-size:12px">Nouveau CV: Fatou Diallo</div><div style="font-size:11px;color:var(--text-muted)">Data Analyst — il y a 12 min</div></div>
-            </div>
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:32px;height:32px;border-radius:50%;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🌍</div>
-              <div><div style="font-weight:600;font-size:12px">Ibrahim Kouyaté — Programme OIM</div><div style="font-size:11px;color:var(--text-muted)">Candidature REINTEG — il y a 1h</div></div>
-            </div>
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:32px;height:32px;border-radius:50%;background:var(--danger-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🏢</div>
-              <div><div style="font-weight:600;font-size:12px">Nouvelle entreprise: MTN CI</div><div style="font-size:11px;color:var(--text-muted)">7 postes ouverts — il y a 2h</div></div>
-            </div>
-            <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:32px;height:32px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✅</div>
-              <div><div style="font-weight:600;font-size:12px">Mariam Bah — Entretien confirmé</div><div style="font-size:11px;color:var(--text-muted)">Poste Infirmière — il y a 3h</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- DASHBOARD -->
+<div class="view active" id="view-dashboard">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon" style="background:#E6F5EF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="stat-label">CVs analysés</div><div class="stat-value">247</div><div class="stat-change up">↑ +12 cette semaine</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#EEF2FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-label">Demandeurs actifs</div><div class="stat-value">138</div><div class="stat-change up">↑ +8 ce mois</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#FEF9EC"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="stat-label">Entreprises partenaires</div><div class="stat-value">42</div><div class="stat-change up">↑ +3</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#F0FDF4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-label">Recrutements réussis</div><div class="stat-value">89</div><div class="stat-change up">↑ Taux 72%</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#EFF6FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="stat-label">Entretiens planifiés</div><div class="stat-value">24</div><div class="stat-change" style="color:var(--info)">→ 6 cette semaine</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#FFF7ED"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="stat-label">En programmes OI</div><div class="stat-value">31</div><div class="stat-change up">↑ OIM+UNHCR</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--brand-light)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-label">Taux de placement</div><div class="stat-value">68%</div><div class="stat-change up">↑ +4%</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--accent-light)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="stat-label">Analyses IA lancées</div><div class="stat-value">1 834</div><div class="stat-change up">↑ Claude API</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start">
+    <div class="card">
+      <div class="section-header"><div class="section-title">Pipeline de recrutement</div><button class="btn btn-ghost btn-sm" onclick="showView('pipeline',document.querySelectorAll('.nav-item')[7])">Kanban →</button></div>
+      <div id="dashPipeline"></div>
     </div>
-
-    <!-- ENTREPRISES -->
-    <div class="view" id="view-entreprises">
-      <div class="section-header">
-        <div>
-          <div class="section-title">Entreprises partenaires</div>
-          <div class="section-sub">Base CRM — 6 entreprises</div>
-        </div>
-        <button class="btn btn-primary" onclick="openModal('modal-entreprise')">+ Ajouter entreprise</button>
-      </div>
-      <div class="grid-3" id="entreprises-grid"></div>
+    <div class="card">
+      <div class="section-header"><div class="section-title">Activité récente</div></div>
+      <div id="activityFeed"></div>
     </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <div class="section-header"><div class="section-title">Meilleurs matchings récents</div><button class="btn btn-ghost btn-sm" onclick="showView('matching',document.querySelectorAll('.nav-item')[6])">Tous →</button></div>
+    <div class="table-wrap"><table id="dashMatchTable"></table></div>
+  </div>
+</div>
 
-    <!-- DEMANDEURS -->
-    <div class="view" id="view-demandeurs">
-      <div class="section-header">
-        <div>
-          <div class="section-title">Demandeurs d'emploi</div>
-          <div class="section-sub">6 profils — dont migrants et personnes vulnérables</div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <select style="width:auto;padding:6px 10px" id="filtre-statut" onchange="renderDemandeurs()">
-            <option value="">Tous statuts</option>
-            <option value="standard">Standard</option>
-            <option value="migrant">Migrant</option>
-            <option value="refugie">Réfugié</option>
-            <option value="vulnerable">Vulnérable</option>
-            <option value="etudiant">Étudiant</option>
-          </select>
-          <button class="btn btn-primary" onclick="openModal('modal-demandeur')">+ Ajouter</button>
-        </div>
-      </div>
-      <div class="grid-3" id="demandeurs-grid"></div>
+<!-- ENTREPRISES -->
+<div class="view" id="view-entreprises">
+  <div class="section-header">
+    <div><div class="section-title">Base Entreprises</div><div style="font-size:12.5px;color:var(--text3);margin-top:3px">CRM employeurs — PME, multinationales, ONG, services publics</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select class="form-select" style="width:160px" onchange="filterEnt(this.value)"><option value="">Tous types</option><option value="multinationale">Multinationale</option><option value="privee">Privée</option><option value="publique">Publique</option><option value="oi">Organisation Int.</option><option value="ong">ONG</option></select>
+      <button class="btn btn-primary" onclick="openAddEnt()">+ Ajouter</button>
     </div>
+  </div>
+  <div class="cards-grid" id="entGrid"></div>
+</div>
 
-    <!-- CVS -->
-    <div class="view" id="view-cvs">
-      <div class="section-header">
-        <div class="section-title">CVs & Parsing IA</div>
-        <div class="section-sub">Chargez des CVs dans tous les formats — analyse automatique par Claude</div>
-      </div>
-      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="ev.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')">
-        <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.png,.jpg,.jpeg" style="display:none" onchange="handleFiles(this.files)">
-        <div class="upload-icon">📂</div>
-        <div style="font-weight:700;font-size:16px;margin-bottom:6px">Glissez-déposez vos CVs ici</div>
-        <div style="color:var(--text-muted);font-size:13px">PDF, DOCX, ODT, RTF, TXT, Images — max 50 MB chacun</div>
-        <button class="btn btn-primary" style="margin-top:16px">Choisir des fichiers</button>
-      </div>
-      <div id="cv-list" style="margin-top:20px">
-        <div class="card">
-          <div class="card-header"><div class="card-title">CVs récents</div></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Nom du fichier</th><th>Candidat</th><th>Format</th><th>Statut IA</th><th>Score</th><th>Actions</th></tr></thead>
-              <tbody id="cv-table-body">
-                <tr><td class="td-name">Amadou_Kone_CV.pdf</td><td>Amadou Koné</td><td><span class="badge badge-red">PDF</span></td><td><span class="badge badge-green">✓ Analysé</span></td><td class="num" style="font-weight:700;color:var(--brand)">88%</td><td><button class="btn btn-sm btn-secondary">Voir</button></td></tr>
-                <tr><td class="td-name">Fatou_Diallo_CV.docx</td><td>Fatou Diallo</td><td><span class="badge badge-blue">DOCX</span></td><td><span class="badge badge-green">✓ Analysé</span></td><td class="num" style="font-weight:700;color:var(--brand)">82%</td><td><button class="btn btn-sm btn-secondary">Voir</button></td></tr>
-                <tr><td class="td-name">Ibrahim_Kouyate.pdf</td><td>Ibrahim Kouyaté</td><td><span class="badge badge-red">PDF</span></td><td><span class="badge badge-gold">⏳ En cours</span></td><td class="num" style="color:var(--text-muted)">—</td><td><button class="btn btn-sm btn-secondary">Voir</button></td></tr>
-                <tr><td class="td-name">Mariam_Bah_CV.pdf</td><td>Mariam Bah</td><td><span class="badge badge-red">PDF</span></td><td><span class="badge badge-green">✓ Analysé</span></td><td class="num" style="font-weight:700;color:var(--brand)">71%</td><td><button class="btn btn-sm btn-secondary">Voir</button></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+<!-- DEMANDEURS -->
+<div class="view" id="view-demandeurs">
+  <div class="section-header">
+    <div><div class="section-title">Demandeurs d'emploi</div><div style="font-size:12.5px;color:var(--text3);margin-top:3px">Profils enrichis — standard, migrant, réfugié, vulnérable</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select class="form-select" style="width:170px" onchange="filterDem(this.value)"><option value="">Toutes situations</option><option value="standard">Standard</option><option value="migrant">Migrant</option><option value="refugie">Réfugié</option><option value="vulnerable">Vulnérable</option><option value="etudiant">Étudiant</option></select>
+      <button class="btn btn-primary" onclick="openAddDem()">+ Nouveau profil</button>
     </div>
+  </div>
+  <div class="cards-grid" id="demGrid"></div>
+</div>
 
-    <!-- OFFRES -->
-    <div class="view" id="view-offres">
-      <div class="section-header">
-        <div class="section-title">Offres d'emploi</div>
-        <div class="section-sub">Fiches de poste liées aux entreprises</div>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-title">Liste des offres</div><button class="btn btn-primary btn-sm" onclick="openModal('modal-offre')">+ Nouvelle offre</button></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Poste</th><th>Entreprise</th><th>Secteur</th><th>Localisation</th><th>Urgence</th><th>Statut</th><th>Actions</th></tr></thead>
-            <tbody>
-              <tr><td class="td-name">Dev Full Stack Senior</td><td>Orange CI</td><td>Télécom</td><td>Abidjan</td><td>🔴</td><td><span class="badge badge-green">Actif</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-              <tr><td class="td-name">Data Analyst</td><td>Société Générale CI</td><td>Finance</td><td>Abidjan</td><td>⚪</td><td><span class="badge badge-green">Actif</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-              <tr><td class="td-name">Responsable Marketing</td><td>MTN CI</td><td>Télécom</td><td>Abidjan</td><td>🟡</td><td><span class="badge badge-green">Actif</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-              <tr><td class="td-name">Commercial Senior</td><td>NSIA Banque</td><td>Finance</td><td>Abidjan</td><td>⚪</td><td><span class="badge badge-green">Actif</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-              <tr><td class="td-name">Chargé de projets</td><td>UNHCR CI</td><td>Humanitaire</td><td>Abidjan</td><td>🔴</td><td><span class="badge badge-green">Actif</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-              <tr><td class="td-name">Conseiller emploi</td><td>Agence Emploi Jeunes</td><td>Emploi/RH</td><td>Abidjan</td><td>⚪</td><td><span class="badge badge-gold">En pause</span></td><td><button class="btn btn-sm btn-primary" onclick="goToMatching()">Matcher</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+<!-- CVS -->
+<div class="view" id="view-cvs">
+  <div class="section-header"><div class="section-title">CVs & Parsing IA</div><button class="btn btn-primary" onclick="document.getElementById('cvUp').click()">↑ Uploader CVs</button><input type="file" id="cvUp" multiple accept=".pdf,.docx,.doc,.odt,.rtf,.txt" style="display:none" onchange="handleCV(this)"></div>
+  <div class="card" style="margin-bottom:16px;border:2px dashed var(--brand);background:var(--brand-light);cursor:pointer" onclick="document.getElementById('cvUp').click()">
+    <div style="text-align:center;padding:20px;color:var(--brand)"><div style="font-size:32px">📄</div><div style="font-weight:600;font-size:15px;margin-top:8px">Glissez vos CVs ici ou cliquez</div><div style="font-size:12.5px;margin-top:4px;opacity:.8">PDF, DOCX, ODT, RTF, TXT</div></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Fichier</th><th>Langues</th><th>Expérience</th><th>Parsé le</th><th>Actions</th></tr></thead><tbody id="cvsTbody"></tbody></table></div>
+</div>
+
+<!-- OFFRES -->
+<div class="view" id="view-offres">
+  <div class="section-header"><div class="section-title">Offres d'emploi</div><button class="btn btn-primary" onclick="openAddOff()">+ Créer une offre</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Poste</th><th>Entreprise</th><th>Contrat</th><th>Lieu</th><th>Compétences</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="offTbody"></tbody></table></div>
+</div>
+
+<!-- MATCHING -->
+<div class="view" id="view-matching">
+  <div class="section-header"><div class="section-title">Matching IA — Powered by Claude</div><button class="btn btn-primary" onclick="openMatchModal()">▶ Lancer analyse</button></div>
+  <div id="matchResults"></div>
+</div>
+
+<!-- PIPELINE -->
+<div class="view" id="view-pipeline">
+  <div class="section-header"><div class="section-title">Pipeline ATS — Kanban</div></div>
+  <div class="kanban" id="kanban"></div>
+</div>
+
+<!-- ORGANISATIONS -->
+<div class="view" id="view-organisations">
+  <div class="section-header"><div><div class="section-title">Organisations Internationales</div><div style="font-size:12.5px;color:var(--text3);margin-top:3px">UNHCR · OIM · BIT · UNICEF · PNUD et partenaires</div></div><button class="btn btn-primary" onclick="openAddOrg()">+ Ajouter</button></div>
+  <div class="cards-grid" id="orgGrid"></div>
+</div>
+
+<!-- PROGRAMMES -->
+<div class="view" id="view-programmes">
+  <div class="section-header"><div><div class="section-title">Programmes d'insertion</div><div style="font-size:12.5px;color:var(--text3);margin-top:3px">Opportunités pour migrants · réfugiés · jeunes · femmes · populations vulnérables</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select class="form-select" style="width:160px" onchange="filterProg(this.value)"><option value="">Toutes cibles</option><option value="migrant">Migrants</option><option value="réfugié">Réfugiés</option><option value="jeune">Jeunes</option><option value="femme">Femmes</option><option value="vulnérable">Vulnérables</option></select>
+      <button class="btn btn-primary" onclick="openAddProg()">+ Nouveau</button>
     </div>
+  </div>
+  <div class="cards-grid" id="progGrid"></div>
+</div>
 
-    <!-- MATCHING -->
-    <div class="view" id="view-matching">
-      <div class="section-header">
-        <div class="section-title">Matching IA</div>
-        <div class="section-sub">Analyse intelligente — 6 dimensions de compatibilité</div>
-      </div>
-      <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,var(--brand-light),var(--accent-light))">
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <div style="font-size:36px">🤖</div>
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:16px;font-family:'Space Grotesk',sans-serif">Claude AI — Moteur de matching actif</div>
-            <div style="color:var(--text-muted);font-size:12px">claude-sonnet-4-6 • Analyse multi-dimensionnelle • Auto-apprentissage activé</div>
-          </div>
-          <button class="btn btn-primary" onclick="lancerMatching()">▶ Lancer analyse globale</button>
-        </div>
-      </div>
-      <div id="matches-grid" class="grid-2"></div>
+<!-- RAPPORTS -->
+<div class="view" id="view-rapports">
+  <div class="section-header"><div class="section-title">Rapports & Analytique</div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Délai moyen placement</div><div class="stat-value">18j</div><div class="stat-change down">↓ -3j vs trimestre</div></div>
+    <div class="stat-card"><div class="stat-label">Taux matching ≥80%</div><div class="stat-value">43%</div><div class="stat-change up">↑ +6%</div></div>
+    <div class="stat-card"><div class="stat-label">Score moyen IA</div><div class="stat-value">74</div><div class="stat-change up">↑ Claude</div></div>
+    <div class="stat-card"><div class="stat-label">Satisfaction recruteurs</div><div class="stat-value">4.3★</div><div class="stat-change up">127 avis</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card"><div class="section-title" style="margin-bottom:16px">Recrutements par secteur</div><div id="sectChart"></div></div>
+    <div class="card"><div class="section-title" style="margin-bottom:16px">Feedbacks recruteurs</div><div id="fbStats"></div></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <div class="section-header"><div class="section-title">Tableau mensuel</div></div>
+    <div class="table-wrap"><table><thead><tr><th>Mois</th><th>CVs</th><th>Matchings</th><th>Score ≥80%</th><th>Entretiens</th><th>Recrutements</th><th>Taux</th></tr></thead><tbody id="rapTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- PARAMETRES -->
+<div class="view" id="view-parametres">
+  <div class="section-title" style="margin-bottom:20px">Paramètres IA & Configuration</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px">🤖 Moteur IA</div>
+      <div class="form-group"><label class="form-label">Provider LLM</label><select class="form-select" id="llmP" onchange="updLLM()"><option value="claude">Claude (Anthropic) — Recommandé</option><option value="ollama">Ollama (100% local, gratuit)</option><option value="groq">Groq</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option></select></div>
+      <div class="form-group" id="claudeKG"><label class="form-label">Clé API Anthropic</label><input type="password" class="form-input" placeholder="sk-ant-api03-..." id="anthKey"><div style="font-size:11.5px;color:var(--text3);margin-top:4px">console.anthropic.com</div></div>
+      <div class="form-group"><label class="form-label">Modèle</label><select class="form-select" id="llmM"><option value="claude-sonnet-4-6">claude-sonnet-4-6 (Recommandé)</option><option value="claude-opus-4-5">claude-opus-4-5</option><option value="claude-haiku-4-5">claude-haiku-4-5</option></select></div>
+      <button class="btn btn-primary" onclick="saveLLM()">Enregistrer & Tester</button>
+      <div id="llmSt" style="margin-top:10px;font-size:13px"></div>
     </div>
-
-    <!-- PIPELINE ATS -->
-    <div class="view" id="view-pipeline">
-      <div class="section-header">
-        <div class="section-title">Pipeline ATS</div>
-        <div class="section-sub">Suivi des candidatures par étape</div>
-      </div>
-      <div class="pipeline-bar" style="margin-bottom:20px">
-        <div class="pipeline-seg" style="background:#A0AEC0">Nouveau (47)</div>
-        <div class="pipeline-seg" style="background:var(--accent)">Examen (38)</div>
-        <div class="pipeline-seg" style="background:var(--gold)">Entretien (31)</div>
-        <div class="pipeline-seg" style="background:var(--info)">Offre (19)</div>
-        <div class="pipeline-seg" style="background:var(--brand)">Recruté (67)</div>
-        <div class="pipeline-seg" style="background:var(--danger)">Rejeté (22)</div>
-      </div>
-      <div class="kanban" id="kanban-board"></div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px">🏢 Instructions Agence</div>
+      <div class="form-group"><label class="form-label">Secteur d'activité</label><input type="text" class="form-input" placeholder="ex: BTP, Finance, Télécom CI..."></div>
+      <div class="form-group"><label class="form-label">Valeurs de l'agence</label><input type="text" class="form-input" placeholder="ex: Rigueur, ponctualité, loyauté..."></div>
+      <div class="form-group"><label class="form-label">Critères PRIORITAIRES</label><textarea class="form-textarea" placeholder="ex: Bilinguisme français-anglais exigé..." rows="2"></textarea></div>
+      <div class="form-group"><label class="form-label">Critères ÉLIMINATOIRES</label><textarea class="form-textarea" placeholder="ex: Moins de 2 ans d'expérience refusé..." rows="2"></textarea></div>
+      <button class="btn btn-gold" onclick="toast('Instructions sauvegardées!','success')">💾 Sauvegarder</button>
     </div>
-
-    <!-- ORGANISATIONS INTERNATIONALES -->
-    <div class="view" id="view-organisations">
-      <div class="section-header">
-        <div class="section-title">Organisations Internationales</div>
-        <div class="section-sub">UNHCR, OIM, BIT/ILO, UNICEF, PNUD — Partenaires humanitaires</div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px">🧠 Auto-apprentissage</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;text-align:center"><div style="font-size:24px;font-weight:700;color:var(--brand)">127</div><div style="font-size:11.5px;color:var(--text3)">Feedbacks</div></div>
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;text-align:center"><div style="font-size:24px;font-weight:700;color:var(--accent)">v3.2</div><div style="font-size:11.5px;color:var(--text3)">Modèle appris</div></div>
       </div>
-      <div class="grid-3" id="orgs-grid"></div>
+      <div class="prog-bar" style="margin-bottom:6px"><div class="prog-fill" style="width:67%;background:var(--brand)"></div></div>
+      <div style="font-size:11.5px;color:var(--text3);margin-bottom:14px">67/100 feedbacks pour recalibration</div>
+      <button class="btn btn-secondary" style="width:100%" onclick="toast('Réinitialisation en cours...','info')">Réinitialiser</button>
     </div>
-
-    <!-- PROGRAMMES -->
-    <div class="view" id="view-programmes">
-      <div class="section-header">
-        <div class="section-title">Programmes d'insertion</div>
-        <div class="section-sub">Opportunités pour migrants, réfugiés, jeunes et femmes</div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px">🔄 Version TYEBARA</div>
+      <div style="background:var(--brand-light);border-radius:10px;padding:14px;margin-bottom:14px">
+        <div style="font-weight:700;color:var(--brand)">Version actuelle: v4.0.0</div>
+        <div style="font-size:12.5px;color:var(--text2);margin-top:3px">Claude API · BDD Entreprises/OI · Design Expert</div>
       </div>
-      <div id="programmes-list" style="display:flex;flex-direction:column;gap:16px"></div>
-    </div>
-
-    <!-- CAREER PASSPORT -->
-    <div class="view" id="view-passport">
-      <div class="section-header">
-        <div class="section-title">Career Passport</div>
-        <div class="section-sub">Passeport numérique professionnel</div>
-      </div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <div class="card" style="flex:0 0 280px">
-          <div style="text-align:center;padding:20px 0">
-            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px">👤</div>
-            <div style="font-weight:700;font-size:18px">Amadou Koné</div>
-            <div style="color:var(--text-muted);font-size:12px">Dev Full Stack • Abidjan, CI</div>
-            <div style="margin-top:12px">
-              <div style="display:inline-flex;align-items:center;gap:6px;background:var(--brand-light);color:var(--brand);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600">
-                ✓ Passeport vérifié
-              </div>
-            </div>
-          </div>
-          <hr style="border:none;border-top:1px solid var(--border);margin:0 -20px">
-          <div style="padding:16px 0">
-            <div style="display:flex;justify-content:space-around;text-align:center">
-              <div><div class="num" style="font-size:22px;font-weight:800;color:var(--brand)">88</div><div style="font-size:10px;color:var(--text-muted)">Score Emp.</div></div>
-              <div><div class="num" style="font-size:22px;font-weight:800;color:var(--accent)">5</div><div style="font-size:10px;color:var(--text-muted)">Ans exp.</div></div>
-              <div><div class="num" style="font-size:22px;font-weight:800;color:var(--gold)">3</div><div style="font-size:10px;color:var(--text-muted)">Certifs</div></div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <div class="chip-row"><span class="chip" style="background:var(--brand-light);color:var(--brand)">React.js</span><span class="chip" style="background:var(--brand-light);color:var(--brand)">Node.js</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
-          </div>
-        </div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:16px">
-          <div class="card">
-            <div class="card-header"><div class="card-title">Scores 6 Dimensions</div></div>
-            <div class="grid-3">
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(92,'var(--brand)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Compétences Tech.</div></div>
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(88,'var(--accent)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Exp. Pertinente</div></div>
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(85,'var(--gold)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Formation</div></div>
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(90,'var(--info)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Culture Fit</div></div>
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(95,'var(--success)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Potentiel Évol.</div></div>
-              <div style="text-align:center"><div class="score-ring-wrap" style="margin:0 auto">${renderRingHTML(88,'var(--danger)')}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Communication</div></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header"><div class="card-title">Parcours professionnel</div></div>
-            <div style="display:flex;flex-direction:column;gap:14px">
-              <div style="display:flex;gap:12px"><div style="width:10px;height:10px;border-radius:50%;background:var(--brand);flex-shrink:0;margin-top:3px"></div><div><div style="font-weight:600;font-size:13px">Dev Full Stack — Orange CI (stage)</div><div style="font-size:11px;color:var(--text-muted)">2023 — 2024 • Abidjan</div></div></div>
-              <div style="display:flex;gap:12px"><div style="width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:3px"></div><div><div style="font-weight:600;font-size:13px">Dev Junior — Startup FinTech</div><div style="font-size:11px;color:var(--text-muted)">2021 — 2023 • Abidjan</div></div></div>
-              <div style="display:flex;gap:12px"><div style="width:10px;height:10px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:3px"></div><div><div style="font-weight:600;font-size:13px">Licence Informatique — INPHB</div><div style="font-size:11px;color:var(--text-muted)">2018 — 2021 • Yamoussoukro</div></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RAPPORTS -->
-    <div class="view" id="view-rapports">
-      <div class="section-header">
-        <div class="section-title">Rapports & Analytics</div>
-        <div class="section-sub">Tableau de bord analytique — KPIs recrutement</div>
-      </div>
-      <div class="grid-3" style="margin-bottom:20px">
-        <div class="card" style="text-align:center">
-          <div class="num" style="font-size:40px;font-weight:800;color:var(--brand)">73%</div>
-          <div style="font-weight:600;font-size:14px">Taux matching ≥80%</div>
-          <div style="font-size:12px;color:var(--text-muted)">objectif: 70% ✓</div>
-          <div class="kpi-trend trend-up" style="justify-content:center;margin-top:6px">↑ +3pts vs mois dernier</div>
-        </div>
-        <div class="card" style="text-align:center">
-          <div class="num" style="font-size:40px;font-weight:800;color:var(--accent)">18j</div>
-          <div style="font-weight:600;font-size:14px">Délai moyen placement</div>
-          <div style="font-size:12px;color:var(--text-muted)">objectif: &lt;21j ✓</div>
-          <div class="kpi-trend trend-up" style="justify-content:center;margin-top:6px">↓ -2j vs trimestre</div>
-        </div>
-        <div class="card" style="text-align:center">
-          <div class="num" style="font-size:40px;font-weight:800;color:var(--gold)">4.6/5</div>
-          <div style="font-weight:600;font-size:14px">Satisfaction recruteurs</div>
-          <div style="font-size:12px;color:var(--text-muted)">★★★★★ — 48 avis</div>
-          <div class="kpi-trend trend-up" style="justify-content:center;margin-top:6px">↑ +0.2 vs trimestre</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-title">Tableau récapitulatif mensuel</div></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Mois</th><th>CVs reçus</th><th>Analyses IA</th><th>Matchings ≥80%</th><th>Recrutés</th><th>Taux placement</th><th>Délai moyen</th></tr></thead>
-            <tbody>
-              <tr><td class="td-name">Oct 2026</td><td>58</td><td>312</td><td>22</td><td>14</td><td><span class="badge badge-green">62%</span></td><td>21j</td></tr>
-              <tr><td class="td-name">Nov 2026</td><td>73</td><td>401</td><td>31</td><td>19</td><td><span class="badge badge-green">64%</span></td><td>20j</td></tr>
-              <tr><td class="td-name">Déc 2026</td><td>89</td><td>489</td><td>41</td><td>27</td><td><span class="badge badge-green" style="background:var(--brand);color:#fff">67%</span></td><td>18j</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- PARAMETRES -->
-    <div class="view" id="view-parametres">
-      <div class="section-header">
-        <div class="section-title">Paramètres</div>
-        <div class="section-sub">Configuration IA, agence, et apprentissage</div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <div class="card" style="margin-bottom:16px">
-            <div class="settings-title">🤖 Intelligence Artificielle</div>
-            <div class="form-row">
-              <div class="form-label">Fournisseur IA</div>
-              <select id="llm-provider">
-                <option value="claude" selected>🌟 Claude (Anthropic) — Priorité</option>
-                <option value="ollama">🏠 Ollama (Local)</option>
-                <option value="groq">⚡ Groq</option>
-                <option value="openai">🟢 OpenAI</option>
-                <option value="deepseek">🔵 DeepSeek</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-label">Modèle actif</div>
-              <select id="llm-model">
-                <option value="claude-sonnet-4-6" selected>claude-sonnet-4-6</option>
-                <option value="claude-opus-5-6">claude-opus-5-6</option>
-                <option value="claude-haiku-5-5">claude-haiku-5-5</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-label">Clé API Anthropic</div>
-              <input type="password" placeholder="sk-ant-…" id="anthropic-key" value="sk-ant-••••••••••••••••">
-            </div>
-            <div class="settings-row">
-              <div>
-                <div style="font-weight:600;font-size:13px">Auto-apprentissage</div>
-                <div style="font-size:11px;color:var(--text-muted)">Le modèle s'améliore avec vos retours</div>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
-            </div>
-            <div class="settings-row">
-              <div>
-                <div style="font-weight:600;font-size:13px">Mode démonstration</div>
-                <div style="font-size:11px;color:var(--text-muted)">Données de démonstration sans auth</div>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="settings-title">📊 Statistiques Apprentissage</div>
-            <div class="stat-row">
-              <div class="stat-item"><div class="num stat-num" style="color:var(--brand)">1 284</div><div class="stat-lbl">Feedbacks</div></div>
-              <div class="stat-item"><div class="num stat-num" style="color:var(--accent)">v4.2</div><div class="stat-lbl">Version modèle</div></div>
-              <div class="stat-item"><div class="num stat-num" style="color:var(--gold)">4.6★</div><div class="stat-lbl">Satisfaction moy.</div></div>
-            </div>
-            <div style="font-size:12px;color:var(--text-muted);margin-top:8px">Dernière mise à jour: 28 déc. 2026 à 09:34</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="settings-title">🏢 Instructions de l'agence</div>
-          <div class="form-row">
-            <div class="form-label">Secteur d'activité principal</div>
-            <input type="text" value="Recrutement, Emploi des jeunes, Insertion professionnelle">
-          </div>
-          <div class="form-row">
-            <div class="form-label">Valeurs de l'agence</div>
-            <textarea rows="2" style="resize:none">Excellence, Inclusion, Impact social, Proximité avec les bénéficiaires</textarea>
-          </div>
-          <div class="form-row">
-            <div class="form-label">Critères prioritaires</div>
-            <textarea rows="2" style="resize:none">Potentiel d'évolution, Motivation, Adaptabilité au contexte ivoirien</textarea>
-          </div>
-          <div class="form-row">
-            <div class="form-label">Critères éliminatoires</div>
-            <textarea rows="2" style="resize:none">Fausse expérience déclarée, Incohérence de parcours non justifiée</textarea>
-          </div>
-          <div class="form-row">
-            <div class="form-label">Contexte marché</div>
-            <textarea rows="2" style="resize:none">Marché ivoirien, majorité PME, compétences locales valorisées, diaspora bienvenue</textarea>
-          </div>
-          <div class="form-row">
-            <div class="form-label">Instructions libres pour l'IA</div>
-            <textarea rows="3" style="resize:none">Prendre en compte les situations de vulnérabilité (migrants, réfugiés) comme atout de résilience. Valoriser les compétences informelles et l'expérience acquise hors cadre formel.</textarea>
-          </div>
-          <button class="btn btn-primary" onclick="toast('Instructions sauvegardées ✓','success')">💾 Sauvegarder</button>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /content -->
-</div><!-- /main -->
-</div><!-- /app -->
-
-<!-- MODALS -->
-<div class="modal-overlay" id="modal-add">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title">Créer un nouveau</div><button class="btn btn-ghost" onclick="closeModal('modal-add')">✕</button></div>
-    <div class="modal-body">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <button class="card" style="text-align:center;cursor:pointer;border:2px solid var(--border)" onclick="closeModal('modal-add');openModal('modal-entreprise')"><div style="font-size:28px">🏢</div><div style="font-weight:700;margin-top:8px">Entreprise</div></button>
-        <button class="card" style="text-align:center;cursor:pointer;border:2px solid var(--border)" onclick="closeModal('modal-add');openModal('modal-demandeur')"><div style="font-size:28px">👤</div><div style="font-weight:700;margin-top:8px">Demandeur</div></button>
-        <button class="card" style="text-align:center;cursor:pointer;border:2px solid var(--border)" onclick="closeModal('modal-add');openModal('modal-offre')"><div style="font-size:28px">📋</div><div style="font-weight:700;margin-top:8px">Offre d'emploi</div></button>
-        <button class="card" style="text-align:center;cursor:pointer;border:2px solid var(--border)" onclick="closeModal('modal-add');nav(document.querySelector('[data-view=cvs]'))"><div style="font-size:28px">📄</div><div style="font-weight:700;margin-top:8px">Uploader CV</div></button>
-      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Double-cliquez sur <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">METTRE_A_JOUR.bat</code> pour recevoir les mises à jour.</div>
+      <button class="btn btn-secondary" onclick="toast('Lancez METTRE_A_JOUR.bat','info')">Vérifier les mises à jour</button>
     </div>
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-entreprise">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title">Nouvelle entreprise</div><button class="btn btn-ghost" onclick="closeModal('modal-entreprise')">✕</button></div>
-    <div class="modal-body">
-      <div class="form-row-2"><div class="form-row" style="margin:0"><div class="form-label">Nom</div><input type="text" placeholder="Nom de l'entreprise"></div><div class="form-row" style="margin:0"><div class="form-label">Secteur</div><input type="text" placeholder="ex: Télécom"></div></div>
-      <div class="form-row-2" style="margin-top:14px"><div class="form-row" style="margin:0"><div class="form-label">Type organisation</div><select><option>Privée</option><option>Publique</option><option>ONG</option><option>Organisation Int.</option><option>Startup</option><option>PME</option><option>Multinationale</option></select></div><div class="form-row" style="margin:0"><div class="form-label">Taille</div><select><option>Très petite (&lt;10)</option><option>PME (10-249)</option><option>ETI (250-4999)</option><option>Grande (5000+)</option></select></div></div>
-      <div class="form-row" style="margin-top:14px"><div class="form-label">Ville</div><input type="text" placeholder="ex: Abidjan"></div>
-      <div class="form-row"><div class="form-label">Email RH</div><input type="email" placeholder="rh@entreprise.ci"></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-entreprise')">Annuler</button><button class="btn btn-primary" onclick="closeModal('modal-entreprise');toast('Entreprise créée ✓','success')">Créer</button></div>
   </div>
 </div>
-
-<div class="modal-overlay" id="modal-demandeur">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title">Nouveau demandeur d'emploi</div><button class="btn btn-ghost" onclick="closeModal('modal-demandeur')">✕</button></div>
-    <div class="modal-body">
-      <div class="form-row-2"><div class="form-row" style="margin:0"><div class="form-label">Nom complet</div><input type="text" placeholder="Prénom Nom"></div><div class="form-row" style="margin:0"><div class="form-label">Métier / Poste visé</div><input type="text" placeholder="ex: Data Analyst"></div></div>
-      <div class="form-row-2" style="margin-top:14px">
-        <div class="form-row" style="margin:0"><div class="form-label">Statut</div><select><option>En recherche</option><option>Employé</option><option>Étudiant</option><option>Migrant</option><option>Réfugié</option><option>Situation vulnérable</option></select></div>
-        <div class="form-row" style="margin:0"><div class="form-label">Ville</div><input type="text" placeholder="ex: Abidjan"></div>
-      </div>
-      <div class="form-row" style="margin-top:14px"><div class="form-label">Nationalité (si différente CI)</div><input type="text" placeholder="ex: Mali, Guinée…"></div>
-      <div class="form-row"><div class="form-label">Langues parlées</div><input type="text" placeholder="ex: Français, Dioula, Anglais"></div>
-      <div class="form-row"><div class="form-label">Besoins spécifiques</div><textarea rows="2" placeholder="Accompagnement spécial, situation sociale…" style="resize:none"></textarea></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-demandeur')">Annuler</button><button class="btn btn-primary" onclick="closeModal('modal-demandeur');toast('Demandeur ajouté ✓','success')">Créer</button></div>
-  </div>
 </div>
-
-<div class="modal-overlay" id="modal-offre">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title">Nouvelle offre d'emploi</div><button class="btn btn-ghost" onclick="closeModal('modal-offre')">✕</button></div>
-    <div class="modal-body">
-      <div class="form-row"><div class="form-label">Intitulé du poste</div><input type="text" placeholder="ex: Développeur Full Stack Senior"></div>
-      <div class="form-row"><div class="form-label">Entreprise</div><select><option>Orange Côte d'Ivoire</option><option>Société Générale CI</option><option>MTN CI</option><option>NSIA Banque</option><option>UNHCR CI</option><option>Agence Emploi Jeunes</option></select></div>
-      <div class="form-row"><div class="form-label">Description du poste</div><textarea rows="4" placeholder="Responsabilités, missions, compétences requises…" style="resize:none"></textarea></div>
-      <div class="form-row-2"><div class="form-row" style="margin:0"><div class="form-label">Localisation</div><input type="text" placeholder="Abidjan, Plateau"></div><div class="form-row" style="margin:0"><div class="form-label">Urgence</div><select><option>Standard</option><option>Urgente</option></select></div></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-offre')">Annuler</button><button class="btn btn-primary" onclick="closeModal('modal-offre');toast('Offre créée ✓','success')">Créer</button></div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-match-detail">
-  <div class="modal" style="max-width:640px">
-    <div class="modal-header"><div class="modal-title" id="match-detail-title">Détail du matching</div><button class="btn btn-ghost" onclick="closeModal('modal-match-detail')">✕</button></div>
-    <div class="modal-body" id="match-detail-body"></div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('modal-match-detail')">Fermer</button>
-      <button class="btn btn-primary" onclick="closeModal('modal-match-detail');toast('Candidat avancé dans le pipeline ✓','success')">Avancer dans pipeline →</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-programme">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title">Proposer à un demandeur</div><button class="btn btn-ghost" onclick="closeModal('modal-programme')">✕</button></div>
-    <div class="modal-body">
-      <div class="form-row"><div class="form-label">Sélectionner un demandeur</div><select>
-        <option>Ibrahim Kouyaté — Menuisier (Migrant)</option>
-        <option>Mariam Bah — Infirmière (Réfugiée)</option>
-        <option>Seydou Traoré — Commercial (Vulnérable)</option>
-        <option>Nadia Coulibaly — Marketing (Étudiante)</option>
-      </select></div>
-      <div class="form-row"><div class="form-label">Message personnalisé</div><textarea rows="3" placeholder="Message d'accompagnement pour le demandeur…" style="resize:none"></textarea></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-programme')">Annuler</button><button class="btn btn-primary" onclick="closeModal('modal-programme');toast('Candidature soumise au programme ✓','success')">Proposer</button></div>
-  </div>
-</div>
-
-<!-- TOAST CONTAINER -->
-<div class="toast-container" id="toast-container"></div>
 
 <script>
-// DATA
-const ENTREPRISES = [
-  {id:0,nom:"Orange Côte d'Ivoire",secteur:"Télécom",type:"multinationale",ville:"Abidjan",taille:"grande",postes:12,contact:"rh@orange.ci",desc:"Leader télécom, 1er opérateur CI"},
-  {id:1,nom:"Société Générale CI",secteur:"Banque/Finance",type:"multinationale",ville:"Abidjan",taille:"grande",postes:5,contact:"recrutement@sgci.ci",desc:"Banque de référence en Côte d'Ivoire"},
-  {id:2,nom:"NSIA Banque",secteur:"Banque/Finance",type:"privee",ville:"Abidjan",taille:"eti",postes:3,contact:"rh@nsia.ci",desc:"Groupe financier panafricain"},
-  {id:3,nom:"Agence Emploi Jeunes",secteur:"Emploi/RH",type:"publique",ville:"Abidjan",taille:"pme",postes:8,contact:"emploi@aej.ci",desc:"Agence publique insertion jeunesse"},
-  {id:4,nom:"UNHCR Côte d'Ivoire",secteur:"Action humanitaire",type:"oi",ville:"Abidjan",postes:4,contact:"civ@unhcr.org",desc:"Protection des réfugiés en Côte d'Ivoire"},
-  {id:5,nom:"MTN Côte d'Ivoire",secteur:"Télécom",type:"multinationale",ville:"Abidjan",taille:"grande",postes:7,contact:"rh@mtn.ci",desc:"2ème opérateur télécom CI"},
-];
-const DEMANDEURS = [
-  {id:0,nom:"Amadou Koné",statut:"en_recherche",metier:"Dev Full Stack",ville:"Abidjan",situation:"standard",score:88,langues:["Français","Anglais"],exp:5},
-  {id:1,nom:"Fatou Diallo",statut:"en_recherche",metier:"Data Analyst",ville:"Abidjan",situation:"standard",score:82,langues:["Français"],exp:3},
-  {id:2,nom:"Ibrahim Kouyaté",statut:"migrant",metier:"Menuisier",ville:"San Pedro",situation:"migrant",score:65,langues:["Français","Dioula"],nationalite:"Guinée",exp:8},
-  {id:3,nom:"Mariam Bah",statut:"refugie",metier:"Infirmière",ville:"Abidjan",situation:"refugie",score:71,langues:["Français","Pular"],nationalite:"Mali",exp:4},
-  {id:4,nom:"Seydou Traoré",statut:"en_recherche",metier:"Commercial",ville:"Bouaké",situation:"vulnerable",score:60,langues:["Français","Bambara"],exp:2},
-  {id:5,nom:"Nadia Coulibaly",statut:"etudiant",metier:"Marketing Digital",ville:"Abidjan",situation:"standard",score:75,langues:["Français","Anglais"],exp:1},
-];
-const ORGS_INT = [
-  {id:0,sigle:"UNHCR",nom:"Haut-Commissariat des Nations Unies pour les Réfugiés",focus:["Réfugiés","Protection","Intégration"],programmes:3,pays:["CI","ML","GN"],color:"#2B6CB0"},
-  {id:1,sigle:"OIM",nom:"Organisation Internationale pour les Migrations",focus:["Migration","Retour","Réinsertion"],programmes:5,pays:["CI","BF","SN"],color:"#276749"},
-  {id:2,sigle:"BIT/ILO",nom:"Bureau International du Travail",focus:["Emploi","Formation","Travail décent"],programmes:4,pays:["CI","TG","BJ"],color:"#744210"},
-  {id:3,sigle:"UNICEF",nom:"Fonds des Nations Unies pour l'Enfance",focus:["Jeunesse","Éducation","Protection"],programmes:2,pays:["CI","GN","LR"],color:"#2C5282"},
-  {id:4,sigle:"PNUD",nom:"Programme des Nations Unies pour le Développement",focus:["Développement","Emploi","Genre"],programmes:3,pays:["CI","ML","NE"],color:"#553C9A"},
-];
-const PROGRAMMES = [
-  {id:0,org:"OIM",titre:"Programme REINTEG — Réintégration des migrants de retour",cible:["Migrants","Retour migration"],places:50,statut:"ouvert",avantages:["Formation gratuite","Allocation mensuelle","Accompagnement 12 mois"]},
-  {id:1,org:"UNHCR",titre:"Projet INCLUSION — Insertion professionnelle réfugiés",cible:["Réfugiés"],places:30,statut:"ouvert",avantages:["Formation métier","Placement emploi","Suivi 6 mois"]},
-  {id:2,org:"BIT/ILO",titre:"Apprentissage Dual — Jeunes 18-25 ans",cible:["Jeunes"],places:100,statut:"ouvert",avantages:["Formation gratuite","Stage garanti","Certification nationale"]},
-  {id:3,org:"PNUD",titre:"WIDU — Entrepreneuriat féminin diaspora",cible:["Femmes","Diaspora"],places:25,statut:"ouvert",avantages:["Bourse 5 000 EUR","Formation entrepreneur","Mentorat 1 an"]},
-  {id:4,org:"UNICEF",titre:"Formation Numérique pour Jeunes Vulnérables",cible:["Jeunes","Vulnérables"],places:80,statut:"a_venir",avantages:["Formation gratuite","Certification Cisco","Aide insertion"]},
-];
-const MATCHES = [
-  {id:0,demandeur:"Amadou Koné",job:"Dev Full Stack Senior",entreprise:"Orange CI",score:91,pipe:"entretien",dims:{tc:92,ep:88,fo:85,cf:90,pe:95,cl:88},rec:"Fortement recommandé",color:"var(--brand)"},
-  {id:1,demandeur:"Fatou Diallo",job:"Data Analyst",entreprise:"Société Générale CI",score:85,pipe:"examen",dims:{tc:85,ep:78,fo:88,cf:75,pe:80,cl:72},rec:"Recommandé",color:"var(--accent)"},
-  {id:2,demandeur:"Nadia Coulibaly",job:"Responsable Marketing",entreprise:"MTN CI",score:79,pipe:"nouveau",dims:{tc:72,ep:76,fo:85,cf:82,pe:80,cl:78},rec:"Recommandé",color:"var(--gold)"},
-  {id:3,demandeur:"Seydou Traoré",job:"Commercial Senior",entreprise:"NSIA Banque",score:72,pipe:"nouveau",dims:{tc:65,ep:72,fo:68,cf:78,pe:70,cl:75},rec:"À considérer",color:"var(--info)"},
-];
-const PIPE_COLS = [
-  {id:"nouveau",label:"Nouveau",color:"#A0AEC0"},
-  {id:"examen",label:"Examen",color:"var(--accent)"},
-  {id:"entretien",label:"Entretien",color:"var(--gold)"},
-  {id:"offre",label:"Offre",color:"var(--info)"},
-  {id:"recrute",label:"Recruté",color:"var(--brand)"},
-  {id:"rejete",label:"Rejeté",color:"var(--danger)"},
-];
+const ENTERPRISES=[{id:0,nom:"Orange Côte d'Ivoire",secteur:"Télécom",type:"multinationale",ville:"Abidjan",postes:12,email:"rh@orange.ci",desc:"Leader des télécoms en CI",partenaire:true},{id:1,nom:"Société Générale CI",secteur:"Banque & Finance",type:"multinationale",ville:"Abidjan",postes:5,email:"rh@sgci.com",desc:"Banque de référence en Afrique de l'Ouest",partenaire:true},{id:2,nom:"NSIA Banque",secteur:"Banque & Finance",type:"privee",ville:"Abidjan",postes:3,email:"rh@nsiabanque.ci",desc:"Groupe financier panafricain",partenaire:false},{id:3,nom:"Agence Emploi Jeunes",secteur:"Emploi & RH",type:"publique",ville:"Abidjan",postes:8,email:"contact@aej.ci",desc:"Structure publique d'insertion professionnelle",partenaire:true},{id:4,nom:"UNHCR Côte d'Ivoire",secteur:"Humanitaire",type:"oi",ville:"Abidjan",postes:4,email:"ciabj@unhcr.org",desc:"Protection réfugiés et personnes déplacées",partenaire:true},{id:5,nom:"MTN Côte d'Ivoire",secteur:"Télécom",type:"multinationale",ville:"Abidjan",postes:7,email:"rh@mtn.ci",desc:"Opérateur télécoms panafricain",partenaire:false}];
+const DEMANDEURS=[{id:0,nom:"Amadou Koné",metier:"Dev Full Stack",ville:"Abidjan",statut:"en_recherche",situ:"standard",score:88,langues:["Français","Anglais"],exp:5,nat:"CI",dispo:"Immédiatement"},{id:1,nom:"Fatou Diallo",metier:"Data Analyst",ville:"Abidjan",statut:"en_recherche",situ:"standard",score:82,langues:["Français"],exp:3,nat:"CI",dispo:"01/02/2026"},{id:2,nom:"Ibrahim Kouyaté",metier:"Menuisier",ville:"San Pedro",statut:"migrant",situ:"migrant",score:65,langues:["Français","Dioula"],exp:8,nat:"Guinée",dispo:"Immédiatement"},{id:3,nom:"Mariam Bah",metier:"Infirmière",ville:"Abidjan",statut:"refugie",situ:"refugie",score:71,langues:["Français","Pular"],exp:4,nat:"Mali",dispo:"Immédiatement"},{id:4,nom:"Seydou Traoré",metier:"Commercial Senior",ville:"Bouaké",statut:"en_recherche",situ:"vulnerable",score:60,langues:["Français","Bambara"],exp:2,nat:"CI",dispo:"Dès que possible"},{id:5,nom:"Nadia Coulibaly",metier:"Marketing Digital",ville:"Abidjan",statut:"etudiant",situ:"standard",score:75,langues:["Français","Anglais"],exp:1,nat:"CI",dispo:"Juin 2026"}];
+const ORGS=[{id:0,sigle:"UNHCR",nom:"Haut-Commissariat des Nations Unies pour les Réfugiés",focus:["Réfugiés","Protection","Intégration"],programmes:3,pays:"CI, ML, GN",col:"#1D4ED8"},{id:1,sigle:"OIM",nom:"Organisation Internationale pour les Migrations",focus:["Migration","Retour","Réinsertion"],programmes:5,pays:"CI, BF, SN",col:"#0369A1"},{id:2,sigle:"BIT/ILO",nom:"Bureau International du Travail",focus:["Emploi","Formation","Travail décent"],programmes:4,pays:"CI, GH, CM",col:"#B45309"},{id:3,sigle:"UNICEF",nom:"Fonds des Nations Unies pour l'Enfance",focus:["Jeunesse","Éducation","Protection"],programmes:2,pays:"CI",col:"#1E40AF"},{id:4,sigle:"PNUD",nom:"Programme des Nations Unies pour le Développement",focus:["Développement","Emploi","Genre"],programmes:3,pays:"CI, ML, TG",col:"#1565C0"}];
+const PROGRAMMES=[{id:0,org:"OIM",titre:"REINTEG — Réintégration des migrants de retour",cible:["Migrants","Retour migration"],places:50,statut:"ouvert",avantages:["Formation gratuite","Allocation mensuelle","Accompagnement 12 mois"],duree:"12 mois"},{id:1,org:"UNHCR",titre:"INCLUSION — Insertion professionnelle réfugiés",cible:["Réfugiés"],places:30,statut:"ouvert",avantages:["Formation métier","Placement garanti","Suivi 6 mois"],duree:"6 mois"},{id:2,org:"BIT/ILO",titre:"Apprentissage Dual — Jeunes 18-25 ans",cible:["Jeunes"],places:100,statut:"ouvert",avantages:["Formation gratuite","Stage garanti","Certification nationale"],duree:"18 mois"},{id:3,org:"PNUD",titre:"WIDU — Entrepreneuriat féminin diaspora",cible:["Femmes","Diaspora"],places:25,statut:"ouvert",avantages:["Bourse 5000 EUR","Formation business","Mentorat 1 an"],duree:"12 mois"},{id:4,org:"UNICEF",titre:"Formation Numérique pour Jeunes Vulnérables",cible:["Jeunes","Vulnérables"],places:80,statut:"a_venir",avantages:["Formation gratuite","Certification Cisco","Accompagnement emploi"],duree:"6 mois"}];
+const MATCHES=[{id:0,dem:"Amadou Koné",job:"Dev Full Stack Senior",ent:"Orange CI",score:91,pipe:"entretien",dims:{tc:92,ep:88,fo:85,cf:90,pe:95,cl:88},rec:"Fortement recommandé"},{id:1,dem:"Fatou Diallo",job:"Data Analyst BI",ent:"Société Générale CI",score:85,pipe:"examen",dims:{tc:85,ep:78,fo:88,cf:75,pe:80,cl:72},rec:"Recommandé"},{id:2,dem:"Nadia Coulibaly",job:"Chargée Marketing Digital",ent:"MTN CI",score:79,pipe:"nouveau",dims:{tc:72,ep:76,fo:85,cf:82,pe:80,cl:78},rec:"Recommandé"},{id:3,dem:"Seydou Traoré",job:"Commercial Grands Comptes",ent:"NSIA Banque",score:72,pipe:"nouveau",dims:{tc:65,ep:72,fo:68,cf:78,pe:70,cl:75},rec:"À considérer"}];
+const OFFRES=[{id:0,titre:"Dev Full Stack Senior",ent:"Orange CI",contrat:"CDI",lieu:"Abidjan",comps:["React","Node.js","Python"],urgence:true},{id:1,titre:"Data Analyst BI",ent:"Société Générale CI",contrat:"CDI",lieu:"Abidjan",comps:["SQL","Power BI","Python"],urgence:false},{id:2,titre:"Chargée Marketing Digital",ent:"MTN CI",contrat:"CDD",lieu:"Abidjan",comps:["SEO","Social Media","Analytics"],urgence:false},{id:3,titre:"Commercial Grands Comptes",ent:"NSIA Banque",contrat:"CDI",lieu:"Abidjan",comps:["Négociation","CRM","Finance"],urgence:false}];
+const PIPE_COLS=[{l:"Nouveau",k:"nouveau",c:"#64748B",n:18},{l:"Examen",k:"examen",c:"#3B82F6",n:12},{l:"Entretien",k:"entretien",c:"#8B5CF6",n:7},{l:"Offre",k:"offre",c:"#F59E0B",n:4},{l:"Recruté",k:"recrute",c:"#10B981",n:3},{l:"Rejeté",k:"rejete",c:"#EF4444",n:5}];
+const VTITLES={dashboard:"Tableau de bord",entreprises:"Entreprises",demandeurs:"Demandeurs d'emploi",cvs:"CVs & Parsing IA",offres:"Offres d'emploi",matching:"Matching IA",pipeline:"Pipeline ATS",organisations:"Organisations Internationales",programmes:"Programmes d'insertion",rapports:"Rapports",parametres:"Paramètres IA"};
 
-function renderRingHTML(pct, color, size=56, sw=5) {
-  const r = (size-sw*2)/2, cx=size/2, cy=size/2;
-  const circ = 2*Math.PI*r;
-  const dash = circ * pct/100;
-  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <circle class="ring-track" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${sw}"/>
-    <circle class="ring-fill" cx="${cx}" cy="${cy}" r="${r}" stroke="${color}" stroke-width="${sw}" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="0"/>
-  </svg>
-  <div style="position:relative;margin-top:-${size/2+10}px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${size>50?13:11}px;text-align:center;padding-bottom:4px">${pct}</div>`;
-}
-
-function getTypeStyle(type) {
-  const map={multinationale:{label:'Multinationale',cls:'badge-purple'},oi:{label:'Org. Int.',cls:'badge-purple'},ong:{label:'ONG',cls:'badge-green'},publique:{label:'Publique',cls:'badge-blue'},privee:{label:'Privée',cls:'badge-gray'},startup:{label:'Startup',cls:'badge-gold'},pme:{label:'PME',cls:'badge-gray'}};
-  return map[type]||{label:type,cls:'badge-gray'};
-}
-function getSituStyle(s) {
-  const map={standard:{label:'Standard',cls:'badge-blue'},migrant:{label:'Migrant 🌍',cls:'badge-orange'},refugie:{label:'Réfugié 🛡',cls:'badge-red'},vulnerable:{label:'Vulnérable ⚠',cls:'badge-gold'},etudiant:{label:'Étudiant 🎓',cls:'badge-green'}};
-  return map[s]||{label:s,cls:'badge-gray'};
-}
-function getInitials(n){return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();}
-function scoreColor(s){return s>=85?'var(--brand)':s>=70?'var(--gold)':'var(--danger)';}
-
-function renderEntreprises() {
-  const grid = document.getElementById('entreprises-grid');
-  grid.innerHTML = ENTREPRISES.map(e=>{
-    const ts = getTypeStyle(e.type);
-    return `<div class="card" style="cursor:pointer" onclick="toast('Fiche ${e.nom} — En cours de développement','info')">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
-        <div>
-          <div style="font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif">${e.nom}</div>
-          <div style="font-size:12px;color:var(--text-muted)">${e.secteur} • ${e.ville}</div>
-        </div>
-        <span class="badge ${ts.cls}">${ts.label}</span>
-      </div>
-      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">${e.desc||''}</div>
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span>📧</span><span style="color:var(--text-muted)">${e.contact||'—'}</span></div>
-        <span class="badge badge-green">🗂 ${e.postes||0} postes</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderDemandeurs() {
-  const filtre = document.getElementById('filtre-statut')?.value||'';
-  const data = filtre ? DEMANDEURS.filter(d=>d.situation===filtre) : DEMANDEURS;
-  const grid = document.getElementById('demandeurs-grid');
-  if(!data.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div><h3>Aucun demandeur</h3><p>Essayez un autre filtre</p></div>';return;}
-  grid.innerHTML = data.map(d=>{
-    const ss = getSituStyle(d.situation);
-    const sc = scoreColor(d.score);
-    return `<div class="card" style="cursor:pointer" onclick="toast('Profil ${d.nom} — En cours de développement','info')">
-      <div style="display:flex;gap:12px;margin-bottom:12px">
-        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px">${getInitials(d.nom)}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700;font-size:14px">${d.nom}</div>
-          <div style="font-size:12px;color:var(--text-muted)">${d.metier}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${d.ville}${d.nationalite?' • 🌍 '+d.nationalite:''}</div>
-        </div>
-        <div style="text-align:right">
-          <div class="num" style="font-weight:800;font-size:22px;color:${sc}">${d.score}</div>
-          <div style="font-size:10px;color:var(--text-muted)">Employabilité</div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <span class="badge ${ss.cls}">${ss.label}</span>
-        <span style="font-size:11px;color:var(--text-muted)">${d.exp} an${d.exp>1?'s':''} exp.</span>
-      </div>
-      <div class="chip-row">${d.langues.map(l=>`<span class="chip">${l}</span>`).join('')}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderMatches() {
-  const grid = document.getElementById('matches-grid');
-  grid.innerHTML = MATCHES.map(m=>{
-    const sc = scoreColor(m.score);
-    const pipeMap={nouveau:'badge-gray',examen:'badge-purple',entretien:'badge-gold',offre:'badge-blue',recrute:'badge-green',rejete:'badge-red'};
-    const pipeLabel={nouveau:'Nouveau',examen:'Examen',entretien:'Entretien',offre:'Offre',recrute:'Recruté',rejete:'Rejeté'};
-    return `<div class="card" style="cursor:pointer" onclick="showMatchDetail(${m.id})">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
-        <div>
-          <div style="font-weight:700;font-size:15px">${m.demandeur}</div>
-          <div style="font-size:12px;color:var(--text-muted)">→ ${m.job}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${m.entreprise}</div>
-        </div>
-        <div style="text-align:center">
-          ${renderRingHTML(m.score, sc)}
-          <div style="font-size:10px;color:var(--text-muted);margin-top:-4px">Score IA</div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
-        ${['tc','ep','fo','cf','pe','cl'].map((k,i)=>{
-          const labels=['TC','EP','FO','CF','PE','CL'];
-          const v=m.dims[k];
-          return `<div style="text-align:center"><div class="num" style="font-weight:700;font-size:13px;color:${scoreColor(v)}">${v}</div><div style="font-size:9px;color:var(--text-muted)">${labels[i]}</div></div>`;
-        }).join('')}
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <span class="badge ${pipeMap[m.pipe]||'badge-gray'}">${pipeLabel[m.pipe]||m.pipe}</span>
-        <span style="font-size:12px;color:var(--text-muted)">💡 ${m.rec}</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function showMatchDetail(id) {
-  const m = MATCHES[id];
-  if(!m) return;
-  document.getElementById('match-detail-title').textContent = m.demandeur+' → '+m.job;
-  const dimNames = {tc:'Compétences Techniques (30%)',ep:'Expérience Pertinente (20%)',fo:'Formation (15%)',cf:'Culture Fit (15%)',pe:'Potentiel Évolution (10%)',cl:'Communication/Leadership (10%)'};
-  const sc = scoreColor(m.score);
-  document.getElementById('match-detail-body').innerHTML = `
-    <div style="display:flex;align-items:center;gap:20px;margin-bottom:20px;padding:16px;background:var(--surface2);border-radius:var(--radius-sm)">
-      <div>${renderRingHTML(m.score,sc,72,6)}</div>
-      <div>
-        <div style="font-weight:700;font-size:17px">${m.score}% de compatibilité</div>
-        <div style="color:var(--text-muted);font-size:13px">${m.entreprise}</div>
-        <div style="margin-top:6px"><span class="badge badge-green">💡 ${m.rec}</span></div>
-      </div>
-    </div>
-    <div style="font-weight:700;font-size:13px;margin-bottom:10px">Scores par dimension</div>
-    ${Object.entries(dimNames).map(([k,label])=>{
-      const v=m.dims[k]; const c=scoreColor(v);
-      return `<div style="margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>${label}</span><span class="num" style="font-weight:700;color:${c}">${v}%</span></div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${v}%;background:${c}"></div></div>
-      </div>`;
-    }).join('')}
-  `;
-  openModal('modal-match-detail');
-}
-
-function renderKanban() {
-  const board = document.getElementById('kanban-board');
-  board.innerHTML = PIPE_COLS.map(col=>{
-    const cards = MATCHES.filter(m=>m.pipe===col.id);
-    const extra = {nouveau:['Alima Sangaré','Boubacar Diallo'],examen:[],entretien:[],offre:['Kofi Mensah'],recrute:['Sara Touré','Ahmed Bamba'],rejete:[]};
-    const extraCards = (extra[col.id]||[]).map(n=>`<div class="kanban-card">
-      <div class="kanban-card-name">${n}</div>
-      <div class="kanban-card-job">Poste à confirmer</div>
-      <div class="kanban-card-score"><span class="badge badge-gray">—</span></div>
-    </div>`).join('');
-    return `<div class="kanban-col">
-      <div class="kanban-header" style="border-top:3px solid ${col.color}">
-        <div class="kanban-col-title">${col.label}</div>
-        <div class="kanban-count">${cards.length+(extra[col.id]||[]).length}</div>
-      </div>
-      <div class="kanban-cards">
-        ${cards.map(m=>{const sc=scoreColor(m.score);return `<div class="kanban-card" onclick="showMatchDetail(${m.id})">
-          <div class="kanban-card-name">${m.demandeur}</div>
-          <div class="kanban-card-job">${m.job}</div>
-          <div class="kanban-card-score"><span class="badge badge-gray">${m.entreprise}</span><span class="num" style="font-weight:700;font-size:13px;color:${sc}">${m.score}%</span></div>
-        </div>`;}).join('')}
-        ${extraCards}
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderOrgs() {
-  const grid = document.getElementById('orgs-grid');
-  grid.innerHTML = ORGS_INT.map(o=>`
-    <div class="org-card">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between">
-        <div class="org-sigle" style="color:${o.color}">${o.sigle}</div>
-        <span class="badge badge-purple">${o.programmes} programmes</span>
-      </div>
-      <div class="org-nom">${o.nom}</div>
-      <div class="chip-row">${o.focus.map(f=>`<span class="chip" style="background:var(--accent-light);color:var(--accent)">${f}</span>`).join('')}</div>
-      <div style="font-size:11px;color:var(--text-muted)">Pays: ${o.pays.join(', ')}</div>
-      <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="toast('Fiche ${o.sigle} — Chargement…','info')">Voir les programmes →</button>
-    </div>
-  `).join('');
-}
-
-function renderProgrammes() {
-  const list = document.getElementById('programmes-list');
-  const statMap={ouvert:{cls:'badge-green',lbl:'Ouvert'},ferme:{cls:'badge-red',lbl:'Fermé'},a_venir:{cls:'badge-gold',lbl:'À venir'}};
-  list.innerHTML = PROGRAMMES.map(p=>{
-    const st = statMap[p.statut]||{cls:'badge-gray',lbl:p.statut};
-    return `<div class="card">
-      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-            <span class="badge badge-purple">${p.org}</span>
-            <span class="badge ${st.cls}">${st.lbl}</span>
-          </div>
-          <div style="font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif;margin-bottom:8px">${p.titre}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-muted)">
-            <span>🎯 Cibles: ${p.cible.join(', ')}</span>
-            <span>👥 ${p.places} places disponibles</span>
-          </div>
-        </div>
-        <div style="flex:1;min-width:200px">
-          <div style="font-weight:600;font-size:12px;margin-bottom:6px;color:var(--text-muted)">AVANTAGES</div>
-          <div class="chip-row">${p.avantages.map(a=>`<span class="chip" style="background:var(--brand-light);color:var(--brand)">${a}</span>`).join('')}</div>
-        </div>
-        <button class="btn btn-primary btn-sm" style="flex-shrink:0;align-self:center" onclick="openModal('modal-programme')">Proposer à un demandeur</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// NAVIGATION
-function nav(el) {
-  if(typeof el === 'string') el = document.querySelector('[data-view='+el+']');
-  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+function showView(id,btn){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  el.classList.add('active');
-  const viewId = el.dataset.view;
-  document.getElementById('view-'+viewId).classList.add('active');
-  document.getElementById('topbar-title').textContent = el.textContent.trim().replace(/\d+$/,'').trim();
-  closeSidebar();
-}
-function goToMatching(){nav(document.querySelector('[data-view=matching]'));}
-
-// MODAL
-function openModal(id){document.getElementById(id).classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
-
-// TOAST
-function toast(msg, type='success') {
-  const c = document.getElementById('toast-container');
-  const t = document.createElement('div');
-  t.className = `toast toast-${type}`;
-  t.innerHTML = `<span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span> <span>${msg}</span>`;
-  c.appendChild(t);
-  setTimeout(()=>t.remove(), 3800);
+  document.getElementById('view-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.getElementById('topbarTitle').textContent=VTITLES[id]||id;
+  if(window.innerWidth<768)document.getElementById('sidebar').classList.remove('open');
+  ({dashboard:renderDash,entreprises:()=>renderEnt(),demandeurs:()=>renderDem(),cvs:renderCVs,offres:renderOff,matching:renderMatch,pipeline:renderPipe,organisations:renderOrgs,programmes:()=>renderProg(),rapports:renderRap}[id]||function(){})();
 }
 
-// THEME
-function toggleTheme(){
-  const html = document.documentElement;
-  html.dataset.theme = html.dataset.theme==='dark'?'light':'dark';
-  localStorage.setItem('tyebara-theme', html.dataset.theme);
-}
-(()=>{const t=localStorage.getItem('tyebara-theme');if(t) document.documentElement.dataset.theme=t;})();
+function ring(s){const c=s>=80?'var(--brand)':s>=60?'var(--gold)':'var(--danger)';const r=25,circ=2*Math.PI*r,off=circ-(s/100*circ);return`<div class="score-ring"><svg viewBox="0 0 60 60" width="60" height="60"><circle class="ring-bg" cx="30" cy="30" r="${r}"/><circle class="ring-fill" cx="30" cy="30" r="${r}" stroke="${c}" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg><div class="ring-text" style="color:${c}">${s}</div></div>`;}
+function ringS(s){const c=s>=80?'var(--brand)':s>=60?'var(--gold)':'var(--danger)';return`<span style="font-size:18px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:${c}">${s}</span>`;}
+function pb(label){return{nouveau:'badge-gray',examen:'badge-blue',entretien:'badge-purple',offre:'badge-gold',recrute:'badge-green',rejete:'badge-red'}[label]||'badge-gray';}
+function pl(k){return{nouveau:'Nouveau',examen:'Examen',entretien:'Entretien',offre:'Offre',recrute:'Recruté',rejete:'Rejeté'}[k]||k;}
+function sb(s){return{standard:'badge-blue',migrant:'badge-orange',refugie:'badge-red',vulnerable:'badge-gold',etudiant:'badge-green'}[s]||'badge-gray';}
+function sl(s){return{standard:'Standard',migrant:'Migrant',refugie:'Réfugié',vulnerable:'Vulnérable',etudiant:'Étudiant'}[s]||s;}
+function tc(t){return{multinationale:'#1D4ED8',publique:'#0369A1',oi:'#7C3AED',ong:'#059669',pme:'#92400E',privee:'#374151'}[t]||'#374151';}
+function tb(t){return{multinationale:'badge-blue',publique:'badge-blue',oi:'badge-purple',ong:'badge-green',pme:'badge-gold',privee:'badge-gray'}[t]||'badge-gray';}
+function tl(t){return{multinationale:'Multinationale',publique:'Publique',oi:'Org. Internationale',ong:'ONG',pme:'PME',privee:'Privée'}[t]||t;}
 
-// SIDEBAR MOBILE
-function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('open');}
-function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('open');}
-
-// FILE UPLOAD
-function handleFiles(files) {
-  if(!files.length)return;
-  toast(`${files.length} fichier(s) en cours d'analyse par Claude AI…`,'info');
-  const tb = document.getElementById('cv-table-body');
-  Array.from(files).forEach(f=>{
-    const ext = f.name.split('.').pop().toUpperCase();
-    const cls = {PDF:'badge-red',DOCX:'badge-blue',DOC:'badge-blue',ODT:'badge-green',TXT:'badge-gray',PNG:'badge-purple',JPG:'badge-purple'}[ext]||'badge-gray';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="td-name">${f.name}</td><td>—</td><td><span class="badge ${cls}">${ext}</span></td><td><span class="badge badge-gold">⏳ Analyse…</span></td><td class="num" style="color:var(--text-muted)">—</td><td><button class="btn btn-sm btn-secondary">Voir</button></td>`;
-    tb.prepend(tr);
-    setTimeout(()=>{tr.querySelector('td:nth-child(4)').innerHTML='<span class="badge badge-green">✓ Analysé</span>';const s=Math.floor(65+Math.random()*30);tr.querySelector('td:nth-child(5)').innerHTML=`<span class="num" style="font-weight:700;color:${scoreColor(s)}">${s}%</span>`;toast(`${f.name} analysé — Score: ${s}%`,'success');},2500+Math.random()*1500);
-  });
+function renderDash(){
+  document.getElementById('dashPipeline').innerHTML=PIPE_COLS.map(d=>`<div class="pipeline-row"><div class="pipeline-label">${d.l}</div><div class="pipeline-bar"><div class="pipeline-fill" style="width:${Math.round(d.n/18*100)}%;background:${d.c}">${d.n}</div></div><div class="pipeline-count">${d.n}</div></div>`).join('');
+  const acts=[{d:'#10B981',t:'<b>Amadou Koné</b> → Entretien planifié chez Orange CI',s:'il y a 1h'},{d:'#3B82F6',t:'<b>5 CVs</b> uploadés et parsés par l\'IA',s:'il y a 2h'},{d:'#8B5CF6',t:'<b>Fatou Diallo</b> — Score matching 85% — SG CI',s:'il y a 3h'},{d:'#F59E0B',t:'Programme OIM <b>REINTEG</b> ajouté',s:'hier'},{d:'#10B981',t:'<b>Ibrahim Kouyaté</b> inscrit programme OIM',s:'hier'}];
+  document.getElementById('activityFeed').innerHTML=acts.map(a=>`<div class="activity-item"><div class="activity-dot" style="background:${a.d}"></div><div style="flex:1;font-size:13px">${a.t}</div><div class="activity-time">${a.s}</div></div>`).join('');
+  document.getElementById('dashMatchTable').innerHTML=`<thead><tr><th>Candidat</th><th>Poste</th><th>Entreprise</th><th>Score IA</th><th>Pipeline</th><th>Action</th></tr></thead><tbody>${MATCHES.map(m=>`<tr><td><b>${m.dem}</b></td><td>${m.job}</td><td>${m.ent}</td><td>${ringS(m.score)}</td><td><span class="badge ${pb(m.pipe)}">${pl(m.pipe)}</span></td><td><button class="btn btn-ghost btn-sm" onclick="showMD(${m.id})">Détail →</button></td></tr>`).join('')}</tbody>`;
 }
 
-// MATCHING IA
-function lancerMatching() {
-  toast('Analyse IA globale lancée — Claude traite tous les candidats…','info');
-  setTimeout(()=>toast('Matching terminé — 4 nouveaux résultats ≥70%','success'),3000);
+function renderEnt(f){
+  const list=f?ENTERPRISES.filter(e=>e.type===f):ENTERPRISES;
+  document.getElementById('entGrid').innerHTML=list.map(e=>`<div class="person-card" onclick="showED(${e.id})"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="avatar" style="background:${tc(e.type)};color:#fff;width:44px;height:44px;font-size:18px">${e.nom[0]}</div><div><div class="person-card-name">${e.nom}${e.partenaire?' ⭐':''}</div><div class="person-card-sub">${e.secteur} · ${e.ville}</div></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="badge ${tb(e.type)}">${tl(e.type)}</span><span class="badge badge-green">${e.postes} postes</span></div><div style="font-size:12.5px;color:var(--text2)">${e.desc}</div><div style="margin-top:8px"><div class="chip">✉ ${e.email}</div></div></div>`).join('');
+}
+function filterEnt(v){renderEnt(v);}
+
+function renderDem(f){
+  const list=f?DEMANDEURS.filter(d=>d.situ===f):DEMANDEURS;
+  document.getElementById('demGrid').innerHTML=list.map(d=>`<div class="person-card" onclick="showDD(${d.id})"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">${ring(d.score)}<div style="flex:1"><div class="person-card-name">${d.nom}</div><div class="person-card-sub">${d.metier} · ${d.ville}</div></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="badge ${sb(d.situ)}">${sl(d.situ)}</span>${d.nat!=='CI'?`<span class="badge badge-orange">🌍 ${d.nat}</span>`:''}<span class="badge badge-gray">${d.exp} ans exp.</span></div><div style="display:flex;flex-wrap:wrap;gap:4px">${d.langues.map(l=>`<div class="chip">${l}</div>`).join('')}</div><div style="font-size:12px;color:var(--text3);margin-top:8px">Disponible: ${d.dispo}</div></div>`).join('');
+}
+function filterDem(v){renderDem(v);}
+
+function renderCVs(){
+  document.getElementById('cvsTbody').innerHTML=DEMANDEURS.map(d=>`<tr><td><b>${d.nom}</b></td><td><span class="badge badge-blue">📄 CV_${d.nom.split(' ')[0]}.pdf</span></td><td>${d.langues.map(l=>`<span class="chip">${l}</span>`).join(' ')}</td><td>${d.exp} ans</td><td>${new Date().toLocaleDateString('fr-FR')}</td><td><button class="btn btn-ghost btn-sm" onclick="showDD(${d.id})">Voir</button></td></tr>`).join('');
 }
 
-// INIT
-renderEntreprises();
-renderDemandeurs();
-renderMatches();
-renderKanban();
-renderOrgs();
-renderProgrammes();
+function renderOff(){
+  document.getElementById('offTbody').innerHTML=OFFRES.map(o=>`<tr><td><b>${o.titre}</b>${o.urgence?' <span class="badge badge-red">🔥 Urgent</span>':''}</td><td>${o.ent}</td><td><span class="badge badge-blue">${o.contrat}</span></td><td>${o.lieu}</td><td>${o.comps.map(c=>`<span class="chip">${c}</span>`).join(' ')}</td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-primary btn-sm" onclick="showView('matching',document.querySelectorAll('.nav-item')[6]);toast('Analyse IA lancée!','info')">▶ Matcher</button></td></tr>`).join('');
+}
+
+function renderMatch(){
+  document.getElementById('matchResults').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Entreprise</th><th>Score</th><th>Tech</th><th>Exp</th><th>Formation</th><th>Culture</th><th>Recommandation</th><th>Pipeline</th></tr></thead><tbody>${MATCHES.map(m=>`<tr><td><b>${m.dem}</b></td><td>${m.job}</td><td>${m.ent}</td><td>${ringS(m.score)}</td><td><div class="prog-bar"><div class="prog-fill" style="width:${m.dims.tc}%;background:var(--brand)"></div></div></td><td><div class="prog-bar"><div class="prog-fill" style="width:${m.dims.ep}%;background:var(--accent)"></div></div></td><td><div class="prog-bar"><div class="prog-fill" style="width:${m.dims.fo}%;background:var(--gold)"></div></div></td><td><div class="prog-bar"><div class="prog-fill" style="width:${m.dims.cf}%;background:var(--info)"></div></div></td><td><span class="badge ${m.score>=85?'badge-green':m.score>=70?'badge-gold':'badge-gray'}">${m.rec}</span></td><td><select class="form-select" style="width:120px;padding:4px 8px" onchange="MATCHES[${m.id}].pipe=this.value;toast('Pipeline: '+this.options[this.selectedIndex].text,'success')">${['nouveau','examen','entretien','offre','recrute','rejete'].map(p=>`<option value="${p}"${m.pipe===p?' selected':''}>${pl(p)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div><div style="margin-top:16px;display:flex;gap:10px"><button class="btn btn-primary" onclick="openMatchModal()">▶ Nouvelle analyse</button><button class="btn btn-ghost" onclick="toast('Export PDF en préparation...','info')">📥 Exporter</button></div>`;
+}
+
+function renderPipe(){
+  document.getElementById('kanban').innerHTML=PIPE_COLS.map(col=>{
+    const cards=MATCHES.filter(m=>m.pipe===col.k);
+    return`<div class="kanban-col"><div class="kanban-col-header"><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:${col.c};display:inline-block"></span>${col.l}</span><span class="kanban-count">${cards.length}</span></div>${cards.map(c=>`<div class="kanban-card" onclick="showMD(${c.id})"><div style="font-weight:600;font-size:13.5px;margin-bottom:4px">${c.dem}</div><div style="font-size:12px;color:var(--text2);margin-bottom:8px">${c.job}</div><div style="display:flex;align-items:center;justify-content:space-between"><span class="chip" style="font-size:11px">${c.ent}</span><span style="font-size:18px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:${c.score>=80?'var(--brand)':c.score>=60?'var(--gold)':'var(--danger)'}">${c.score}</span></div></div>`).join('')}${cards.length===0?'<div style="text-align:center;padding:16px;color:var(--text3);font-size:12.5px">Aucun</div>':''}</div>`;
+  }).join('');
+}
+
+function renderOrgs(){
+  document.getElementById('orgGrid').innerHTML=ORGS.map(o=>`<div class="person-card" onclick="showOD(${o.id})"><div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="width:52px;height:52px;border-radius:12px;background:${o.col};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-align:center;font-family:'Space Grotesk',sans-serif">${o.sigle}</div><div><div class="person-card-name">${o.sigle}</div><div class="person-card-sub" style="font-size:11.5px">${o.nom}</div></div></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">${o.focus.map(f=>`<span class="badge badge-blue">${f}</span>`).join('')}</div><div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px"><span style="color:var(--text2)">🌍 ${o.pays}</span><span class="badge badge-green">${o.programmes} programmes</span></div></div>`).join('');
+}
+
+function renderProg(f){
+  const list=f?PROGRAMMES.filter(p=>p.cible.some(c=>c.toLowerCase().includes(f.toLowerCase()))):PROGRAMMES;
+  document.getElementById('progGrid').innerHTML=list.map(p=>`<div class="person-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px"><div style="flex:1"><div style="font-size:11.5px;color:var(--text3);font-weight:600;margin-bottom:4px">${p.org}</div><div class="person-card-name" style="font-size:14.5px">${p.titre}</div></div><span class="badge ${p.statut==='ouvert'?'badge-green':p.statut==='a_venir'?'badge-gold':'badge-red'}">${p.statut==='ouvert'?'Ouvert':p.statut==='a_venir'?'À venir':'Fermé'}</span></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">${p.cible.map(c=>`<span class="badge badge-purple">${c}</span>`).join('')}</div><div style="font-size:12.5px;color:var(--text2);margin-bottom:10px"><b>${p.places} places</b> · ${p.duree}</div><div style="font-size:12px;color:var(--text3);margin-bottom:12px">${p.avantages.map(a=>`✓ ${a}`).join('<br>')}</div><button class="btn btn-primary btn-sm" style="width:100%" onclick="propProg(${p.id})">Proposer à un demandeur</button></div>`).join('');
+}
+function filterProg(v){renderProg(v);}
+
+function renderRap(){
+  const sects=[{s:"Télécom",n:28},{s:"Finance",n:22},{s:"Commerce",n:18},{s:"BTP",n:15},{s:"IT",n:12},{s:"Autres",n:5}];
+  document.getElementById('sectChart').innerHTML=sects.map(s=>`<div class="pipeline-row"><div class="pipeline-label" style="font-size:12px">${s.s}</div><div class="pipeline-bar"><div class="pipeline-fill" style="width:${Math.round(s.n/28*100)}%;background:var(--brand)">${s.n}</div></div></div>`).join('');
+  const stars=[{s:5,n:68},{s:4,n:35},{s:3,n:14},{s:2,n:7},{s:1,n:3}];
+  document.getElementById('fbStats').innerHTML=stars.map(s=>`<div class="pipeline-row"><div class="pipeline-label" style="font-size:13px">★ ${s.s}</div><div class="pipeline-bar"><div class="pipeline-fill" style="width:${Math.round(s.n/68*100)}%;background:var(--gold)">${s.n}</div></div></div>`).join('');
+  const months=[{m:"Déc 2025",cvs:52,match:38,p80:18,ent:9,rec:7,tx:"72%"},{m:"Nov 2025",cvs:47,match:33,p80:15,ent:8,rec:6,tx:"64%"},{m:"Oct 2025",cvs:61,match:44,p80:21,ent:11,rec:8,tx:"69%"},{m:"Sep 2025",cvs:38,match:28,p80:11,ent:7,rec:5,tx:"65%"}];
+  document.getElementById('rapTbody').innerHTML=months.map(m=>`<tr><td><b>${m.m}</b></td><td>${m.cvs}</td><td>${m.match}</td><td><span class="badge badge-green">${m.p80}</span></td><td>${m.ent}</td><td><b>${m.rec}</b></td><td><span class="badge ${parseInt(m.tx)>=70?'badge-green':'badge-gold'}">${m.tx}</span></td></tr>`).join('');
+}
+
+function showMD(id){const m=MATCHES[id];openModal(`Analyse IA — ${m.dem}`,`<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">${ring(m.score)}<div><div style="font-size:17px;font-weight:700">${m.dem}</div><div style="color:var(--text2)">${m.job} · ${m.ent}</div><span class="badge ${m.score>=85?'badge-green':m.score>=70?'badge-gold':'badge-gray'}" style="margin-top:6px">${m.rec}</span></div></div>${[{l:'Compétences techniques (30%)',v:m.dims.tc,c:'var(--brand)'},{l:'Expérience pertinente (20%)',v:m.dims.ep,c:'var(--accent)'},{l:'Formation (15%)',v:m.dims.fo,c:'var(--gold)'},{l:'Culture Fit (15%)',v:m.dims.cf,c:'var(--info)'},{l:'Potentiel évolution (10%)',v:m.dims.pe,c:'#8B5CF6'},{l:'Communication (10%)',v:m.dims.cl,c:'#EC4899'}].map(d=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px"><span>${d.l}</span><b>${d.v}%</b></div><div class="prog-bar"><div class="prog-fill" style="width:${d.v}%;background:${d.c}"></div></div></div>`).join('')}<div style="margin-top:12px;font-size:13px;color:var(--text2)"><b>Évaluer:</b> <div class="stars" id="ds${id}">${[1,2,3,4,5].map(i=>`<span class="star" onclick="rateStar(${id},${i})">★</span>`).join('')}</div></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Fermer</button><button class="btn btn-primary" onclick="MATCHES[${id}].pipe='entretien';closeModal();toast('Candidat passé en Entretien!','success')">Passer en Entretien</button>`);}
+function rateStar(mid,val){document.querySelectorAll(`#ds${mid} .star`).forEach((s,i)=>s.classList.toggle('filled',i<val));toast(`Évaluation ${val}★ enregistrée — TYEBARA apprend!`,'success');}
+function showED(id){const e=ENTERPRISES[id];openModal(e.nom,`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="avatar" style="background:${tc(e.type)};color:#fff;width:52px;height:52px;font-size:20px">${e.nom[0]}</div><div><div style="font-size:16px;font-weight:700">${e.nom}</div><div style="color:var(--text2)">${e.secteur} · ${e.ville}</div><span class="badge ${tb(e.type)}" style="margin-top:5px">${tl(e.type)}</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--text3)">POSTES ACTIFS</div><div style="font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif">${e.postes}</div></div><div style="background:var(--bg3);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--text3)">PARTENAIRE</div><div style="font-size:22px;font-weight:700">${e.partenaire?'✅':'—'}</div></div></div><p style="font-size:13px;color:var(--text2)">${e.desc}</p>`,`<button class="btn btn-secondary" onclick="closeModal()">Fermer</button><button class="btn btn-primary" onclick="closeModal();showView('offres',document.querySelectorAll('.nav-item')[5])">Voir les offres →</button>`);}
+function showDD(id){const d=DEMANDEURS[id];openModal(`Profil — ${d.nom}`,`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">${ring(d.score)}<div><div style="font-size:16px;font-weight:700">${d.nom}</div><div style="color:var(--text2)">${d.metier} · ${d.ville}</div><div style="display:flex;gap:6px;margin-top:5px"><span class="badge ${sb(d.situ)}">${sl(d.situ)}</span>${d.nat!=='CI'?`<span class="badge badge-orange">🌍 ${d.nat}</span>`:''}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div style="background:var(--bg3);border-radius:8px;padding:10px"><div style="font-size:11px;color:var(--text3)">EXPÉRIENCE</div><div style="font-size:18px;font-weight:700;font-family:'Space Grotesk',sans-serif">${d.exp} ans</div></div><div style="background:var(--bg3);border-radius:8px;padding:10px"><div style="font-size:11px;color:var(--text3)">DISPONIBLE</div><div style="font-size:13px;font-weight:700">${d.dispo}</div></div></div><div style="font-size:13px"><b>Langues:</b> ${d.langues.map(l=>`<span class="chip">${l}</span>`).join(' ')}</div>`,`<button class="btn btn-secondary" onclick="closeModal()">Fermer</button><button class="btn btn-gold" onclick="closeModal();showView('programmes',document.querySelectorAll('.nav-item')[9])">Programmes →</button><button class="btn btn-primary" onclick="closeModal();toast('Analyse IA en cours...','info')">Matching IA</button>`);}
+function showOD(id){const o=ORGS[id];openModal(o.nom,`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div style="width:60px;height:60px;border-radius:12px;background:${o.col};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;font-family:'Space Grotesk',sans-serif">${o.sigle}</div><div><div style="font-size:16px;font-weight:700">${o.sigle}</div><div style="font-size:13px;color:var(--text2)">${o.nom}</div></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${o.focus.map(f=>`<span class="badge badge-blue">${f}</span>`).join('')}</div><div style="font-size:13px;margin-bottom:8px">🌍 Pays: <b>${o.pays}</b></div><span class="badge badge-green">${o.programmes} programmes actifs</span>`,`<button class="btn btn-secondary" onclick="closeModal()">Fermer</button><button class="btn btn-primary" onclick="closeModal();showView('programmes',document.querySelectorAll('.nav-item')[9])">Voir les programmes →</button>`);}
+function propProg(pid){const p=PROGRAMMES[pid];openModal(`Proposer: ${p.titre}`,`<div class="form-group"><label class="form-label">Sélectionner un demandeur</label><select class="form-select">${DEMANDEURS.map(d=>`<option>${d.nom} — ${sl(d.situ)} — ${d.metier}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">Notes de suivi</label><textarea class="form-textarea" placeholder="Raisons de la proposition..."></textarea></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Candidature soumise!','success')">Soumettre</button>`);}
+
+function openAddEnt(){openModal('Ajouter une entreprise',`<div class="form-row"><div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input"></div><div class="form-group"><label class="form-label">Secteur</label><input type="text" class="form-input"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Type</label><select class="form-select"><option>privee</option><option>publique</option><option>multinationale</option><option>oi</option><option>ong</option></select></div><div class="form-group"><label class="form-label">Ville</label><input type="text" class="form-input" value="Abidjan"></div></div><div class="form-group"><label class="form-label">Email RH</label><input type="email" class="form-input"></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Entreprise ajoutée!','success')">Enregistrer</button>`);}
+function openAddDem(){openModal("Nouveau demandeur d'emploi",`<div class="form-row"><div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input"></div><div class="form-group"><label class="form-label">Prénom</label><input type="text" class="form-input"></div></div><div class="form-group"><label class="form-label">Métier cible</label><input type="text" class="form-input" placeholder="ex: Développeur Web..."></div><div class="form-row"><div class="form-group"><label class="form-label">Situation sociale</label><select class="form-select"><option>standard</option><option>migrant</option><option>refugie</option><option>vulnerable</option><option>etudiant</option></select></div><div class="form-group"><label class="form-label">Nationalité</label><input type="text" class="form-input" value="CI"></div></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Profil créé!','success')">Créer le profil</button>`);}
+function openAddOff(){openModal("Créer une offre d'emploi",`<div class="form-group"><label class="form-label">Titre du poste</label><input type="text" class="form-input"></div><div class="form-row"><div class="form-group"><label class="form-label">Entreprise</label><select class="form-select">${ENTERPRISES.map(e=>`<option>${e.nom}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">Contrat</label><select class="form-select"><option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option></select></div></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" rows="3"></textarea></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Offre créée! Prête pour le matching IA.','success')">Publier</button>`);}
+function openAddOrg(){openModal('Ajouter une organisation',`<div class="form-row"><div class="form-group"><label class="form-label">Sigle</label><input type="text" class="form-input" placeholder="ex: UNHCR"></div><div class="form-group"><label class="form-label">Type</label><select class="form-select"><option>onu</option><option>ong_internationale</option><option>bailleur</option></select></div></div><div class="form-group"><label class="form-label">Nom complet</label><input type="text" class="form-input"></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Organisation ajoutée!','success')">Enregistrer</button>`);}
+function openAddProg(){openModal("Nouveau programme d'insertion",`<div class="form-group"><label class="form-label">Organisation</label><select class="form-select">${ORGS.map(o=>`<option>${o.sigle}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">Titre</label><input type="text" class="form-input"></div><div class="form-row"><div class="form-group"><label class="form-label">Places</label><input type="number" class="form-input" value="30"></div><div class="form-group"><label class="form-label">Durée</label><input type="text" class="form-input" placeholder="6 mois"></div></div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();toast('Programme créé!','success')">Créer</button>`);}
+function openMatchModal(){openModal('Lancer une analyse IA',`<div style="text-align:center;padding:8px 0 16px"><div style="font-size:40px">🤖</div><div style="font-size:15px;font-weight:600;margin-top:8px">Matching IA — Powered by Claude</div><div style="font-size:13px;color:var(--text2);margin-top:4px">Analyse 6 dimensions: compétences, expérience, formation, culture, potentiel, communication</div></div><div class="form-group"><label class="form-label">Offre d'emploi</label><select class="form-select">${OFFRES.map(o=>`<option>${o.titre} — ${o.ent}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">CVs à analyser</label><select class="form-select" multiple style="height:120px">${DEMANDEURS.map(d=>`<option>${d.nom} — ${d.metier}</option>`).join('')}</select></div><div style="background:var(--brand-light);border-radius:8px;padding:10px;font-size:12.5px;color:var(--brand)">✓ Les instructions de votre agence seront intégrées automatiquement</div>`,`<button class="btn btn-secondary" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="closeModal();showView('matching',document.querySelectorAll('.nav-item')[6]);toast('Analyse IA lancée via Claude API!','success')">▶ Lancer</button>`);}
+function quickAdd(){const a=document.querySelector('.nav-item.active');const t=a?a.textContent.trim():'';if(t.includes('Entreprise'))openAddEnt();else if(t.includes('Demandeur'))openAddDem();else if(t.includes('Offre'))openAddOff();else if(t.includes('Programme'))openAddProg();else openMatchModal();}
+function handleCV(i){const f=Array.from(i.files);toast(`${f.length} CV(s) uploadés — Parsing IA en cours...`,'info');setTimeout(()=>toast(`${f.length} CV(s) analysés!`,'success'),2000);}
+
+function updLLM(){const p=document.getElementById('llmP').value;document.getElementById('claudeKG').style.display=p==='claude'?'':'none';const models={claude:['claude-sonnet-4-6','claude-opus-4-5','claude-haiku-4-5'],ollama:['llama3.2:3b','llama3.1:8b','gemma3:4b'],groq:['llama-3.3-70b-versatile','llama-3.1-8b-instant'],openai:['gpt-4o-mini','gpt-4o'],deepseek:['deepseek-chat']};document.getElementById('llmM').innerHTML=(models[p]||[]).map(m=>`<option>${m}</option>`).join('');}
+function saveLLM(){document.getElementById('llmSt').innerHTML=`<span style="color:var(--brand)">✓ ${document.getElementById('llmP').value} / ${document.getElementById('llmM').value}</span>`;toast('Configuration LLM enregistrée','success');}
+
+function openModal(title,body,footer){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalFooter').innerHTML=footer||'<button class="btn btn-secondary" onclick="closeModal()">Fermer</button>';document.getElementById('modalOverlay').classList.add('show');}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');}
+
+function toast(msg,type='success'){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className=`toast ${type}`;t.innerHTML=`<span style="font-weight:700">${type==='success'?'✓':type==='error'?'✕':'ℹ'}</span><span>${msg}</span>`;c.appendChild(t);setTimeout(()=>{t.style.animation='slideIn .2s reverse';setTimeout(()=>t.remove(),300)},2500);}
+
+function toggleTheme(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');document.getElementById('themeToggle').classList.toggle('dark',!dark);try{localStorage.setItem('tyebara-theme',dark?'light':'dark');}catch(e){}}
+
+(function(){try{const s=localStorage.getItem('tyebara-theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeToggle').classList.add('dark');}}catch(e){}
+renderDash();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeModal();});
+document.getElementById('badge-e').textContent=ENTERPRISES.length;
+document.getElementById('badge-d').textContent=DEMANDEURS.length;
+})();
 </script>
 </body>
 </html>
