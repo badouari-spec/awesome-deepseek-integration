@@ -6,25 +6,26 @@ import asyncio
 from typing import Dict, Any, List, Optional
 from ..config import (
     LLM_PROVIDER, LLM_MODEL, OLLAMA_URL,
-    GROQ_API_KEY, OPENAI_API_KEY, DEEPSEEK_KEY,
+    ANTHROPIC_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, DEEPSEEK_KEY,
     SCORE_WEIGHTS, SCORE_TOP_MATCH, SCORE_BON_MATCH, SCORE_PARTIEL
 )
 
-GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+GROQ_BASE     = "https://api.groq.com/openai/v1"
+OPENAI_BASE   = "https://api.openai.com/v1"
 DEEPSEEK_BASE = "https://api.deepseek.com"
-GROQ_BASE = "https://api.groq.com/openai/v1"
-OPENAI_BASE = "https://api.openai.com/v1"
+CLAUDE_BASE   = "https://api.anthropic.com/v1"
 
 
 # ── LLM Gateway ─────────────────────────────────────────────────────────────
 
 async def llm_complete(messages: List[Dict], model: str = None, temperature: float = 0.1) -> str:
-    """Appel LLM unifié — tente le provider configuré, fallback automatique."""
+    """Appel LLM unifié — Claude en priorité, fallback automatique."""
     provider = LLM_PROVIDER
     m = model or LLM_MODEL
-
     try:
-        if provider == "ollama":
+        if provider == "claude":
+            return await _claude_complete(messages, m, temperature)
+        elif provider == "ollama":
             return await _ollama_complete(messages, m, temperature)
         elif provider == "groq":
             return await _openai_compat_complete(messages, m, GROQ_BASE, GROQ_API_KEY, temperature)
@@ -33,11 +34,45 @@ async def llm_complete(messages: List[Dict], model: str = None, temperature: flo
         elif provider == "deepseek":
             return await _openai_compat_complete(messages, m, DEEPSEEK_BASE + "/v1", DEEPSEEK_KEY, temperature)
     except Exception as e:
-        # Fallback Ollama local si disponible
+        # Fallback Ollama local
         try:
             return await _ollama_complete(messages, "llama3.2:3b", temperature)
         except Exception:
             raise RuntimeError(f"LLM indisponible ({provider}: {e})")
+
+
+async def _claude_complete(messages: List[Dict], model: str, temperature: float) -> str:
+    """Appel API Anthropic Claude."""
+    if not ANTHROPIC_API_KEY:
+        raise RuntimeError("ANTHROPIC_API_KEY non configurée")
+    # Séparer le system message
+    system = ""
+    user_messages = []
+    for m in messages:
+        if m["role"] == "system":
+            system = m["content"]
+        else:
+            user_messages.append(m)
+    payload = {
+        "model": model,
+        "max_tokens": 4096,
+        "temperature": temperature,
+        "messages": user_messages,
+    }
+    if system:
+        payload["system"] = system
+    async with httpx.AsyncClient(timeout=120) as client:
+        r = await client.post(
+            f"{CLAUDE_BASE}/messages",
+            headers={
+                "x-api-key": ANTHROPIC_API_KEY,
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            json=payload,
+        )
+        r.raise_for_status()
+        return r.json()["content"][0]["text"]
 
 
 async def _ollama_complete(messages: List[Dict], model: str, temperature: float) -> str:
@@ -70,6 +105,33 @@ async def _openai_compat_complete(messages, model, base_url, api_key, temperatur
             r = await client.post(f"{base_url}/chat/completions", headers=headers, json=payload)
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
+
+
+async def score_employabilite(demandeur) -> float:
+    """Calcule un score d'employabilité 0-100 par IA pour un demandeur."""
+    prompt = f"""Tu es un expert en emploi africain. Évalue l'employabilité de ce profil sur 100.
+Prends en compte: compétences, expérience, formation, langues, mobilité, situation sociale.
+Réponds UNIQUEMENT avec un JSON: {{"score": <nombre 0-100>, "points_forts": ["..."], "axes_amelioration": ["..."]}}
+
+Profil:
+- Nom: {getattr(demandeur, 'nom', '')} {getattr(demandeur, 'prenom', '')}
+- Métier cible: {getattr(demandeur, 'metier_cible', '')}
+- Années d'expérience: {getattr(demandeur, 'annees_exp', 0)}
+- Niveau d'études: {getattr(demandeur, 'niveau_etudes', '')}
+- Langues: {getattr(demandeur, 'langues', [])}
+- Compétences: {getattr(demandeur, 'competences', [])}
+- Situation: {getattr(demandeur, 'situation_sociale', 'standard')}
+- Mobilité: {getattr(demandeur, 'mobilite', 'locale')}"""
+    try:
+        messages = [
+            {"role": "system", "content": "Tu es un expert RH spécialisé en marché de l'emploi africain."},
+            {"role": "user", "content": prompt},
+        ]
+        raw = await llm_complete(messages, temperature=0.1)
+        data = _extract_json(raw)
+        return float(data.get("score", 50))
+    except Exception:
+        return 50.0
 
 
 def _extract_json(text: str) -> Dict:

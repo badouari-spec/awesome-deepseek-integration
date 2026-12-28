@@ -85,10 +85,13 @@ class Job(Base):
     experience_min  = Column(Integer, default=0)
     education_level = Column(String(100))
     salary_range    = Column(String(100))
+    entreprise_id   = Column(String(36), ForeignKey("entreprises.entreprise_id"), nullable=True)
     status          = Column(String(20), default="active")  # active, closed, draft
+    urgence         = Column(Boolean, default=False)
     created_at      = Column(DateTime, default=datetime.utcnow)
 
     org             = relationship("Organization", back_populates="jobs")
+    entreprise      = relationship("Entreprise", back_populates="offres")
     matches         = relationship("Match", back_populates="job", cascade="all, delete-orphan")
 
 
@@ -206,3 +209,173 @@ class Feedback(Base):
     rating       = Column(Integer, nullable=False)  # 1-5 étoiles
     comment      = Column(Text, default="")
     created_at   = Column(DateTime, default=datetime.utcnow)
+
+
+# ═══════════════════════════════════════════════════════════════
+# BASE ENTREPRISES / EMPLOYEURS
+# ═══════════════════════════════════════════════════════════════
+
+class Entreprise(Base):
+    """Base de données employeurs — PME, multinationales, ONG, services publics"""
+    __tablename__ = "entreprises"
+    entreprise_id = Column(String(36), primary_key=True, default=new_uuid)
+    nom           = Column(String(300), nullable=False)
+    secteur       = Column(String(200))
+    type_org      = Column(String(50), default="privee")
+    # privee | publique | ong | oi | startup | pme | multinationale
+    taille        = Column(String(50))   # micro | pme | eti | grande
+    pays          = Column(String(10), default="CI")
+    ville         = Column(String(100))
+    adresse       = Column(Text)
+    site_web      = Column(String(300))
+    telephone     = Column(String(50))
+    email_rh      = Column(String(200))
+    contact_rh    = Column(String(200))
+    description   = Column(Text)
+    domaines      = Column(JSON, default=list)   # Domaines d'activité
+    postes_types  = Column(JSON, default=list)   # Postes souvent recrutés
+    partenaire     = Column(Boolean, default=False)  # Partenaire officiel
+    logo_url      = Column(String(500))
+    notes_internes= Column(Text, default="")
+    created_at    = Column(DateTime, default=datetime.utcnow)
+    updated_at    = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    offres        = relationship("Job", back_populates="entreprise", cascade="all, delete-orphan")
+
+
+# ═══════════════════════════════════════════════════════════════
+# BASE DEMANDEURS D'EMPLOI (profil enrichi)
+# ═══════════════════════════════════════════════════════════════
+
+class DemandeurEmploi(Base):
+    """Profil complet demandeur d'emploi — au-delà du simple CV"""
+    __tablename__ = "demandeurs_emploi"
+    demandeur_id    = Column(String(36), primary_key=True, default=new_uuid)
+    # Identité
+    nom             = Column(String(200), nullable=False)
+    prenom          = Column(String(200))
+    date_naissance  = Column(DateTime)
+    nationalite     = Column(String(100))
+    pays_residence  = Column(String(10), default="CI")
+    ville           = Column(String(100))
+    telephone       = Column(String(50))
+    email           = Column(String(200))
+    # Situation
+    statut          = Column(String(50), default="en_recherche")
+    # en_recherche | employe | etudiant | migrant | refugie | vulnerabile
+    statut_migratoire = Column(String(100))  # Pour migrants/réfugiés
+    langues         = Column(JSON, default=list)  # [{langue, niveau}]
+    # Profil professionnel
+    metier_cible    = Column(String(200))
+    niveau_etudes   = Column(String(100))
+    annees_exp      = Column(Integer, default=0)
+    competences     = Column(JSON, default=list)
+    secteurs_cibles = Column(JSON, default=list)
+    mobilite        = Column(String(100), default="locale")
+    # locale | nationale | internationale | teletravail
+    disponibilite   = Column(DateTime)
+    pretention_salariale = Column(String(100))
+    # Situation sociale (organisations internationales)
+    situation_sociale = Column(String(100))
+    # standard | vulnerable | handicap | refugie | migrant | retour_migration
+    besoins_specifiques = Column(Text)
+    accompagnement  = Column(JSON, default=list)  # Formations suivies, aides reçues
+    # Suivi
+    conseiller_ref  = Column(String(200))  # Conseiller emploi référent
+    source          = Column(String(100))  # Orienter par qui
+    cv_id           = Column(String(36), ForeignKey("cvs.cv_id"))
+    score_employabilite = Column(Float, default=0.0)
+    notes           = Column(Text, default="")
+    created_at      = Column(DateTime, default=datetime.utcnow)
+    updated_at      = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+# ═══════════════════════════════════════════════════════════════
+# ORGANISATIONS INTERNATIONALES & PROGRAMMES
+# ═══════════════════════════════════════════════════════════════
+
+class OrganisationInternationale(Base):
+    """ONU, ONG, bailleurs de fonds — partenaires pour l'insertion"""
+    __tablename__ = "organisations_internationales"
+    org_id        = Column(String(36), primary_key=True, default=new_uuid)
+    sigle         = Column(String(50), nullable=False)  # UNHCR, OIM, BIT...
+    nom_complet   = Column(String(500))
+    type_org      = Column(String(100))
+    # onu | ong_internationale | ong_locale | bailleur | gouvernement
+    pays          = Column(JSON, default=list)  # Pays d'intervention
+    focus         = Column(JSON, default=list)
+    # emploi | migration | refugies | formation | genre | jeunesse | vulnerables
+    contact_focal = Column(String(200))
+    email         = Column(String(200))
+    site_web      = Column(String(300))
+    description   = Column(Text)
+    actif         = Column(Boolean, default=True)
+    created_at    = Column(DateTime, default=datetime.utcnow)
+
+    programmes    = relationship("ProgrammeInsertion", back_populates="organisation",
+                                  cascade="all, delete-orphan")
+
+
+class ProgrammeInsertion(Base):
+    """Programmes d'insertion, formation, opportunités pour populations cibles"""
+    __tablename__ = "programmes_insertion"
+    programme_id  = Column(String(36), primary_key=True, default=new_uuid)
+    org_id        = Column(String(36), ForeignKey("organisations_internationales.org_id"))
+    titre         = Column(String(300), nullable=False)
+    description   = Column(Text)
+    type_programme= Column(String(100))
+    # emploi | formation | stage | entrepreneuriat | accompagnement | protection
+    cible         = Column(JSON, default=list)
+    # migrants | refugies | femmes | jeunes | handicapes | retour_migration
+    pays_cibles   = Column(JSON, default=list)
+    criteres_eligibilite = Column(Text)
+    avantages     = Column(JSON, default=list)
+    # bourse | allocation | formation_gratuite | placement | logement
+    date_debut    = Column(DateTime)
+    date_fin      = Column(DateTime)
+    places_dispo  = Column(Integer)
+    contact       = Column(String(200))
+    lien          = Column(String(500))
+    statut        = Column(String(50), default="ouvert")
+    # ouvert | ferme | a_venir
+    created_at    = Column(DateTime, default=datetime.utcnow)
+
+    organisation  = relationship("OrganisationInternationale", back_populates="programmes")
+    candidatures  = relationship("CandidatureProgramme", back_populates="programme",
+                                  cascade="all, delete-orphan")
+
+
+class CandidatureProgramme(Base):
+    """Suivi candidature d'un demandeur à un programme"""
+    __tablename__ = "candidatures_programmes"
+    cand_id       = Column(String(36), primary_key=True, default=new_uuid)
+    programme_id  = Column(String(36), ForeignKey("programmes_insertion.programme_id"))
+    demandeur_id  = Column(String(36), ForeignKey("demandeurs_emploi.demandeur_id"))
+    statut        = Column(String(50), default="soumise")
+    # soumise | en_cours | acceptee | refusee | liste_attente
+    date_soumission = Column(DateTime, default=datetime.utcnow)
+    notes_suivi   = Column(Text, default="")
+    conseiller    = Column(String(200))
+
+    programme     = relationship("ProgrammeInsertion", back_populates="candidatures")
+
+
+# ═══════════════════════════════════════════════════════════════
+# SUIVI DE CAS (Case Management — ONG/OI)
+# ═══════════════════════════════════════════════════════════════
+
+class SuiviCase(Base):
+    """Suivi individualisé pour populations vulnérables"""
+    __tablename__ = "suivis_cases"
+    case_id       = Column(String(36), primary_key=True, default=new_uuid)
+    demandeur_id  = Column(String(36), ForeignKey("demandeurs_emploi.demandeur_id"))
+    conseiller    = Column(String(200))
+    org_id        = Column(String(36), ForeignKey("organisations_internationales.org_id"))
+    type_suivi    = Column(String(100))
+    # emploi | formation | psychosocial | juridique | logement | sante
+    etape_actuelle= Column(String(200))
+    plan_action   = Column(JSON, default=list)  # [{etape, deadline, statut}]
+    historique    = Column(JSON, default=list)  # [{date, action, resultat}]
+    priorite      = Column(String(20), default="normale")  # urgente | haute | normale | basse
+    created_at    = Column(DateTime, default=datetime.utcnow)
+    updated_at    = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

@@ -40,17 +40,23 @@ app.add_middleware(
 )
 
 # ── Routers ───────────────────────────────────────────────────────
-from .routers.cv_router       import router as cv_router
-from .routers.job_router      import router as job_router
-from .routers.match_router    import router as match_router
-from .routers.settings_router import router as settings_router
-from .routers.learning_router import router as learning_router
+from .routers.cv_router           import router as cv_router
+from .routers.job_router          import router as job_router
+from .routers.match_router        import router as match_router
+from .routers.settings_router     import router as settings_router
+from .routers.learning_router     import router as learning_router
+from .routers.entreprise_router   import router as entreprise_router
+from .routers.demandeur_router    import router as demandeur_router
+from .routers.organisation_router import router as organisation_router
 
 app.include_router(cv_router)
 app.include_router(job_router)
 app.include_router(match_router)
 app.include_router(settings_router)
 app.include_router(learning_router)
+app.include_router(entreprise_router)
+app.include_router(demandeur_router)
+app.include_router(organisation_router)
 
 # ── Frontend statique ─────────────────────────────────────────────
 if FRONTEND_DIR.exists():
