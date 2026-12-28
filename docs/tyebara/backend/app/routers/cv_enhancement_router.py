@@ -9,7 +9,7 @@ from ..services.cv_enhancement_service import (
     optimize_for_job,
     get_templates_list,
 )
-from ..services.parser_service import parse_document
+from ..services.parser_service import extract_text as parse_document
 
 router = APIRouter(prefix="/api/cv-enhance", tags=["CV Enhancement"])
 
