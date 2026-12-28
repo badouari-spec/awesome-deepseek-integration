@@ -51,6 +51,9 @@ from .routers.organisation_router    import router as organisation_router
 from .routers.google_drive_router    import router as drive_router
 from .routers.cv_enhancement_router  import router as cv_enhance_router
 from .routers.agent_router           import router as agent_router
+from .routers.intelligence_router    import router as intelligence_router
+from .routers.ollama_router          import router as ollama_router
+from .routers.database_router        import router as database_router
 
 app.include_router(cv_router)
 app.include_router(job_router)
@@ -63,6 +66,9 @@ app.include_router(organisation_router)
 app.include_router(drive_router)
 app.include_router(cv_enhance_router)
 app.include_router(agent_router)
+app.include_router(intelligence_router)
+app.include_router(ollama_router)
+app.include_router(database_router)
 
 # ── Frontend statique ─────────────────────────────────────────────
 if FRONTEND_DIR.exists():

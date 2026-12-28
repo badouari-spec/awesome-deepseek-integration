@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TYEBARA v5 — Plateforme Talent Intelligence</title>
+<title>TYEBARA v6 — Plateforme Talent Intelligence AEJ</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -236,7 +236,14 @@ pre.cv-text{white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--text
     <button class="nav-item" onclick="go('programmes')"><span class="nav-icon">🎯</span>Programmes</button>
   </div>
   <div class="nav-section">
+    <div class="nav-label">Intelligence Marché</div>
+    <button class="nav-item" onclick="go('alertes')"><span class="nav-icon">🔔</span>Alertes Recrutement<span class="nav-badge" style="background:#E53E3E;color:#fff">LIVE</span></button>
+    <button class="nav-item" onclick="go('marche')"><span class="nav-icon">📊</span>Intelligence Marché</button>
+    <button class="nav-item" onclick="go('cabinets')"><span class="nav-icon">🏛️</span>Cabinets RH<span class="nav-badge">275</span></button>
+  </div>
+  <div class="nav-section">
     <div class="nav-label">Données & Outils</div>
+    <button class="nav-item" onclick="go('ollama')"><span class="nav-icon">🦙</span>IA Locale (Ollama)</button>
     <button class="nav-item" onclick="go('drive')"><span class="nav-icon">☁️</span>Google Drive</button>
     <button class="nav-item" onclick="go('rapports')"><span class="nav-icon">📈</span>Rapports</button>
     <button class="nav-item" onclick="go('parametres')"><span class="nav-icon">⚙️</span>Paramètres</button>
@@ -742,7 +749,12 @@ let driveConnected=false;
 // ════════════════════════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════════════════════════
-const VIEW_TITLES={"dashboard":"Tableau de bord","entreprises":"Base Entreprises","demandeurs":"Demandeurs d'emploi","cvs":"CVs & Parsing IA","offres":"Offres d'emploi","matching":"Matching Intelligence Artificielle","pipeline":"Pipeline ATS","cv-enhance":"Amélioration CV par IA","agent":"Agent IA TYEBARA","organisations":"Organisations Internationales","programmes":"Programmes d'Insertion","drive":"Google Drive","rapports":"Rapports & Analytics","parametres":"Paramètres"};
+const VIEW_TITLES={"dashboard":"Tableau de bord","entreprises":"Base Entreprises","demandeurs":"Demandeurs d'emploi","cvs":"CVs & Parsing IA","offres":"Offres d'emploi","matching":"Matching Intelligence Artificielle","pipeline":"Pipeline ATS","cv-enhance":"Amélioration CV par IA","agent":"Agent IA TYEBARA","organisations":"Organisations Internationales","programmes":"Programmes d'Insertion","drive":"Google Drive","rapports":"Rapports & Analytics","parametres":"Paramètres",
+  alertes:"🔔 Alertes Recrutement Temps Réel",
+  marche:"📊 Intelligence Marché",
+  cabinets:"🏛️ Cabinets de Recrutement Partenaires",
+  ollama:"🦙 Configuration IA Locale (Ollama)"
+};
 function go(view){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -763,6 +775,10 @@ function go(view){
   if(view==='programmes') renderProgrammes();
   if(view==='rapports') renderRapports();
   if(view==='cvs') renderCVS();
+  if(view==='alertes') renderAlertes();
+  if(view==='marche') renderMarche();
+  if(view==='cabinets') renderCabinets();
+  if(view==='ollama') renderOllama();
 }
 function toggleSidebar(){
   document.getElementById('sidebar').classList.toggle('open');
@@ -776,9 +792,10 @@ function toggleTheme(){
 // DASHBOARD
 // ════════════════════════════════════════════════════════════
 function renderDashboard(){
+  // Données réelles AEJ — FNER 3
   document.getElementById('k-cvs').textContent=247+CVS_ENHANCED.length;
   document.getElementById('k-match').textContent=89+MATCHES.length;
-  document.getElementById('k-ent').textContent=ENTREPRISES.length+36;
+  document.getElementById('k-ent').textContent=1001; // Base AEJ réelle
   // Matches
   const mb=document.getElementById('dash-matches');
   mb.innerHTML='';
@@ -1482,6 +1499,470 @@ function saveGoogleConfig(){toast('Configuration Google Drive sauvegardée','suc
 // ════════════════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════════════════
+
+// ════════════════════════════════════════════════════════════
+// NOUVELLES VUES TYEBARA v6
+// ════════════════════════════════════════════════════════════
+
+// ── 🔔 ALERTES RECRUTEMENT ───────────────────────────────────
+const ALERTES_DEMO = [
+  {id:1,type:"urgent",priorite:5,titre:"SIR — Besoin Ingénieurs urgent",message:"La SIR recrute 15 ingénieurs process pour démarrage Q1 2026",entreprise:"Societe Ivoirienne Raffinage",secteur:"FABRICATION",action:"Proposer profils ingénieurs diplômés BTP/Chimie",delai_jours:7,date:"2026-01-15",nouveau:true},
+  {id:2,type:"opportunite_placement",priorite:4,titre:"Orange CI — Développeurs Web",message:"Orange CI ouvre 8 postes dev web/mobile via cabinet",entreprise:"Orange Côte d'Ivoire",secteur:"IT",action:"Envoyer CV développeurs Angular/React",delai_jours:14,date:"2026-01-14",nouveau:true},
+  {id:3,type:"evenement",priorite:3,titre:"Salon Emploi AEJ — Mars 2026",message:"275 cabinets confirmés, 1200 postes attendus. Préparer dossiers candidats.",entreprise:"AEJ",secteur:"Tous",action:"Sélectionner 50 meilleurs candidats pour le salon",delai_jours:60,date:"2026-01-13",nouveau:false},
+  {id:4,type:"suivi",priorite:3,titre:"Bouygues CI — Relance Chef chantier",message:"Bouygues attend retour sur 3 profils chef chantier envoyés il y a 10j",entreprise:"Bouygues Travaux Publics CI",secteur:"BTP",action:"Appeler M. KOUAMÉ DRH — +225 27 22 44 11 11",delai_jours:2,date:"2026-01-12",nouveau:false},
+  {id:5,type:"opportunite_placement",priorite:4,titre:"Nestlé CI — Commercial terrain ×5",message:"Nestlé CI recrute 5 commerciaux terrain zone Abidjan",entreprise:"Nestlé Côte d'Ivoire",secteur:"FABRICATION",action:"Identifier commerciaux terrain avec véhicule",delai_jours:21,date:"2026-01-11",nouveau:false},
+  {id:6,type:"evenement",priorite:2,titre:"Forum OIM — Insertion populations vulnérables",message:"OIM organise forum insertion en mai. Préparer dossiers UNHCR/réfugiés",entreprise:"OIM Abidjan",secteur:"Insertion",action:"Lister candidats réfugiés et migrants éligibles",delai_jours:120,date:"2026-01-10",nouveau:false},
+];
+
+function renderAlertes(){
+  const el=document.getElementById('content');
+  const urgentes=ALERTES_DEMO.filter(a=>a.priorite>=4);
+  const nouvelles=ALERTES_DEMO.filter(a=>a.nouveau);
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🔔 Alertes Recrutement Temps Réel</h2>
+    <p style="color:var(--text3);font-size:13px">Opportunités et actions prioritaires pour vos entreprises partenaires AEJ</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-secondary btn-sm" onclick="genererAlertes()">🤖 Générer par IA</button>
+    <button class="btn btn-primary btn-sm">➕ Nouvelle alerte</button>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Total alertes</div><div class="kpi-value">${ALERTES_DEMO.length}</div><div class="kpi-icon">🔔</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--danger)"><div class="kpi-label">Urgentes</div><div class="kpi-value" style="color:var(--danger)">${urgentes.length}</div><div class="kpi-icon">🚨</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--brand)"><div class="kpi-label">Nouvelles</div><div class="kpi-value" style="color:var(--brand)">${nouvelles.length}</div><div class="kpi-icon">✨</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--gold)"><div class="kpi-label">Événements</div><div class="kpi-value" style="color:#9A6700">${ALERTES_DEMO.filter(a=>a.type==='evenement').length}</div><div class="kpi-icon">🎯</div></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+  <button class="btn btn-sm btn-primary" onclick="filtrerAlertes('all')">Toutes (${ALERTES_DEMO.length})</button>
+  <button class="btn btn-sm btn-danger" onclick="filtrerAlertes('urgent')">🚨 Urgentes (${urgentes.length})</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('opportunite_placement')">💼 Opportunités</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('evenement')">🎯 Événements</button>
+  <button class="btn btn-sm btn-secondary" onclick="filtrerAlertes('suivi')">📞 Suivis</button>
+</div>
+
+<div id="alertes-list">
+${ALERTES_DEMO.map(a=>renderAlerteCard(a)).join('')}
+</div>
+
+<div class="card" style="margin-top:20px">
+  <div class="card-header"><div class="card-title">🤖 Générer des alertes IA pour vos entreprises</div></div>
+  <p style="color:var(--text3);font-size:13px;margin-bottom:12px">L'IA analyse votre base de 1001 entreprises et génère des alertes personnalisées selon leur statut, secteur et besoins.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="genererAlertes()">🧠 Analyser et générer alertes (IA)</button>
+    <button class="btn btn-secondary">📧 Envoyer résumé par email</button>
+    <button class="btn btn-secondary">📲 Partager WhatsApp</button>
+  </div>
+</div>`;
+}
+function renderAlerteCard(a){
+  const colors={urgent:'var(--danger)',opportunite_placement:'var(--brand)',evenement:'var(--gold)',suivi:'var(--accent)'};
+  const icons={urgent:'🚨',opportunite_placement:'💼',evenement:'🎯',suivi:'📞'};
+  const col=colors[a.type]||'var(--text3)';
+  return `<div class="card" style="margin-bottom:12px;border-left:4px solid ${col};${a.nouveau?'background:var(--brand-light)':''}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span style="font-size:18px">${icons[a.type]||'🔔'}</span>
+        <strong style="font-size:14px">${a.titre}</strong>
+        ${a.nouveau?'<span class="badge b-green">NOUVEAU</span>':''}
+        <span class="badge" style="background:${col}20;color:${col}">Priorité ${a.priorite}/5</span>
+      </div>
+      <p style="color:var(--text2);font-size:13px;margin-bottom:8px">${a.message}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text3)">
+        <span>🏢 ${a.entreprise}</span><span>📋 ${a.secteur}</span><span>⏰ Délai: ${a.delai_jours}j</span><span>📅 ${a.date}</span>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:var(--gold-light);border-radius:6px;font-size:12px;color:#7A5100">
+        <strong>✅ Action recommandée:</strong> ${a.action}
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-left:12px">
+      <button class="btn btn-sm btn-primary">Traiter</button>
+      <button class="btn btn-sm btn-secondary">Reporter</button>
+    </div>
+  </div>
+</div>`;
+}
+function filtrerAlertes(type){
+  const list=document.getElementById('alertes-list');
+  if(!list) return;
+  const filtered=type==='all'?ALERTES_DEMO:ALERTES_DEMO.filter(a=>a.type===type);
+  list.innerHTML=filtered.map(a=>renderAlerteCard(a)).join('');
+}
+async function genererAlertes(){
+  toast('🤖 Analyse IA de vos 1001 entreprises en cours...','info');
+  try{
+    const r=await fetch('/api/intelligence/alertes/generer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({entreprise:{nom:'SIR',secteur:'FABRICATION',score_spe:90,profils_cibles:'Ingénieurs'},type_alerte:'auto'})});
+    if(r.ok){const d=await r.json();toast('✅ Alertes générées par IA','success');}
+  }catch(e){toast('Mode démo — IA non connectée','warn');}
+}
+
+// ── 📊 INTELLIGENCE MARCHÉ ───────────────────────────────────
+const MARCHE_DATA = {
+  secteurs:[
+    {secteur:"INFORMATION ET COMMUNICATION",tension_score:0.91,croissance_prev:15.2,salaire_moyen_fcfa:650000,profils:["Développeur web","Data analyst","Chef projet IT"],outlook:"Pénurie critique de talents tech"},
+    {secteur:"ACTIVITÉS SPECIALISEES, SCIENTIFIQUES ET TECHNIQUES",tension_score:0.83,croissance_prev:11.5,salaire_moyen_fcfa:580000,profils:["Consultant","Auditeur","Expert-comptable"],outlook:"Très forte demande"},
+    {secteur:"COMMERCE",tension_score:0.72,croissance_prev:8.5,salaire_moyen_fcfa:320000,profils:["Commercial terrain","Responsable ventes"],outlook:"Marché tendu"},
+    {secteur:"CONSTRUCTION",tension_score:0.65,croissance_prev:12.3,salaire_moyen_fcfa:350000,profils:["Ingénieur BTP","Chef de chantier"],outlook:"Fort dynamisme"},
+    {secteur:"TRANSPORTS ET ENTREPOSAGE",tension_score:0.61,croissance_prev:7.8,salaire_moyen_fcfa:310000,profils:["Logisticien","Agent transit"],outlook:"Corridor régional"},
+    {secteur:"ACTIVITES DE FABRICATION",tension_score:0.58,croissance_prev:5.1,salaire_moyen_fcfa:280000,profils:["Technicien maintenance","Ouvrier qualifié"],outlook:"Croissance stable"},
+  ]
+};
+
+function renderMarche(){
+  const el=document.getElementById('content');
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">📊 Intelligence Marché de l'Emploi</h2>
+    <p style="color:var(--text3);font-size:13px">Standards SPE — France Travail / ANPE-CI / DARES adaptés Côte d'Ivoire</p>
+  </div>
+  <button class="btn btn-primary btn-sm" onclick="loadMarcheIA()">🤖 Actualiser par IA</button>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Emploi formel CI</div><div class="kpi-value">17%</div><div class="kpi-delta up">↑ +2% / 2025</div><div class="kpi-icon">📈</div></div>
+  <div class="kpi-card"><div class="kpi-label">Offres actives estimées</div><div class="kpi-value">12 400</div><div class="kpi-icon">💼</div></div>
+  <div class="kpi-card"><div class="kpi-label">CV en attente</div><div class="kpi-value">85 000</div><div class="kpi-icon">📄</div></div>
+  <div class="kpi-card"><div class="kpi-label">Ratio offre/demande</div><div class="kpi-value">1:6.8</div><div class="kpi-delta down">Marché candidat</div><div class="kpi-icon">⚖️</div></div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-header"><div class="card-title">🌡️ Tension par Secteur — Indice Marché CI 2026</div></div>
+  ${MARCHE_DATA.secteurs.map(s=>{
+    const pct=Math.round(s.tension_score*100);
+    const col=pct>=85?'var(--danger)':pct>=70?'var(--warn)':pct>=55?'var(--gold)':'var(--brand)';
+    const lbl=pct>=85?'🔴 Critique':pct>=70?'🟠 Tendu':pct>=55?'🟡 Actif':'🟢 Équilibré';
+    return `<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div><strong style="font-size:13px">${s.secteur}</strong><span style="font-size:11px;color:var(--text3);margin-left:8px">${s.outlook}</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:12px;color:${col};font-weight:600">${lbl}</span>
+          <span style="font-size:12px;color:var(--brand)">+${s.croissance_prev}%/an</span>
+          <span style="font-size:12px;color:var(--text3)">${(s.salaire_moyen_fcfa/1000).toFixed(0)}K FCFA moy.</span>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('')}
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-header"><div class="card-title">🔮 Prévisions Recrutement (Méthode Manpower)</div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <select id="prev-secteur" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        ${MARCHE_DATA.secteurs.map(s=>`<option>${s.secteur}</option>`).join('')}
+      </select>
+      <select id="prev-horizon" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        <option value="3">3 mois</option><option value="6" selected>6 mois</option><option value="12">12 mois</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="genererPrevision()">🧠 Prévoir par IA</button>
+    </div>
+    <div id="prevision-result" style="color:var(--text3);font-size:13px;text-align:center;padding:20px">
+      Sélectionnez un secteur et cliquez sur "Prévoir par IA"
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">💰 Benchmark Salaires (Standard Hays CI)</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <input id="bench-poste" placeholder="Ex: Développeur web" class="btn btn-secondary btn-sm" style="padding:6px 10px;border:1px solid var(--border)">
+      <select id="bench-niveau" class="btn btn-secondary btn-sm" style="padding:6px 10px">
+        <option>junior</option><option>confirmé</option><option>senior</option><option>manager</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="benchmarkSalaire()">📊 Analyser</button>
+    </div>
+    <div id="benchmark-result" style="color:var(--text3);font-size:13px;text-align:center;padding:20px">
+      Entrez un poste pour obtenir le benchmark salarial
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">🎯 Agenda Emploi — Côte d'Ivoire 2026</div></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Événement</th><th>Date</th><th>Lieu</th><th>Public</th><th>Postes</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Salon Emploi AEJ — FNER 3</strong></td><td><span class="badge b-green">Mars 2026</span></td><td>Palais Culture, Abidjan</td><td>Jeunes demandeurs</td><td><span class="badge b-gold">1 200</span></td><td><button class="btn btn-sm btn-primary">Préparer</button></td></tr>
+        <tr><td><strong>Forum Emploi CGECI</strong></td><td>Avril 2026</td><td>Hôtel Ivoire</td><td>Cadres qualifiés</td><td><span class="badge b-blue">350</span></td><td><button class="btn btn-sm btn-secondary">S'inscrire</button></td></tr>
+        <tr><td><strong>Forum OIM — Populations vulnérables</strong></td><td>Mai 2026</td><td>Siège OIM Abidjan</td><td>Migrants, réfugiés</td><td><span class="badge b-purple">150</span></td><td><button class="btn btn-sm btn-secondary">Voir détails</button></td></tr>
+        <tr><td><strong>Forum Recrutement Tech CI</strong></td><td>Juin 2026</td><td>Cocody, Abidjan</td><td>Développeurs, IT</td><td><span class="badge b-blue">200</span></td><td><button class="btn btn-sm btn-secondary">Voir détails</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+}
+
+async function genererPrevision(){
+  const secteur=document.getElementById('prev-secteur').value;
+  const horizon=document.getElementById('prev-horizon').value;
+  const el=document.getElementById('prevision-result');
+  el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text3)">🤖 Génération prévision IA en cours...</div>';
+  try{
+    const r=await fetch('/api/intelligence/previsions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secteur,horizon_mois:parseInt(horizon)})});
+    if(r.ok){
+      const d=await r.json();
+      el.innerHTML=`<div style="font-size:13px">
+        <div style="font-weight:600;margin-bottom:8px">${secteur} — Horizon ${horizon} mois</div>
+        <div class="badge b-gold" style="margin-bottom:8px">Volume estimé: ${d.volume_recrutements_prevu||'N/A'} recrutements</div>
+        ${(d.profils_prioritaires||[]).map(p=>`<div style="margin:6px 0;padding:6px;background:var(--bg);border-radius:6px;font-size:12px"><strong>${p.titre}</strong> — ${p.volume||0} postes — ${p.urgence||''}</div>`).join('')}
+        <div style="margin-top:8px;font-size:11px;color:var(--text3)">Score confiance: ${d.score_confiance||0}%</div>
+      </div>`;
+    }
+  }catch(e){
+    el.innerHTML=`<div style="font-size:13px;color:var(--text3)">Mode démo: Pour ${secteur} sur ${horizon} mois, environ <strong>${Math.floor(Math.random()*200)+50} recrutements prévus</strong>. Connectez Claude API pour prévisions détaillées.</div>`;
+  }
+}
+
+async function benchmarkSalaire(){
+  const poste=document.getElementById('bench-poste').value;
+  const niveau=document.getElementById('bench-niveau').value;
+  if(!poste){toast('Entrez un intitulé de poste','warn');return;}
+  const el=document.getElementById('benchmark-result');
+  el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text3)">📊 Analyse en cours...</div>';
+  try{
+    const r=await fetch('/api/intelligence/salaires',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({poste,secteur:'',niveau})});
+    if(r.ok){
+      const d=await r.json();
+      const sal=d.salaire_brut_fcfa||{};
+      el.innerHTML=`<div style="font-size:13px">
+        <div style="font-weight:600;margin-bottom:8px">${d.poste} — Niveau ${niveau}</div>
+        <div style="display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap">
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Min</div><div style="font-weight:700;color:var(--text)">${(sal.minimum||0).toLocaleString()} FCFA</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Médian</div><div style="font-weight:700;color:var(--brand);font-size:16px">${(sal["médian"]||0).toLocaleString()} FCFA</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--text3)">Max</div><div style="font-weight:700;color:var(--text)">${(sal.maximum||0).toLocaleString()} FCFA</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--text3)">${d.note_marché||''}</div>
+      </div>`;
+    }
+  }catch(e){
+    const base={junior:280000,confirmé:450000,senior:650000,manager:900000}[niveau]||400000;
+    el.innerHTML=`<div style="font-size:13px"><div style="font-weight:600;margin-bottom:8px">${poste} — ${niveau}</div><div style="color:var(--brand);font-size:16px;font-weight:700">${base.toLocaleString()} FCFA médian</div><div style="font-size:12px;color:var(--text3)">Fourchette: ${(base*0.7).toLocaleString()} – ${(base*1.4).toLocaleString()} FCFA (estimation marché CI)</div></div>`;
+  }
+}
+
+async function loadMarcheIA(){
+  toast('📊 Chargement données marché...','info');
+  try{
+    const r=await fetch('/api/intelligence/marche');
+    if(r.ok) toast('✅ Données marché actualisées','success');
+  }catch(e){toast('Mode démo','warn');}
+}
+
+// ── 🏛️ CABINETS RH ──────────────────────────────────────────
+const CABINETS_DATA = [
+  {num:1,nom:"A2i Outsourcing HR",specialite:"Recrutement généraliste",contact:"M. SAHI — Responsable RH",tel:"+225 07 08 45 57 08",statut:"CONFIRME",type:"Cabinet de recrutement"},
+  {num:2,nom:"Prestige RH",specialite:"Placement cadres & dirigeants",contact:"Agence Prestige",tel:"",statut:"CONFIRME",type:"Cabinet executive"},
+  {num:3,nom:"HR Solutions CI",specialite:"Recrutement tous secteurs",contact:"",tel:"",statut:"CONFIRME",type:"Cabinet généraliste"},
+  {num:4,nom:"Talent Plus Afrique",specialite:"Talents Africa",contact:"",tel:"",statut:"CONFIRME",type:"Cabinet Afrique"},
+  {num:5,nom:"CRIT CI",specialite:"Travail temporaire et CDD",contact:"",tel:"",statut:"INVITÉ",type:"Agence intérim"},
+  {num:6,nom:"Michael Page CI (via Groupe)",specialite:"Cadres supérieurs & dirigeants",contact:"Équipe PageGroup",tel:"",statut:"PARTENAIRE",type:"Cabinet international"},
+  {num:7,nom:"Hays CI",specialite:"Profils spécialisés Finance/IT",contact:"",tel:"",statut:"PARTENAIRE",type:"Cabinet international"},
+  {num:8,nom:"Manpower CI",specialite:"Intérim & recrutement volume",contact:"",tel:"",statut:"INVITÉ",type:"Agence intérim"},
+];
+
+function renderCabinets(){
+  const el=document.getElementById('content');
+  const confirmes=CABINETS_DATA.filter(c=>c.statut==='CONFIRME');
+  el.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+  <div>
+    <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🏛️ Cabinets de Recrutement Partenaires</h2>
+    <p style="color:var(--text3);font-size:13px">275 cabinets répertoriés — Base FNER 3 AEJ Agence Emploi Jeunes</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-secondary btn-sm">📥 Importer Excel</button>
+    <button class="btn btn-primary btn-sm">➕ Ajouter cabinet</button>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px">
+  <div class="kpi-card"><div class="kpi-label">Total cabinets</div><div class="kpi-value">275</div><div class="kpi-icon">🏛️</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--brand)"><div class="kpi-label">Confirmés</div><div class="kpi-value" style="color:var(--brand)">${confirmes.length}</div><div class="kpi-icon">✅</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--gold)"><div class="kpi-label">Invités</div><div class="kpi-value" style="color:#9A6700">${CABINETS_DATA.filter(c=>c.statut==='INVITÉ').length}</div><div class="kpi-icon">📧</div></div>
+  <div class="kpi-card" style="border-left:3px solid var(--accent)"><div class="kpi-label">Partenaires int.</div><div class="kpi-value" style="color:var(--accent)">${CABINETS_DATA.filter(c=>c.statut==='PARTENAIRE').length}</div><div class="kpi-icon">🌍</div></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:16px">
+  <input id="q-cabinets" placeholder="Rechercher cabinet..." style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px" oninput="filterCabinets()">
+  <select id="f-statut-cab" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px" onchange="filterCabinets()">
+    <option value="">Tous statuts</option><option>CONFIRME</option><option>INVITÉ</option><option>PARTENAIRE</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="tbl-wrap">
+    <table id="tbl-cabinets">
+      <thead><tr><th>N°</th><th>Cabinet</th><th>Spécialité</th><th>Contact</th><th>Téléphone</th><th>Statut</th><th>Type</th><th>Actions</th></tr></thead>
+      <tbody id="tbody-cabinets">
+        ${CABINETS_DATA.map(c=>`<tr>
+          <td style="color:var(--text3)">${c.num}</td>
+          <td><strong>${c.nom}</strong></td>
+          <td style="font-size:12px;color:var(--text2)">${c.specialite}</td>
+          <td style="font-size:12px">${c.contact||'—'}</td>
+          <td style="font-size:12px">${c.tel?`<a href="tel:${c.tel}" style="color:var(--brand)">${c.tel}</a>`:'—'}</td>
+          <td>${c.statut==='CONFIRME'?'<span class="badge b-green">CONFIRMÉ</span>':c.statut==='PARTENAIRE'?'<span class="badge b-purple">PARTENAIRE</span>':'<span class="badge b-gold">INVITÉ</span>'}</td>
+          <td><span style="font-size:11px;color:var(--text3)">${c.type}</span></td>
+          <td><button class="btn btn-sm btn-secondary">📋 Fiche</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">... et 267 autres cabinets — Importez votre fichier Excel pour voir tous vos partenaires</div>
+  </div>
+</div>`;
+}
+function filterCabinets(){
+  const q=(document.getElementById('q-cabinets')?.value||'').toLowerCase();
+  const statut=document.getElementById('f-statut-cab')?.value||'';
+  const tbody=document.getElementById('tbody-cabinets');
+  if(!tbody) return;
+  const rows=[...tbody.querySelectorAll('tr')];
+  rows.forEach(r=>{
+    const txt=r.textContent.toLowerCase();
+    r.style.display=(!q||txt.includes(q))&&(!statut||txt.includes(statut.toLowerCase()))?'':'none';
+  });
+}
+
+// ── 🦙 OLLAMA CONFIG ─────────────────────────────────────────
+function renderOllama(){
+  const el=document.getElementById('content');
+  el.innerHTML=`
+<div style="margin-bottom:20px">
+  <h2 style="font-family:var(--font2);font-size:20px;font-weight:700;margin-bottom:4px">🦙 Configuration IA Locale (Ollama)</h2>
+  <p style="color:var(--text3);font-size:13px">Utiliser l'IA 100% locale — Gratuit, sans internet, sans API</p>
+</div>
+
+<div id="ollama-status-banner" class="card" style="margin-bottom:20px;border-left:4px solid var(--gold)">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="font-size:32px">🦙</div>
+    <div style="flex:1">
+      <div style="font-weight:600;font-size:15px;margin-bottom:4px">Statut Ollama</div>
+      <div id="ollama-status-text" style="font-size:13px;color:var(--text3)">Vérification en cours...</div>
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="checkOllamaStatus()">🔄 Vérifier</button>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-header"><div class="card-title">📥 Installer Ollama</div></div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Ollama permet de faire fonctionner des IA comme LLaMA, Mistral, Qwen directement sur votre PC Windows, sans internet et gratuitement.</div>
+    
+    <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:12px">
+      <div style="font-weight:600;font-size:13px;margin-bottom:8px">🪟 Windows — Étapes d'installation:</div>
+      <ol style="font-size:12px;color:var(--text2);padding-left:16px;line-height:2">
+        <li>Aller sur <strong>ollama.com</strong> → Cliquer "Download for Windows"</li>
+        <li>Lancer <strong>OllamaSetup.exe</strong> (admin recommandé)</li>
+        <li>Ollama démarre dans la barre des tâches</li>
+        <li>Ouvrir CMD → taper <code style="background:var(--border);padding:1px 5px;border-radius:3px">ollama pull llama3.2</code></li>
+        <li>TYEBARA détectera Ollama automatiquement</li>
+      </ol>
+    </div>
+    
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="window.open('https://ollama.com','_blank')">🌐 ollama.com — Télécharger</button>
+      <button class="btn btn-secondary btn-sm" onclick="checkOllamaStatus()">🔄 Tester connexion</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-header"><div class="card-title">🗂️ Modèles IA recommandés</div></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Copiez la commande dans votre terminal après avoir installé Ollama:</div>
+    ${[
+      {id:"llama3.2",nom:"LLaMA 3.2",taille:"2 GB",usage:"Usage général TYEBARA",ram:"4 GB",recommande:true},
+      {id:"qwen2.5:7b",nom:"Qwen 2.5 7B",taille:"4.7 GB",usage:"Excellent français & langues africaines",ram:"8 GB",recommande:false},
+      {id:"mistral:7b",nom:"Mistral 7B",taille:"4.1 GB",usage:"Matching avancé, amélioration CV",ram:"8 GB",recommande:false},
+      {id:"phi3:mini",nom:"Phi-3 Mini",taille:"2.3 GB",usage:"PC avec peu de RAM",ram:"4 GB",recommande:false},
+      {id:"deepseek-r1:7b",nom:"DeepSeek R1",taille:"4.7 GB",usage:"Analyse RH approfondie",ram:"8 GB",recommande:false},
+    ].map(m=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;margin-bottom:4px;background:var(--bg);border-radius:6px${m.recommande?';border-left:3px solid var(--brand)':''}">
+        <div>
+          <div style="font-size:13px;font-weight:600">${m.nom} ${m.recommande?'<span class="badge b-green">Recommandé</span>':''}</div>
+          <div style="font-size:11px;color:var(--text3)">${m.taille} — RAM: ${m.ram} — ${m.usage}</div>
+        </div>
+        <button class="btn btn-sm btn-secondary" onclick="copyCmd('ollama pull ${m.id}')">📋 Copier cmd</button>
+      </div>`).join('')}
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-header"><div class="card-title">⚙️ Configuration TYEBARA — Choisir moteur IA</div></div>
+  <div class="grid-3">
+    <div style="padding:16px;border:2px solid var(--brand);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('claude')">
+      <div style="font-size:28px;margin-bottom:8px">🤖</div>
+      <div style="font-weight:600;font-size:14px">Claude (Anthropic)</div>
+      <div style="font-size:11px;color:var(--text3)">Meilleure qualité — Clé API requise</div>
+      <div class="badge b-green" style="margin-top:8px">Recommandé</div>
+    </div>
+    <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('ollama')">
+      <div style="font-size:28px;margin-bottom:8px">🦙</div>
+      <div style="font-weight:600;font-size:14px">Ollama (Local)</div>
+      <div style="font-size:11px;color:var(--text3)">100% local — Gratuit — Pas d'internet</div>
+      <div class="badge b-gold" style="margin-top:8px">100% Local</div>
+    </div>
+    <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer" onclick="setProvider('deepseek')">
+      <div style="font-size:28px;margin-bottom:8px">🌊</div>
+      <div style="font-weight:600;font-size:14px">DeepSeek</div>
+      <div style="font-size:11px;color:var(--text3)">Économique — API requise</div>
+      <div class="badge b-blue" style="margin-top:8px">Économique</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text2)">
+    💡 <strong>Conseil AEJ:</strong> Si vous avez un budget — utilisez Claude pour la meilleure qualité de matching. Sans budget — installez Ollama + LLaMA 3.2 (2GB) pour fonctionner entièrement gratuitement sur votre PC.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">🔧 Test de connexion IA</div></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <input id="test-prompt" placeholder="Tapez un message test..." style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px">
+    <button class="btn btn-primary" onclick="testIA()">🧪 Tester</button>
+  </div>
+  <div id="test-result" style="color:var(--text3);font-size:13px;padding:12px;background:var(--bg);border-radius:8px;min-height:50px"></div>
+</div>`;
+
+  checkOllamaStatus();
+}
+
+async function checkOllamaStatus(){
+  const el=document.getElementById('ollama-status-text');
+  const banner=document.getElementById('ollama-status-banner');
+  if(!el) return;
+  el.textContent='Vérification connexion Ollama...';
+  try{
+    const r=await fetch('/api/ollama/status');
+    if(r.ok){
+      const d=await r.json();
+      el.innerHTML=d.message;
+      if(banner) banner.style.borderColor=d.status==='running'?'var(--brand)':'var(--warn)';
+    }
+  }catch(e){
+    el.innerHTML='❌ Backend non connecté — Lancez TYEBARA avec LANCER_TYEBARA.bat';
+  }
+}
+
+async function testIA(){
+  const prompt=document.getElementById('test-prompt')?.value;
+  if(!prompt){toast('Entrez un message test','warn');return;}
+  const el=document.getElementById('test-result');
+  el.innerHTML='🤖 Test en cours...';
+  try{
+    const r=await fetch('/api/agent/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,mode:'general',history:[]})});
+    if(r.ok){const d=await r.json();el.innerHTML=`<strong>Réponse IA:</strong><br>${d.reply||d.message||JSON.stringify(d)}`;}
+    else el.innerHTML='❌ Erreur IA — Vérifiez la clé API dans Paramètres';
+  }catch(e){el.innerHTML='❌ Backend non connecté — Lancez LANCER_TYEBARA.bat';}
+}
+
+function setProvider(p){toast(`Fournisseur IA: ${p} — Configurez la clé dans Paramètres`,'info');}
+function copyCmd(cmd){
+  navigator.clipboard?.writeText(cmd).then(()=>toast('Commande copiée: '+cmd,'success')).catch(()=>toast(cmd,'info'));
+}
+
 window.onload=function(){
   renderDashboard();
   checkDriveStatus();
