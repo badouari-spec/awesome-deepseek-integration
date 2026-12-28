@@ -44,11 +44,13 @@ from .routers.cv_router       import router as cv_router
 from .routers.job_router      import router as job_router
 from .routers.match_router    import router as match_router
 from .routers.settings_router import router as settings_router
+from .routers.learning_router import router as learning_router
 
 app.include_router(cv_router)
 app.include_router(job_router)
 app.include_router(match_router)
 app.include_router(settings_router)
+app.include_router(learning_router)
 
 # ── Frontend statique ─────────────────────────────────────────────
 if FRONTEND_DIR.exists():

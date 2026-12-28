@@ -123,6 +123,9 @@ class Match(Base):
 
     status                 = Column(String(20), default="pending")  # pending, completed, error
     error_message          = Column(Text)
+    # Feedback recruteur (apprentissage)
+    recruiter_rating       = Column(Integer)        # 1-5 étoiles
+    recruiter_comment      = Column(Text, default="")
     created_at             = Column(DateTime, default=datetime.utcnow)
     updated_at             = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
@@ -193,3 +196,13 @@ class LMISnapshot(Base):
     supply_score = Column(Float)  # 0-100 offre de talents
     top_skills   = Column(JSON, default=list)
     snapshot_date= Column(DateTime, default=datetime.utcnow)
+
+
+class Feedback(Base):
+    """Feedback recruteur sur un match — alimente l'apprentissage de TYEBARA"""
+    __tablename__ = "feedbacks"
+    feedback_id  = Column(Integer, primary_key=True, autoincrement=True)
+    match_id     = Column(String(36), ForeignKey("matches.match_id"), nullable=False)
+    rating       = Column(Integer, nullable=False)  # 1-5 étoiles
+    comment      = Column(Text, default="")
+    created_at   = Column(DateTime, default=datetime.utcnow)
